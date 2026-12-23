@@ -761,6 +761,26 @@
   .drawer-email small{font-size:11px;font-weight:700;color:var(--text-3)}
   .drawer-email b{font-size:13.5px;font-weight:800;letter-spacing:-0.01em;overflow-wrap:anywhere}
 
+  /* ---------- v6.2: 카카오톡 문의 ---------- */
+  a.drawer-item{text-decoration:none}
+  .btn-kakao{background:#FFD500;color:#111111;box-shadow:inset 0 0 0 1.5px #111111}
+  .btn-kakao:active{filter:brightness(.96)}
+  .kakao-card{
+    display:flex;align-items:center;gap:11px;width:100%;min-width:0;min-height:64px;
+    background:linear-gradient(150deg,#FFD500 0%,#FFC400 100%);color:#111111;
+    border-radius:20px;padding:12px 13px 12px 14px;text-decoration:none;
+  }
+  .kakao-card:active{filter:brightness(.96)}
+  .kakao-ic{
+    flex:none;width:40px;height:40px;border-radius:12px;background:#111111;color:#FFD500;
+    display:grid;place-items:center;
+  }
+  .kakao-ic svg{width:23px;height:23px;stroke:#FFD500;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .kakao-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .kakao-tx b{font-size:15px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kakao-tx small{font-size:11.5px;font-weight:600;color:rgba(17,17,17,.72);line-height:1.35;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kakao-card .chev{flex:none;width:20px;height:20px;stroke:#111111;stroke-width:2.4}
+
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -840,6 +860,14 @@
    · ⚠️ service_role(sb_secret_…) 키는 절대 넣지 마세요. 공개용 publishable 키만 사용합니다.
    ===================================================================== */
 window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co', anonKey: 'sb_publishable_Vi2niAYIZPF5JWHVSUe0QQ_AIaDPsOD' };
+
+/* =====================================================================
+   카카오톡 채널 문의 URL (v6.2) — 공식 채널 '실내공기질,대기질장비 판매업체 케이텍'
+   · 2026-12-24 모바일 Playwright(390×844) 확인: HTTP 200 · "카카오톡으로 채팅을 시작합니다" 화면
+     (카카오톡 최신 버전 안내 + 카카오톡에서 시작하기) → 카톡 채팅방으로 연결됩니다.
+   · 홈·서랍·견적 화면의 모든 카톡 문의 버튼이 이 상수 한 곳을 사용합니다.
+   ===================================================================== */
+window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 </script>
 <script>
 (function(){
@@ -1009,7 +1037,8 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     qCal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="2.5"/><path d="M9 3.5h6v2.2H9zM9 12l2.2 2.2L15 10.5"/></svg>',
     qCert: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5"/><path d="M9 13.5l2 2 4-4"/></svg>',
     csv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5M8 11l4 4 4-4M5 19.5h14"/></svg>',
-    key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.6 12.4L19 4M15.5 7.5l2.5 2.5M13 10l2 2"/></svg>'
+    key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.6 12.4L19 4M15.5 7.5l2.5 2.5M13 10l2 2"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6c-4.7 0-8.4 2.9-8.4 6.6 0 2.1 1.2 4 3.1 5.2L6 19.9l3.5-1.9c.8.2 1.6.3 2.5.3 4.7 0 8.4-2.9 8.4-6.6S16.7 4.6 12 4.6z"/></svg>'
   };
 
   /* =====================================================================
@@ -1530,6 +1559,14 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     }
     h += '</section>';
 
+    /* 7) 카카오톡 문의 — 공식 채널로 바로 연결 (하단 안내 근처, 본문 흐름 안) */
+    h += '<section class="section kakao-sec" aria-label="카카오톡 문의">' +
+      '<a class="kakao-card" id="homeKakao" href="' + esc(KTECK_KAKAO_URL) + '" target="_blank" rel="noopener">' +
+      '<span class="kakao-ic" aria-hidden="true">' + IC.chat + '</span>' +
+      '<span class="kakao-tx"><b>카카오톡으로 문의하기</b><small>실내공기질·대기질 장비 케이텍 공식 채널</small></span>' +
+      IC.chev + '</a>' +
+      '</section>';
+
     return h;
   }
 
@@ -1771,16 +1808,20 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
         '<div class="q-row">' +
         '<button type="button" class="btn btn-md btn-ghost" data-act="copy-quote" id="btnCopy">' + IC.copy + ' 문구 복사</button>' +
         '<button type="button" class="btn btn-md btn-ghost" data-act="quote-file" id="btnTxt">' + IC.file + ' .txt 저장</button>' +
-        '</div></div>';
-      h += '  <p class="q-hint">«견적 요청 보내기»를 누르면 담당자가 바로 확인합니다. 문구를 복사해 메일·카카오톡으로 보내셔도 됩니다.</p>';
+        '</div>' +
+        kakaoQuoteBtnHtml() +
+        '</div>';
+      h += '  <p class="q-hint">«견적 요청 보내기»를 누르면 담당자가 바로 확인합니다. «카카오톡으로 문의하기»를 누르면 작성한 문구가 복사되고 카톡 상담창이 열립니다.</p>';
     } else {
       h += '  <div class="q-actions">' +
         '<button type="button" class="btn btn-lg btn-primary" data-act="copy-quote" id="btnCopy">' + IC.copy + ' 문구 복사</button>' +
         '<div class="q-row">' +
         '<button type="button" class="btn btn-md btn-ghost" data-act="quote-file" id="btnTxt">' + IC.file + ' .txt 파일 저장</button>' +
         '<a class="btn btn-md btn-ghost" id="lnkPrompt" href="prompt:K-TECK 측정종합관리 견적함에 담은 항목과 요청서 5칸(목적·측정항목·범위·현장·예산)으로 견적 요청 메일 초안을 만들어줘">' + IC.send + ' 듬직이에게 전달</a>' +
-        '</div></div>';
-      h += '  <p class="q-hint">복사가 안 되면 완성 문구가 자동 선택되니 길게 눌러 직접 복사하거나 «.txt 파일 저장»을 눌러 주세요. 복사한 문구는 메일·카카오톡에 붙여넣어 보내세요.</p>';
+        '</div>' +
+        kakaoQuoteBtnHtml() +
+        '</div>';
+      h += '  <p class="q-hint">복사가 안 되면 완성 문구가 자동 선택되니 길게 눌러 직접 복사하거나 «.txt 파일 저장»을 눌러 주세요. 복사한 문구는 메일·카카오톡에 붙여넣어 보내세요. «카카오톡으로 문의하기»를 누르면 작성한 문구가 복사되고 카톡 상담창이 열립니다.</p>';
     }
     h += '</section>';
 
@@ -1876,6 +1917,10 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     h += '<button type="button" class="drawer-item" data-act="csv">' + IC.csv + '<span>장비대장 CSV 내보내기</span></button>';
     if(supabaseEnabled() && state.demoPreview) h += '<button type="button" class="drawer-item" data-act="back-login">' + IC.x + '<span>로그인 화면으로</span></button>';
     h += '</div>';
+    /* v6.2 — 카카오톡 문의 (고객·관리자·시연 미리보기 모두 접근 가능) */
+    h += '<div class="drawer-sep"></div><div class="drawer-cap">문의</div><div class="drawer-list">' +
+      '<a class="drawer-item" id="drawerKakao" href="' + esc(KTECK_KAKAO_URL) + '" target="_blank" rel="noopener">' + IC.chat + '<span>카카오톡 문의</span></a>' +
+      '</div>';
     if(!isDemo()){
       h += '<div class="drawer-sep"></div><div class="drawer-cap">계정</div>' +
         '<div class="drawer-email"><small>로그인 이메일</small><b>' + esc((SB.user && SB.user.email) || '') + '</b></div>' +
@@ -2428,6 +2473,37 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
       sel.addRange(range);
       return true;
     }catch(e){ return false; }
+  }
+
+  /* v6.2 — 견적 화면 카카오톡 문의 버튼 (href·target·rel 을 가진 앵커) */
+  function kakaoQuoteBtnHtml(){
+    return '<a class="btn btn-lg btn-kakao" id="btnKakaoQuote" data-act="kakao-quote" href="' + esc(KTECK_KAKAO_URL) + '" target="_blank" rel="noopener">💬 카카오톡으로 문의하기</a>';
+  }
+
+  /* v6.2 — 카카오톡 문의: 작성된 견적 문구가 있으면 클립보드에 복사 시도 후 안내 토스트.
+     앵커 기본 동작(target="_blank")은 막지 않아 카톡 상담창이 그대로 열린다. */
+  function kakaoQuoteInquiry(){
+    var text = quoteText();
+    var picks = pickItems();
+    var anyField = ['purpose', 'site', 'budget'].some(function(k){ return (lsGet(QK[k]) || '').trim().length > 0; });
+    if(!picks.length && !anyField){
+      showToast('카카오톡 상담창을 엽니다');
+      return;
+    }
+    function ok(){ showToast('견적 문구를 복사했어요 — 카톡에 붙여넣어 보내세요'); }
+    function fail(){ showToast('카카오톡 상담창을 엽니다'); }
+    function legacy(){
+      var done = false;
+      try{ selectPreview(); done = document.execCommand('copy'); }catch(e){ done = false; }
+      return done;
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{
+        navigator.clipboard.writeText(text).then(ok, function(){ if(legacy()){ ok(); } else { fail(); } });
+        return;
+      }catch(e){}
+    }
+    if(legacy()){ ok(); } else { fail(); }
   }
 
   function copyQuote(){
@@ -3339,6 +3415,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     else if(act === 'rec-add'){ recAdd(t.getAttribute('data-uid')); }
     else if(act === 'clear-picks'){ clearPicks(); }
     else if(act === 'copy-quote'){ copyQuote(); }
+    else if(act === 'kakao-quote'){ kakaoQuoteInquiry(); }
     else if(act === 'quote-file'){ shareQuoteFile(); }
     else if(act === 'select-quote'){ selectPreview(); showToast('완성 문구를 선택했어요 — 길게 눌러 복사할 수 있어요'); }
     else if(act === 'budget-keep'){ keepBudget(); }
