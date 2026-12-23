@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <meta name="color-scheme" content="light">
-<title>K-TECK 측정종합관리 통합판</title>
+<title>K-TECK 측정종합관리</title>
 <style>
   /* =========================================================
      테마 토큰 — 케이텍 노랑·검정(기본) / 민트
@@ -1778,7 +1778,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
         '<button type="button" class="btn btn-lg btn-primary" data-act="copy-quote" id="btnCopy">' + IC.copy + ' 문구 복사</button>' +
         '<div class="q-row">' +
         '<button type="button" class="btn btn-md btn-ghost" data-act="quote-file" id="btnTxt">' + IC.file + ' .txt 파일 저장</button>' +
-        '<a class="btn btn-md btn-ghost" id="lnkPrompt" href="prompt:K-TECK 측정종합관리 통합판 견적함에 담은 항목과 요청서 5칸(목적·측정항목·범위·현장·예산)으로 견적 요청 메일 초안을 만들어줘">' + IC.send + ' 듬직이에게 전달</a>' +
+        '<a class="btn btn-md btn-ghost" id="lnkPrompt" href="prompt:K-TECK 측정종합관리 견적함에 담은 항목과 요청서 5칸(목적·측정항목·범위·현장·예산)으로 견적 요청 메일 초안을 만들어줘">' + IC.send + ' 듬직이에게 전달</a>' +
         '</div></div>';
       h += '  <p class="q-hint">복사가 안 되면 완성 문구가 자동 선택되니 길게 눌러 직접 복사하거나 «.txt 파일 저장»을 눌러 주세요. 복사한 문구는 메일·카카오톡에 붙여넣어 보내세요.</p>';
     }
@@ -1854,7 +1854,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
       ['home', '홈', IC.home], ['equip', '장비', IC.equip], ['con', '소모품', IC.box],
       ['cal', '정도검사', IC.clip], ['quote', isCustomer() ? '견적 요청' : '견적함', IC.doc]
     ];
-    var dsub = isCustomer() ? 'K-TECK · 고객 전용' : (isDemo() ? 'K-TECK · 통합판 v4 (시연)' : 'K-TECK · 관리자');
+    var dsub = 'K-TECK · 측정종합관리' + (isDemo() ? ' (시연 미리보기)' : (isCustomer() ? ' · 고객' : ' · 관리자'));
     var h = '<div class="drawer-head"><div><div class="drawer-brand">측정종합관리</div>' +
       '<div class="drawer-sub">' + dsub + '</div></div>' +
       '<button type="button" class="xbtn" data-act="close-sheet" aria-label="닫기">' + IC.x + '</button></div>';
@@ -2973,15 +2973,25 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
   function isEmailShape(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || '')); }
 
   function koAuthMsg(err, fallback){
+    var code = (err && err.code) ? String(err.code) : '';
     var m = (err && err.message) ? String(err.message) : (typeof err === 'string' ? err : '');
-    if(!m) return fallback || '잠시 후 다시 시도해 주세요.';
-    if(/rate limit|too many|only request this after|for security purposes/i.test(m)) return '이메일 요청이 너무 많아요. 잠시 후 다시 시도해 주세요.';
-    if(/invalid.*email|unable to validate email|email address.*invalid/i.test(m)) return '올바른 이메일 형식이 아니에요.';
-    if(/should be different|same.*(old|previous).*password|different from the old/i.test(m)) return '이전과 다른 새 비밀번호를 입력해 주세요.';
-    if(/weak.*password|password.*(least|short|length|characters)/i.test(m)) return '비밀번호는 6자 이상으로 입력해 주세요.';
-    if(/jwt|expired|invalid token|otp_expired|invalid.*link/i.test(m)) return '재설정 링크가 만료되었거나 올바르지 않아요. 다시 비밀번호 찾기를 요청해 주세요.';
-    if(/failed to fetch|network|load failed/i.test(m)) return '인터넷 연결을 확인해 주세요.';
-    return m;
+    var s = (m + ' ' + code).trim();
+    if(!s) return fallback || '잠시 후 다시 시도해 주세요.';
+    if(/rate limit|over_email_send_rate_limit|over_request_rate_limit|too many|only request this after|for security purposes/i.test(s))
+      return '이메일 발송 한도를 잠시 초과했어요. 약 1시간 뒤에 다시 시도하시거나, 비밀번호로 로그인해 주세요.';
+    if(/invalid login credentials|invalid_credentials/i.test(s))
+      return '이메일 또는 비밀번호가 맞지 않아요. 다시 확인해 주세요.';
+    if(/email not confirmed|email_not_confirmed/i.test(s))
+      return '이메일 인증이 아직 완료되지 않았어요. 메일함을 확인해 주세요.';
+    if(/user already registered|user_already_exists|already been registered/i.test(s))
+      return '이미 등록된 이메일이에요.';
+    if(/invalid.*email|unable to validate email|email address.*invalid/i.test(s)) return '올바른 이메일 형식이 아니에요.';
+    if(/should be different|same.*(old|previous).*password|different from the old/i.test(s)) return '이전과 다른 새 비밀번호를 입력해 주세요.';
+    if(/weak.*password|password.*(least|short|length|characters)/i.test(s)) return '비밀번호는 6자 이상으로 입력해 주세요.';
+    if(/jwt|expired|invalid token|otp_expired|invalid.*link|auth session missing/i.test(s)) return '재설정 링크가 만료되었거나 올바르지 않아요. 다시 비밀번호 찾기를 요청해 주세요.';
+    if(/failed to fetch|network|load failed/i.test(s)) return '인터넷 연결을 확인해 주세요.';
+    if(/[가-힣]/.test(m)) return m;
+    return fallback || '일시적인 문제가 발생했어요. 잠시 후 다시 시도해 주세요.';
   }
 
   function renderLogin(mode, msg, ok){
@@ -3154,7 +3164,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
       if(r.error) throw r.error;
       await bootWithSession(r.data.session);
     }catch(err){
-      renderLogin('form', '로그인하지 못했습니다: ' + (err && err.message ? err.message : '이메일과 비밀번호를 확인해 주세요.'));
+      renderLogin('form', '로그인하지 못했습니다: ' + koAuthMsg(err, '이메일과 비밀번호를 확인해 주세요.'));
     }
   }
 
@@ -3171,7 +3181,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
       if(r.error) throw r.error;
       renderLogin('form', '로그인 링크를 ' + email + ' 로 보냈습니다. 메일함을 확인해 주세요.', true);
     }catch(err){
-      renderLogin('form', '링크를 보내지 못했습니다: ' + (err && err.message ? err.message : '이메일을 확인해 주세요.'));
+      renderLogin('form', '링크를 보내지 못했습니다: ' + koAuthMsg(err, '이메일을 확인해 주세요.'));
     }
   }
 
@@ -3268,7 +3278,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
         renderLogin('form', '재설정 링크가 만료되었거나 올바르지 않아요. 「비밀번호 찾기」로 다시 요청해 주세요.');
         return;
       }
-      var emsg = (err && err.message) ? err.message : '연결하지 못했습니다.';
+      var emsg = koAuthMsg(err, '연결하지 못했습니다.');
       if(String(emsg).indexOf('불러오지') >= 0){
         /* 미니앱(오프라인)처럼 바깥 네트워크가 막힌 곳: 시연 미리보기로 안내 */
         renderLogin('form', '지금 화면에서는 로그인 서버에 연결할 수 없습니다. 아래 「로그인 없이 시연 화면 미리보기」로 화면을 확인해 주세요.', true);
