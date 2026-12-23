@@ -748,6 +748,19 @@
   .login-foot{margin-top:16px;text-align:center;font-size:10.5px;color:var(--text-3)}
   .login-foot b{font-weight:700;color:var(--text-2)}
 
+  /* ---------- v6: 비밀번호 찾기 · 새 비밀번호 설정 · 비밀번호 변경 ---------- */
+  .login-link.login-forgot{color:var(--text);font-weight:800;margin-top:2px}
+  .pw-account{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:12px;min-width:0}
+  .pw-account small{font-size:11px;font-weight:700;color:var(--text-3)}
+  .pw-account b{font-size:14px;font-weight:800;letter-spacing:-0.01em;overflow-wrap:anywhere}
+  .pw-err{margin:2px 0 0}
+  .pw-err[hidden]{display:none}
+  .role-acts{display:flex;align-items:center;gap:6px;flex:none}
+  .role-acts .role-btn{flex:none;padding:0 12px}
+  .drawer-email{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:14px;padding:11px 14px;margin:8px 0 2px;min-width:0}
+  .drawer-email small{font-size:11px;font-weight:700;color:var(--text-3)}
+  .drawer-email b{font-size:13.5px;font-weight:800;letter-spacing:-0.01em;overflow-wrap:anywhere}
+
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -995,7 +1008,8 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     qLog: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>',
     qCal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="2.5"/><path d="M9 3.5h6v2.2H9zM9 12l2.2 2.2L15 10.5"/></svg>',
     qCert: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5"/><path d="M9 13.5l2 2 4-4"/></svg>',
-    csv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5M8 11l4 4 4-4M5 19.5h14"/></svg>'
+    csv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5M8 11l4 4 4-4M5 19.5h14"/></svg>',
+    key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.6 12.4L19 4M15.5 7.5l2.5 2.5M13 10l2 2"/></svg>'
   };
 
   /* =====================================================================
@@ -1860,9 +1874,17 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     h += '<button type="button" class="drawer-item" data-act="log-view">' + IC.qLog + '<span>교체·갱신 기록</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="certs">' + IC.qCert + '<span>성적서함' + (isDemo() ? ' (샘플)' : '') + '</span></button>';
     h += '<button type="button" class="drawer-item" data-act="csv">' + IC.csv + '<span>장비대장 CSV 내보내기</span></button>';
-    if(!isDemo()) h += '<button type="button" class="drawer-item" data-act="logout">' + IC.x + '<span>로그아웃</span></button>';
     if(supabaseEnabled() && state.demoPreview) h += '<button type="button" class="drawer-item" data-act="back-login">' + IC.x + '<span>로그인 화면으로</span></button>';
-    h += '</div><div class="drawer-sep"></div>';
+    h += '</div>';
+    if(!isDemo()){
+      h += '<div class="drawer-sep"></div><div class="drawer-cap">계정</div>' +
+        '<div class="drawer-email"><small>로그인 이메일</small><b>' + esc((SB.user && SB.user.email) || '') + '</b></div>' +
+        '<div class="drawer-list">' +
+        '<button type="button" class="drawer-item" data-act="open-pw" id="menuPwChange">' + IC.key + '<span>비밀번호 변경</span></button>' +
+        '<button type="button" class="drawer-item" data-act="logout">' + IC.x + '<span>로그아웃</span></button>' +
+        '</div>';
+    }
+    h += '<div class="drawer-sep"></div>';
     var dInfo = isDemo()
       ? (isCustomer()
           ? '<b>고객 전용 화면</b> — 내 회사 데이터만 표시<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b><br>임박 = 기한 지남 + 30일 이내'
@@ -2064,6 +2086,52 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     return sheetShell(h, 'full', '장비 등록');
   }
 
+  /* ---------- v6: 로그인 후 비밀번호 변경 (관리자·고객 공통) ---------- */
+  function sheetPwChange(){
+    var email = (SB.user && SB.user.email) ? SB.user.email : '';
+    var h = '<div class="grip"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">비밀번호 변경</h2>' +
+      '<button type="button" class="xbtn" data-act="close-sheet" aria-label="닫기">' + IC.x + '</button></div>' +
+      '<div class="sheet-body">' +
+      '<div class="pw-account"><small>로그인 이메일</small><b>' + esc(email) + '</b></div>' +
+      '<p class="sheet-desc">새 비밀번호를 6자 이상으로 입력해 주세요. 변경하면 다음 로그인부터 새 비밀번호를 사용합니다.</p>' +
+      '<form class="form" id="pwForm">' +
+      '<label class="field"><span>새 비밀번호</span><input id="pwNew" type="password" autocomplete="new-password" placeholder="새 비밀번호 (6자 이상)"></label>' +
+      '<label class="field"><span>새 비밀번호 확인</span><input id="pwNew2" type="password" autocomplete="new-password" placeholder="새 비밀번호 다시 입력"></label>' +
+      '<p class="login-err pw-err" id="pwErr" role="alert" hidden></p>' +
+      '<button type="button" class="btn btn-lg btn-primary" data-act="pw-submit" id="btnPwSubmit">비밀번호 변경</button>' +
+      '</form>' +
+      '<div class="sheet-note">비밀번호를 잊으셨다면 로그아웃 후 로그인 화면의 「비밀번호 찾기」를 이용해 주세요.</div>' +
+      '</div>';
+    return sheetShell(h, 'bottom', '비밀번호 변경');
+  }
+
+  async function doPwChange(){
+    var errEl = $('pwErr');
+    function fail(msg){ if(errEl){ errEl.hidden = false; errEl.textContent = msg; } }
+    if(!SB.client || isDemo()){ fail('지금 상태에서는 비밀번호를 변경할 수 없어요.'); return; }
+    var pw = val('pwNew') || '', pw2 = val('pwNew2') || '';
+    if(!pw || !pw2){ fail('새 비밀번호를 두 칸 모두 입력해 주세요.'); return; }
+    if(pw.length < 6){ fail('비밀번호는 6자 이상으로 입력해 주세요.'); return; }
+    if(pw !== pw2){ fail('새 비밀번호가 서로 일치하지 않아요. 다시 확인해 주세요.'); return; }
+    var btn = $('btnPwSubmit');
+    if(errEl){ errEl.hidden = true; errEl.textContent = ''; }
+    if(btn){ btn.disabled = true; btn.textContent = '변경 중…'; }
+    try{
+      var r = await SB.client.auth.updateUser({ password: pw });
+      if(r && r.error) throw r.error;
+      var in1 = $('pwNew'), in2 = $('pwNew2');
+      if(in1) in1.value = '';
+      if(in2) in2.value = '';
+      state.sheet = null;
+      renderSheet();
+      showToast('비밀번호가 변경되었어요.');
+    }catch(err){
+      if(btn){ btn.disabled = false; btn.textContent = '비밀번호 변경'; }
+      fail('비밀번호를 변경하지 못했어요: ' + koAuthMsg(err));
+    }
+  }
+
   function renderSheet(){
     var root = $('sheetRoot');
     var sh = state.sheet;
@@ -2080,6 +2148,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     else if(sh.kind === 'cert') html = sheetCertDetail(sh.arg);
     else if(sh.kind === 'eq') html = sheetEq(sh.arg);
     else if(sh.kind === 'add') html = sheetAdd();
+    else if(sh.kind === 'pwchg') html = sheetPwChange();
     root.innerHTML = html;
     var sb = root.querySelector('.sheet-body');
     if(sb && keepScroll) sb.scrollTop = keepScroll;
@@ -2571,7 +2640,10 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
       } else {
         var nm = SB.profile ? (SB.profile.display_name || (SB.user && SB.user.email) || '') : '';
         rb.innerHTML = '<span class="role-user"><i class="role-dot"></i>' + esc(isCustomer() ? '고객' : '관리자') + (nm ? ' · ' + esc(nm) : '') + '</span>' +
-          '<button type="button" class="role-btn role-logout" data-act="logout">로그아웃</button>';
+          '<span class="role-acts">' +
+          '<button type="button" class="role-btn role-logout" data-act="open-pw" id="rolePwChange">비밀번호 변경</button>' +
+          '<button type="button" class="role-btn role-logout" data-act="logout">로그아웃</button>' +
+          '</span>';
       }
     }
     if(fb){
@@ -2658,6 +2730,15 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
       SB.client = lib.createClient(String(SB_CFG.url).trim().replace(/\/+$/, ''), String(SB_CFG.anonKey).trim(), {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       });
+      /* v6: 비밀번호 재설정 링크로 돌아오면 PASSWORD_RECOVERY 이벤트 → 새 비밀번호 설정 화면 */
+      try{
+        SB.client.auth.onAuthStateChange(function(event, session){
+          if(event === 'PASSWORD_RECOVERY'){
+            pendingRecovery = true;
+            setTimeout(function(){ enterRecovery(session); }, 0);
+          }
+        });
+      }catch(e){}
       var res = await SB.client.auth.getSession();
       return (res && res.data) ? res.data.session : null;
     },
@@ -2882,7 +2963,30 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
   }
 
   /* ---------- Supabase 이메일 로그인 화면 ---------- */
+  /* v6: 비밀번호 찾기(재설정 메일) · 새 비밀번호 설정(recovery) · 로그인 후 비밀번호 변경 */
+  var RECOVERY_REDIRECT = 'https://rkh745-kteck.github.io/kteck-measure-app/';
+  var EMAIL_SENT_MSG = '입력하신 이메일로 비밀번호 재설정 링크를 보냈어요. 메일함(스팸함 포함)을 확인해 주세요.';
+  var authView = 'login';           /* 'login' | 'forgot' | 'recovery' */
+  var pendingRecovery = /(?:^|[#&])type=recovery(?:&|$)/.test(String(location.hash || ''));
+  var recoveryEmail = '';
+
+  function isEmailShape(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || '')); }
+
+  function koAuthMsg(err, fallback){
+    var m = (err && err.message) ? String(err.message) : (typeof err === 'string' ? err : '');
+    if(!m) return fallback || '잠시 후 다시 시도해 주세요.';
+    if(/rate limit|too many|only request this after|for security purposes/i.test(m)) return '이메일 요청이 너무 많아요. 잠시 후 다시 시도해 주세요.';
+    if(/invalid.*email|unable to validate email|email address.*invalid/i.test(m)) return '올바른 이메일 형식이 아니에요.';
+    if(/should be different|same.*(old|previous).*password|different from the old/i.test(m)) return '이전과 다른 새 비밀번호를 입력해 주세요.';
+    if(/weak.*password|password.*(least|short|length|characters)/i.test(m)) return '비밀번호는 6자 이상으로 입력해 주세요.';
+    if(/jwt|expired|invalid token|otp_expired|invalid.*link/i.test(m)) return '재설정 링크가 만료되었거나 올바르지 않아요. 다시 비밀번호 찾기를 요청해 주세요.';
+    if(/failed to fetch|network|load failed/i.test(m)) return '인터넷 연결을 확인해 주세요.';
+    return m;
+  }
+
   function renderLogin(mode, msg, ok){
+    if(authView === 'forgot') return renderForgotView(mode, msg, ok);
+    if(authView === 'recovery') return renderRecoveryView(mode, msg, ok);
     var root = $('loginRoot');
     if(!root) return;
     root.hidden = false;
@@ -2903,10 +3007,139 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
       err +
       '<button type="button" class="btn btn-lg btn-primary" data-act="login-submit" id="btnLogin">로그인</button>' +
       '</form>' +
+      '<button type="button" class="login-link login-forgot" data-act="login-forgot" id="btnForgot">비밀번호를 잊으셨나요? 비밀번호 찾기</button>' +
       '<button type="button" class="login-link" data-act="login-magic" id="btnMagic">비밀번호 없이 이메일 링크로 로그인</button>' +
       '<button type="button" class="login-link login-demo" data-act="demo-preview" id="btnDemoPreview">로그인 없이 시연 화면 미리보기</button>' +
       '<div class="login-foot"><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div>' +
       '</div>';
+  }
+
+  function renderForgotView(mode, msg, ok){
+    var root = $('loginRoot');
+    if(!root) return;
+    root.hidden = false;
+    if(mode === 'loading'){
+      root.innerHTML = '<div class="login-card"><div class="login-logo" aria-hidden="true">K</div>' +
+        '<h1 class="login-title">비밀번호 찾기</h1>' +
+        '<p class="login-load">재설정 링크를 보내는 중…</p></div>';
+      return;
+    }
+    var err = msg ? '<p class="login-err' + (ok ? ' ok' : '') + '" role="alert" id="forgotMsg">' + esc(msg) + '</p>' : '';
+    root.innerHTML = '<div class="login-card">' +
+      '<div class="login-logo" aria-hidden="true">K</div>' +
+      '<h1 class="login-title">비밀번호 찾기</h1>' +
+      '<p class="login-sub">가입하신 이메일을 입력해 주세요.<br>새 비밀번호를 설정할 수 있는 링크를 보내 드려요.</p>' +
+      '<form class="login-form" id="forgotForm" autocomplete="on">' +
+      '<label class="field"><span>이메일</span><input id="forgotEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@company.co.kr" value="' + esc(state.loginEmail || '') + '"></label>' +
+      err +
+      '<button type="button" class="btn btn-lg btn-primary" data-act="forgot-submit" id="btnForgotSubmit">재설정 링크 보내기</button>' +
+      '</form>' +
+      '<button type="button" class="login-link" data-act="login-back" id="btnLoginBack">← 로그인으로 돌아가기</button>' +
+      '<div class="login-foot"><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div>' +
+      '</div>';
+  }
+
+  function renderRecoveryView(mode, msg, ok){
+    var root = $('loginRoot');
+    if(!root) return;
+    root.hidden = false;
+    if(mode === 'loading'){
+      root.innerHTML = '<div class="login-card"><div class="login-logo" aria-hidden="true">K</div>' +
+        '<h1 class="login-title">새 비밀번호 설정</h1>' +
+        '<p class="login-load">비밀번호를 변경하는 중…</p></div>';
+      return;
+    }
+    var err = msg ? '<p class="login-err' + (ok ? ' ok' : '') + '" role="alert">' + esc(msg) + '</p>' : '';
+    root.innerHTML = '<div class="login-card">' +
+      '<div class="login-logo" aria-hidden="true">K</div>' +
+      '<h1 class="login-title">새 비밀번호 설정</h1>' +
+      '<p class="login-sub">' + (recoveryEmail ? ('<b>' + esc(recoveryEmail) + '</b><br>') : '') + '비밀번호를 새로 설정해 주세요. (6자 이상)</p>' +
+      '<form class="login-form" id="recoveryForm" autocomplete="on">' +
+      '<label class="field"><span>새 비밀번호</span><input id="recPw" type="password" autocomplete="new-password" placeholder="새 비밀번호 (6자 이상)"></label>' +
+      '<label class="field"><span>새 비밀번호 확인</span><input id="recPw2" type="password" autocomplete="new-password" placeholder="새 비밀번호 다시 입력"></label>' +
+      err +
+      '<button type="button" class="btn btn-lg btn-primary" data-act="recovery-submit" id="btnRecovery">비밀번호 변경</button>' +
+      '</form>' +
+      '<button type="button" class="login-link" data-act="recovery-cancel" id="btnRecoveryCancel">취소하고 로그인 화면으로</button>' +
+      '<div class="login-foot"><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div>' +
+      '</div>';
+  }
+
+  function openForgot(){
+    authView = 'forgot';
+    if($('loginEmail')) state.loginEmail = (val('loginEmail') || '').trim();
+    document.body.classList.add('sb-login');
+    renderLogin('form');
+    var el = $('forgotEmail');
+    if(el) try{ el.focus(); }catch(e){}
+  }
+
+  async function doForgot(){
+    var email = (val('forgotEmail') || '').trim();
+    state.loginEmail = email;
+    if(!email){ renderForgotView('form', '이메일을 입력해 주세요.'); return; }
+    if(!isEmailShape(email)){ renderForgotView('form', '올바른 이메일 형식이 아니에요. 예: name@company.co.kr'); return; }
+    if(!SB.client){
+      renderForgotView('form', EMAIL_SENT_MSG + ' (지금은 미리보기 화면이라 실제 메일은 발송되지 않아요.)', true);
+      return;
+    }
+    renderForgotView('loading');
+    try{
+      var r = await SB.client.auth.resetPasswordForEmail(email, { redirectTo: RECOVERY_REDIRECT });
+      if(r && r.error) throw r.error;
+      renderForgotView('form', EMAIL_SENT_MSG, true);
+    }catch(err){
+      renderForgotView('form', '재설정 링크를 보내지 못했어요: ' + koAuthMsg(err, '이메일을 확인해 주세요.'));
+    }
+  }
+
+  function enterRecovery(session){
+    pendingRecovery = true;
+    authView = 'recovery';
+    recoveryEmail = (session && session.user && session.user.email) ? session.user.email : '';
+    if(recoveryEmail) state.loginEmail = recoveryEmail;
+    document.body.classList.add('sb-login');
+    if($('loginRoot')) $('loginRoot').hidden = false;
+    renderLogin('form');
+    var el = $('recPw');
+    if(el) try{ el.focus(); }catch(e){}
+  }
+
+  async function doRecoverySubmit(){
+    if(!SB.client){ renderRecoveryView('form', '지금 화면에서는 비밀번호를 변경할 수 없어요. 인터넷 연결을 확인해 주세요.'); return; }
+    var pw = val('recPw') || '', pw2 = val('recPw2') || '';
+    if(!pw || !pw2){ renderRecoveryView('form', '새 비밀번호를 두 칸 모두 입력해 주세요.'); return; }
+    if(pw.length < 6){ renderRecoveryView('form', '비밀번호는 6자 이상으로 입력해 주세요.'); return; }
+    if(pw !== pw2){ renderRecoveryView('form', '새 비밀번호가 서로 일치하지 않아요. 다시 확인해 주세요.'); return; }
+    renderRecoveryView('loading');
+    try{
+      var r = await SB.client.auth.updateUser({ password: pw });
+      if(r && r.error) throw r.error;
+      try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+      pendingRecovery = false;
+      authView = 'login';
+      var sres = await SB.client.auth.getSession();
+      var session = sres && sres.data ? sres.data.session : null;
+      if(session && session.user){
+        await bootWithSession(session);
+        showToast('비밀번호가 변경되었어요.');
+      } else {
+        document.body.classList.add('sb-login');
+        renderLogin('form', '비밀번호가 변경되었어요. 새 비밀번호로 로그인해 주세요.', true);
+      }
+    }catch(err){
+      renderRecoveryView('form', '비밀번호를 변경하지 못했어요: ' + koAuthMsg(err));
+    }
+  }
+
+  async function doRecoveryCancel(){
+    try{ if(SB.client) await SB.client.auth.signOut(); }catch(e){}
+    SB.user = null; SB.profile = null;
+    pendingRecovery = false;
+    authView = 'login';
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    document.body.classList.add('sb-login');
+    renderLogin('form');
   }
 
   async function doLogin(){
@@ -2947,6 +3180,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     SB.user = null; SB.profile = null;
     DB.active = false; DB.eqs = []; DB.cons = []; DB.cals = []; DB.logs = [];
     state.role = 'guest'; state.sheet = null; state.resetAsk = false; state.demoPreview = false;
+    authView = 'login';
     document.body.classList.add('sb-login');
     renderLogin('form');
   }
@@ -2954,6 +3188,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
   /* ---------- v5: 로그인 없이 시연 화면 미리보기 (Supabase 연결 상태에서도 체험) ---------- */
   function startDemoPreview(){
     if(!supabaseEnabled()) return;
+    authView = 'login';
     state.demoPreview = true;
     state.sheet = null; state.resetAsk = false;
     /* 시연 데이터는 '대한석면'·'에코맥' 두 회사 코드로 저장되어 있으므로 시연용 회사 목록으로 되돌린다 */
@@ -2977,6 +3212,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     state.demoPreview = false;
     state.role = 'guest';
     state.sheet = null; state.resetAsk = false;
+    authView = 'login';
     document.body.classList.add('sb-login');
     renderLogin('form');
     window.scrollTo(0, 0);
@@ -3009,13 +3245,29 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     try{
       renderLogin('loading');
       var session = await Cloud.init();
-      if(session && session.user){
+      /* supabase-js 가 URL 해시(type=recovery)를 처리할 때까지 한 틱 기다린다 */
+      await new Promise(function(r){ setTimeout(r, 0); });
+      if(pendingRecovery){
+        if(session && session.user){
+          enterRecovery(session);
+        } else {
+          pendingRecovery = false;
+          try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+          renderLogin('form', '재설정 링크가 만료되었거나 올바르지 않아요. 「비밀번호 찾기」로 다시 요청해 주세요.');
+        }
+      } else if(session && session.user){
         await bootWithSession(session);
       } else {
         renderLogin('form');
       }
     }catch(err){
       document.body.classList.add('sb-login');
+      if(pendingRecovery){
+        pendingRecovery = false;
+        try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+        renderLogin('form', '재설정 링크가 만료되었거나 올바르지 않아요. 「비밀번호 찾기」로 다시 요청해 주세요.');
+        return;
+      }
       var emsg = (err && err.message) ? err.message : '연결하지 못했습니다.';
       if(String(emsg).indexOf('불러오지') >= 0){
         /* 미니앱(오프라인)처럼 바깥 네트워크가 막힌 곳: 시연 미리보기로 안내 */
@@ -3039,6 +3291,13 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     else if(act === 'submit-quote'){ submitQuoteRequest(); }
     else if(act === 'login-submit'){ doLogin(); }
     else if(act === 'login-magic'){ doMagicLink(); }
+    else if(act === 'login-forgot'){ openForgot(); }
+    else if(act === 'forgot-submit'){ doForgot(); }
+    else if(act === 'login-back'){ authView = 'login'; renderLogin('form'); }
+    else if(act === 'recovery-submit'){ doRecoverySubmit(); }
+    else if(act === 'recovery-cancel'){ doRecoveryCancel(); }
+    else if(act === 'open-pw'){ openSheet('pwchg'); }
+    else if(act === 'pw-submit'){ doPwChange(); }
     else if(act === 'demo-preview'){ startDemoPreview(); }
     else if(act === 'back-login'){ backToLogin(); }
     else if(act === 'logout'){ doLogout(); }
@@ -3110,7 +3369,13 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
 
   function onKeydown(e){
     if(e.key === 'Escape' && state.sheet) closeSheet();
-    if(e.key === 'Enter' && e.target && e.target.id === 'loginPw'){ e.preventDefault(); doLogin(); }
+    if(e.key === 'Enter' && e.target && e.target.id){
+      var tid = e.target.id;
+      if(tid === 'loginPw'){ e.preventDefault(); doLogin(); }
+      else if(tid === 'forgotEmail'){ e.preventDefault(); doForgot(); }
+      else if(tid === 'recPw' || tid === 'recPw2'){ e.preventDefault(); doRecoverySubmit(); }
+      else if(tid === 'pwNew' || tid === 'pwNew2'){ e.preventDefault(); doPwChange(); }
+    }
   }
 
   document.addEventListener('click', onClick);
