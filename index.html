@@ -743,6 +743,7 @@
   .login-err{margin:2px 0 0;background:var(--bad-bg);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.45}
   .login-err.ok{background:var(--ok-bg);color:var(--ok)}
   .login-link{display:block;width:100%;margin-top:12px;min-height:44px;border:0;background:transparent;color:var(--text-2);font-size:12.5px;font-weight:700;text-decoration:underline;border-radius:12px}
+  .login-link.login-demo{margin-top:2px;color:var(--text-3)}
   .login-load{text-align:center;font-size:13px;color:var(--text-2);margin:6px 0 0}
   .login-foot{margin-top:16px;text-align:center;font-size:10.5px;color:var(--text-3)}
   .login-foot b{font-weight:700;color:var(--text-2)}
@@ -815,16 +816,17 @@
 
 <script>
 /* =====================================================================
-   Supabase 연결 설정 슬롯 (v4)
-   · 아래 url · anonKey 가 모두 비어 있으면 → 시연/미리보기 모드
-     (상단 '화면 미리보기: 관리자 모드 / 고객 모드' 로 역할을 미리 봅니다)
-   · 무료 Supabase 프로젝트를 만든 뒤 두 값을 채우면 → 이메일 로그인 화면이
-     먼저 나오고, 로그인한 계정의 profiles.role 에 따라
+   Supabase 연결 설정 슬롯 (v5 · K-TECK 무료 프로젝트 kteck-measure 연결됨)
+   · URL · 공개 키(publishable) 가 채워져 있으면 → 이메일 로그인 화면이 먼저 나오고,
+     로그인한 계정의 profiles.role 에 따라
      관리자 화면 / 고객(자기 회사 전용) 화면으로 자동 분기합니다.
+   · 로그인 화면 아래 '로그인 없이 시연 화면 미리보기' 를 누르면
+     예전처럼 시연 데이터(이 브라우저에만 저장 · 저장 안 됨)로 관리자/고객 전환을 미리 볼 수 있습니다.
+   · 아래 두 값이 비어 있으면 시연/미리보기 전용 모드로 동작합니다.
    · 자세한 연결 방법: work/kteck_measure_pwa/supabase/INTEGRATION_GUIDE.md
-   · ⚠️ service_role 키는 절대 넣지 마세요. anon public 키만 사용합니다.
+   · ⚠️ service_role(sb_secret_…) 키는 절대 넣지 마세요. 공개용 publishable 키만 사용합니다.
    ===================================================================== */
-window.KTECK_SUPABASE_CONFIG = { url: '', anonKey: '' };
+window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co', anonKey: 'sb_publishable_Vi2niAYIZPF5JWHVSUe0QQ_AIaDPsOD' };
 </script>
 <script>
 (function(){
@@ -1086,6 +1088,7 @@ window.KTECK_SUPABASE_CONFIG = { url: '', anonKey: '' };
     resetAsk: false,
     role: supabaseEnabled() ? 'guest' : 'admin',
     previewRole: 'admin',
+    demoPreview: false,
     lastQuoteSent: null,
     loginEmail: ''
   };
@@ -1102,7 +1105,7 @@ window.KTECK_SUPABASE_CONFIG = { url: '', anonKey: '' };
   }
   function isCustomer(){ return state.role === 'customer'; }
   function isAdmin(){ return state.role === 'admin'; }
-  function isDemo(){ return !supabaseEnabled(); }
+  function isDemo(){ return !supabaseEnabled() || state.demoPreview === true; }
 
   function inCo(x){ return state.company === 'all' || x.company === state.company; }
   function logInCo(l){ return state.company === 'all' || l.company === state.company; }
@@ -1853,6 +1856,7 @@ window.KTECK_SUPABASE_CONFIG = { url: '', anonKey: '' };
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="certs">' + IC.qCert + '<span>성적서함' + (isDemo() ? ' (샘플)' : '') + '</span></button>';
     h += '<button type="button" class="drawer-item" data-act="csv">' + IC.csv + '<span>장비대장 CSV 내보내기</span></button>';
     if(!isDemo()) h += '<button type="button" class="drawer-item" data-act="logout">' + IC.x + '<span>로그아웃</span></button>';
+    if(supabaseEnabled() && state.demoPreview) h += '<button type="button" class="drawer-item" data-act="back-login">' + IC.x + '<span>로그인 화면으로</span></button>';
     h += '</div><div class="drawer-sep"></div>';
     var dInfo = isDemo()
       ? (isCustomer()
@@ -2557,7 +2561,8 @@ window.KTECK_SUPABASE_CONFIG = { url: '', anonKey: '' };
           '<div class="role-seg" role="group" aria-label="역할 미리보기 전환">' +
           '<button type="button" class="role-btn' + (isCustomer() ? '' : ' on') + '" data-act="role" data-role="admin" aria-pressed="' + (!isCustomer()) + '">관리자 모드</button>' +
           '<button type="button" class="role-btn' + (isCustomer() ? ' on' : '') + '" data-act="role" data-role="customer" aria-pressed="' + isCustomer() + '">고객 모드(대한석면)</button>' +
-          '</div>';
+          '</div>' +
+          (supabaseEnabled() && state.demoPreview ? '<button type="button" class="role-btn role-logout" data-act="back-login" aria-label="로그인 화면으로 이동">로그인</button>' : '');
       } else {
         var nm = SB.profile ? (SB.profile.display_name || (SB.user && SB.user.email) || '') : '';
         rb.innerHTML = '<span class="role-user"><i class="role-dot"></i>' + esc(isCustomer() ? '고객' : '관리자') + (nm ? ' · ' + esc(nm) : '') + '</span>' +
@@ -2894,6 +2899,7 @@ window.KTECK_SUPABASE_CONFIG = { url: '', anonKey: '' };
       '<button type="button" class="btn btn-lg btn-primary" data-act="login-submit" id="btnLogin">로그인</button>' +
       '</form>' +
       '<button type="button" class="login-link" data-act="login-magic" id="btnMagic">비밀번호 없이 이메일 링크로 로그인</button>' +
+      '<button type="button" class="login-link login-demo" data-act="demo-preview" id="btnDemoPreview">로그인 없이 시연 화면 미리보기</button>' +
       '<div class="login-foot"><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div>' +
       '</div>';
   }
@@ -2935,9 +2941,40 @@ window.KTECK_SUPABASE_CONFIG = { url: '', anonKey: '' };
     try{ if(SB.client) await SB.client.auth.signOut(); }catch(e){}
     SB.user = null; SB.profile = null;
     DB.active = false; DB.eqs = []; DB.cons = []; DB.cals = []; DB.logs = [];
-    state.role = 'guest'; state.sheet = null; state.resetAsk = false;
+    state.role = 'guest'; state.sheet = null; state.resetAsk = false; state.demoPreview = false;
     document.body.classList.add('sb-login');
     renderLogin('form');
+  }
+
+  /* ---------- v5: 로그인 없이 시연 화면 미리보기 (Supabase 연결 상태에서도 체험) ---------- */
+  function startDemoPreview(){
+    if(!supabaseEnabled()) return;
+    state.demoPreview = true;
+    state.sheet = null; state.resetAsk = false;
+    /* 시연 데이터는 '대한석면'·'에코맥' 두 회사 코드로 저장되어 있으므로 시연용 회사 목록으로 되돌린다 */
+    COMPANIES = { daehan: '(주)대한석면환경연구원', ecomac: '에코맥' };
+    CO_INFO = {
+      daehan: { name: '(주)대한석면환경연구원', short: '대한석면' },
+      ecomac: { name: '에코맥', short: '에코맥' }
+    };
+    ensureSeeded();
+    state.previewRole = ssGet('kmf_role_preview') === 'customer' ? 'customer' : 'admin';
+    state.role = state.previewRole;
+    state.company = state.role === 'customer' ? DEMO_CUSTOMER : 'all';
+    document.body.classList.remove('sb-login');
+    if($('loginRoot')) $('loginRoot').hidden = true;
+    render();
+    window.scrollTo(0, 0);
+    showToast('시연 화면 미리보기 — 로그인하지 않아 저장되지 않습니다');
+  }
+
+  function backToLogin(){
+    state.demoPreview = false;
+    state.role = 'guest';
+    state.sheet = null; state.resetAsk = false;
+    document.body.classList.add('sb-login');
+    renderLogin('form');
+    window.scrollTo(0, 0);
   }
 
   async function bootWithSession(session){
@@ -2991,6 +3028,8 @@ window.KTECK_SUPABASE_CONFIG = { url: '', anonKey: '' };
     else if(act === 'submit-quote'){ submitQuoteRequest(); }
     else if(act === 'login-submit'){ doLogin(); }
     else if(act === 'login-magic'){ doMagicLink(); }
+    else if(act === 'demo-preview'){ startDemoPreview(); }
+    else if(act === 'back-login'){ backToLogin(); }
     else if(act === 'logout'){ doLogout(); }
     else if(act === 'company'){ openSheet('company'); }
     else if(act === 'menu'){ openSheet('menu'); }
