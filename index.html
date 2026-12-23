@@ -2983,11 +2983,11 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
       return '이메일 또는 비밀번호가 맞지 않아요. 다시 확인해 주세요.';
     if(/email not confirmed|email_not_confirmed/i.test(s))
       return '이메일 인증이 아직 완료되지 않았어요. 메일함을 확인해 주세요.';
-    if(/user already registered|user_already_exists|already been registered/i.test(s))
+    if(/user already registered|user_already_exists|email_exists|already been registered/i.test(s))
       return '이미 등록된 이메일이에요.';
-    if(/invalid.*email|unable to validate email|email address.*invalid/i.test(s)) return '올바른 이메일 형식이 아니에요.';
-    if(/should be different|same.*(old|previous).*password|different from the old/i.test(s)) return '이전과 다른 새 비밀번호를 입력해 주세요.';
-    if(/weak.*password|password.*(least|short|length|characters)/i.test(s)) return '비밀번호는 6자 이상으로 입력해 주세요.';
+    if(/invalid.*email|unable to validate email|email address.*invalid|email_address_invalid/i.test(s)) return '올바른 이메일 형식이 아니에요.';
+    if(/should be different|same.*(old|previous).*password|different from the old|same_password/i.test(s)) return '이전과 다른 새 비밀번호를 입력해 주세요.';
+    if(/weak.*password|password.*(least|short|length|characters)|weak_password/i.test(s)) return '비밀번호는 6자 이상으로 입력해 주세요.';
     if(/jwt|expired|invalid token|otp_expired|invalid.*link|auth session missing/i.test(s)) return '재설정 링크가 만료되었거나 올바르지 않아요. 다시 비밀번호 찾기를 요청해 주세요.';
     if(/failed to fetch|network|load failed/i.test(s)) return '인터넷 연결을 확인해 주세요.';
     if(/[가-힣]/.test(m)) return m;
