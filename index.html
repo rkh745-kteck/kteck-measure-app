@@ -1811,11 +1811,16 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
   }
 
   function sheetCompany(){
-    var opts = [
-      { code:'all',    name:'전체 통합', desc:countText('all') + ' · 두 고객사를 모두 봅니다' },
-      { code:'daehan', name:'(주)대한석면환경연구원', desc:countText('daehan') },
-      { code:'ecomac', name:'에코맥', desc:countText('ecomac') }
-    ];
+    /* v5: 실데이터 모드에서는 COMPANIES(DB 고객사)에서 동적으로 목록을 만든다 */
+    var codes = ['all'];
+    Object.keys(COMPANIES).forEach(function(c){ if(c !== 'all' && codes.indexOf(c) < 0) codes.push(c); });
+    var opts = codes.map(function(code){
+      return {
+        code: code,
+        name: code === 'all' ? '전체 통합' : (COMPANIES[code] || '고객사 미지정'),
+        desc: countText(code) + (code === 'all' ? ' · 모든 고객사를 함께 봅니다' : '')
+      };
+    });
     var h = '<div class="grip"></div>' +
       '<div class="sheet-head"><h2 class="sheet-title">고객사 선택</h2>' +
       '<button type="button" class="xbtn" data-act="close-sheet" aria-label="닫기">' + IC.x + '</button></div>' +
@@ -1825,7 +1830,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
       h += '<button type="button" class="co-opt" data-act="co-select" data-co="' + o.code + '" aria-pressed="' + on + '">' +
         '<span><b>' + esc(o.name) + '</b><small>' + esc(o.desc) + '</small></span>' + IC.checkChk + '</button>';
     });
-    h += '</div><div class="sheet-note">시연 데이터 · 이 브라우저에만 저장(시연)</div></div>';
+    h += '</div><div class="sheet-note">' + (isDemo() ? '시연 데이터 · 이 브라우저에만 저장(시연)' : 'Supabase 실데이터 · 고른 고객사 기준으로 표시') + '</div></div>';
     return sheetShell(h, 'bottom', '고객사 선택');
   }
 
@@ -2040,7 +2045,7 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
     var defCo = (state.company !== 'all' && COMPANIES[state.company]) ? state.company : (coKeys[0] || '');
     var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
       '<h2>장비 등록</h2><span class="full-count"></span></div>';
-    h += '<div class="sheet-body"><p class="sheet-desc">새 장비를 등록하면 장비 목록과 전체 대수에 바로 반영됩니다. (시연 · 이 브라우저에만 저장)</p>' +
+    h += '<div class="sheet-body"><p class="sheet-desc">새 장비를 등록하면 장비 목록과 전체 대수에 바로 반영됩니다.' + (isDemo() ? ' (시연 · 이 브라우저에만 저장)' : '') + '</p>' +
       '<form class="form" id="addForm">' +
       '<label class="field"><span>고객사</span><select id="fCompany">' +
       coKeys.map(function(c){ return '<option value="' + esc(c) + '"' + (defCo === c ? ' selected' : '') + '>' + esc(COMPANIES[c]) + '</option>'; }).join('') +
