@@ -13,6 +13,7 @@
 <meta name="application-name" content="K-TECK 관리">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<meta name="color-scheme" content="light">
 <title>K-TECK 측정종합관리 통합판</title>
 <style>
   /* =========================================================
@@ -20,6 +21,7 @@
      ========================================================= */
   :root{
     color-scheme: light;
+    color-scheme: light only;
     --bg:#FFFFFF;
     --page:#EEF1F4;
     --card:#F4F6F8;
@@ -96,82 +98,6 @@
     --rec3a:#FFEFC2; --rec3b:#FFDD66; --rec3t:#1A1A1A;
     --toast-bg:#111111; --toast-fg:#FFD500;
     --qt1:#111111; --qt2:#FFD500; --qt3:#111111; --qt4:#FFD500; --qic:#FFFFFF;
-  }
-
-  @media (prefers-color-scheme: dark){
-    :root{
-      color-scheme: dark;
-      --bg:#0F1319;
-      --page:#070A0E;
-      --card:#191F28;
-      --card-2:#252E3A;
-      --text:#F1F4F8;
-      --text-2:#B8C1CC;
-      --text-3:#8D99A8;
-      --line:#242C37;
-      --line-2:#333D4B;
-      --hero-a:#9CECE8;
-      --hero-b:#B8F2EE;
-      --hero-ink:#0B3A39;
-      --hero-sub:rgba(11,58,57,.8);
-      --hero-pill:rgba(11,58,57,.5);
-      --hero-pill-off:rgba(11,58,57,.3);
-      --hero-led:#0E9F8F;
-      --hero-btn-bg:rgba(255,255,255,.62);
-      --hero-btn-ink:#0B3A39;
-      --hero-btn-active:rgba(255,255,255,.82);
-      --navy-tile:#42506A;
-      --bad:#FF8A94; --bad-bg:rgba(240,68,82,.16);
-      --warn:#FFC766; --warn-bg:rgba(255,180,50,.14);
-      --ok:#5EEAD4; --ok-bg:rgba(20,184,166,.15);
-      --info:#8FB8FF; --info-bg:rgba(49,130,246,.18);
-      --mut:#A6B0BD; --mut-bg:rgba(255,255,255,.09);
-      --bar-ok:#2DD4BF; --bar-warn:#FBBF24; --bar-bad:#FB7185;
-      --check-bg:#0E9F8F; --check-fg:#FFFFFF;
-      --badge-bg:#F04452; --badge-fg:#FFFFFF;
-      --focus:#8FB8FF;
-      --rec1a:#2A2450; --rec1b:#3A3270; --rec1t:#ECE7FF;
-      --rec2a:#10312F; --rec2b:#164643; --rec2t:#D6F5F0;
-      --rec3a:#122542; --rec3b:#1A3358; --rec3t:#DCE9FF;
-      --toast-bg:#2A3442; --toast-fg:#FFFFFF;
-    }
-    html[data-theme="ktech"]{
-      --bg:#111214;
-      --page:#07080A;
-      --card:#1B1C1F;
-      --card-2:#282A2E;
-      --text:#F5F5F2;
-      --text-2:#C2C1BA;
-      --text-3:#9C9B93;
-      --line:#24262A;
-      --line-2:#34373C;
-      --hero-a:#FFD500;
-      --hero-b:#FFC400;
-      --hero-ink:#111111;
-      --hero-sub:rgba(17,17,17,.74);
-      --hero-pill:rgba(17,17,17,.55);
-      --hero-pill-off:rgba(17,17,17,.3);
-      --hero-led:#111111;
-      --hero-btn-bg:#111111;
-      --hero-btn-ink:#FFD500;
-      --hero-btn-active:#000000;
-      --teal:#FFD500;
-      --navy-tile:#2A2C30;
-      --bad:#FF8A80; --bad-bg:rgba(240,68,82,.16);
-      --warn:#FFD86B; --warn-bg:rgba(255,200,0,.14);
-      --ok:#FFD500; --ok-bg:rgba(255,213,0,.15);
-      --info:#8FB8FF; --info-bg:rgba(49,130,246,.18);
-      --mut:#A9A79F; --mut-bg:rgba(255,255,255,.09);
-      --bar-ok:#FFD500; --bar-warn:#FFC400; --bar-bad:#FF8A80;
-      --check-bg:#FFD500; --check-fg:#111111;
-      --badge-bg:#FFD500; --badge-fg:#111111;
-      --focus:#FFD500;
-      --rec1a:#3A3410; --rec1b:#4D4510; --rec1t:#FFEFB0;
-      --rec2a:#23241F; --rec2b:#2E302A; --rec2t:#F2F1EA;
-      --rec3a:#3A3410; --rec3b:#4D4510; --rec3t:#FFEFB0;
-      --toast-bg:#FFD500; --toast-fg:#111111;
-      --qt1:#2A2C30; --qt2:#FFD500; --qt3:#2A2C30; --qt4:#FFD500; --qic:#FFFFFF;
-    }
   }
 
   *{box-sizing:border-box}
@@ -328,10 +254,6 @@
   .qt-violet{background:var(--qt4)}
   html[data-theme="ktech"] .qt-teal svg,
   html[data-theme="ktech"] .qt-violet svg{stroke:#111111}
-  @media (prefers-color-scheme: dark){
-    html[data-theme="ktech"] .qt-teal svg,
-    html[data-theme="ktech"] .qt-violet svg{stroke:#111111}
-  }
   .quick-lb{font-size:13.5px;font-weight:600;letter-spacing:-0.02em;color:var(--text);white-space:nowrap}
 
   /* 이번 달 현황 카드 */
@@ -380,12 +302,6 @@
   html[data-theme="ktech"] .rec-card.t1 .rec-tag{color:#111111}
   html[data-theme="ktech"] .rec-card.t2 .rec-tag{color:#111111}
   html[data-theme="ktech"] .rec-card.t3 .rec-tag{color:#111111}
-  @media (prefers-color-scheme: dark){
-    .rec-tag{background:rgba(255,255,255,.14)}
-    .rec-card.t1 .rec-tag{color:#CFC3FF}
-    .rec-card.t2 .rec-tag{color:#9EEEDD}
-    .rec-card.t3 .rec-tag{color:#A9C9FF}
-  }
   .rec-title{font-size:16px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;margin-top:3px}
   .rec-sub{font-size:12.5px;font-weight:500;opacity:.82;line-height:1.45;flex:1}
   .rec-act{
