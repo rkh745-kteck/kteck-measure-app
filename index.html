@@ -3016,7 +3016,13 @@ window.KTECK_SUPABASE_CONFIG = { url: 'https://tavbkbdrqnbknlhpgcsp.supabase.co'
       }
     }catch(err){
       document.body.classList.add('sb-login');
-      renderLogin('form', (err && err.message) ? err.message : '연결하지 못했습니다.');
+      var emsg = (err && err.message) ? err.message : '연결하지 못했습니다.';
+      if(String(emsg).indexOf('불러오지') >= 0){
+        /* 미니앱(오프라인)처럼 바깥 네트워크가 막힌 곳: 시연 미리보기로 안내 */
+        renderLogin('form', '지금 화면에서는 로그인 서버에 연결할 수 없습니다. 아래 「로그인 없이 시연 화면 미리보기」로 화면을 확인해 주세요.', true);
+      } else {
+        renderLogin('form', emsg);
+      }
     }
   }
 
