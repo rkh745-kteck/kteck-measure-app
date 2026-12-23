@@ -58,7 +58,7 @@
     --rec3a:#E7F0FF; --rec3b:#D2E2FF; --rec3t:#14305B;
     --toast-bg:#191F28; --toast-fg:#FFFFFF;
     --qt1:#3182F6; --qt2:#00B8A9; --qt3:#191F28; --qt4:#7C5CFF; --qic:#FFFFFF;
-    --tabh:62px; --footh:40px;
+    --tabh:62px;
   }
   /* 케이텍 노랑·검정 (라이트) */
   html[data-theme="ktech"]{
@@ -75,8 +75,8 @@
     --hero-b:#FFC400;
     --hero-ink:#111111;
     --hero-sub:rgba(17,17,17,.72);
-    --hero-pill:rgba(17,17,17,.55);
-    --hero-pill-off:rgba(17,17,17,.3);
+    --hero-pill:rgba(17,17,17,.72);
+    --hero-pill-off:rgba(17,17,17,.32);
     --hero-led:#111111;
     --hero-btn-bg:#111111;
     --hero-btn-ink:#FFD500;
@@ -123,22 +123,24 @@
   .wrap{
     max-width:760px;margin:0 auto;background:var(--bg);min-height:100dvh;
     position:relative;
+    /* 하단 탭바(고정)에 가려지지 않도록 탭바 높이 + 안전영역 + 여유 24px 확보 */
+    padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 24px);
   }
   @media (min-width:760px){
     .wrap{box-shadow:0 0 0 1px var(--line)}
   }
 
   /* ---------- 상단 헤더 ---------- */
-  .topbar{display:flex;flex-direction:column;gap:8px;padding:14px 20px 4px}
-  .top-row{display:flex;align-items:center;gap:8px}
-  .brand{margin:0;font-size:23px;font-weight:800;letter-spacing:-0.03em;line-height:1.3;flex:1;min-width:0;white-space:nowrap}
-  .theme-switch{display:inline-flex;align-items:center;gap:2px;height:42px;padding:3px;border-radius:999px;background:var(--card);flex:none}
+  .topbar{display:flex;flex-direction:column;gap:7px;padding:calc(12px + env(safe-area-inset-top)) 20px 4px}
+  .top-row{display:flex;align-items:center;gap:8px;min-height:44px}
+  .brand{margin:0;font-size:23px;font-weight:800;letter-spacing:-0.035em;line-height:1;flex:1;min-width:0;white-space:nowrap}
+  .theme-switch{display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:999px;background:var(--card);flex:none}
   .ts-btn{
-    height:36px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--text-2);
-    font-size:12px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;
-    display:inline-flex;align-items:center;gap:5px;
+    height:34px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--text-2);
+    font-size:11.5px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:4px;line-height:1;
   }
-  .ts-btn .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+  .ts-btn .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
   .ts-btn[data-theme="mint"] .dot{background:#5FDAD2;box-shadow:inset 0 0 0 1.5px rgba(11,58,57,.35)}
   .ts-btn[data-theme="ktech"] .dot{background:#FFD500;box-shadow:inset 0 0 0 1.5px #111111}
   .ts-btn[aria-pressed="true"]{background:var(--text);color:var(--bg)}
@@ -149,24 +151,24 @@
 
   .top-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
   .co-pill{
-    height:38px;max-width:160px;padding:0 9px 0 14px;border-radius:999px;border:1.5px solid var(--text);
-    background:transparent;font-size:13.5px;font-weight:700;letter-spacing:-0.01em;
+    height:36px;max-width:160px;padding:0 8px 0 13px;border-radius:999px;border:1.5px solid var(--text);
+    background:transparent;font-size:13px;font-weight:700;letter-spacing:-0.01em;
     display:inline-flex;align-items:center;gap:3px;white-space:nowrap;min-width:0;
   }
   .co-pill span{overflow:hidden;text-overflow:ellipsis}
   .co-pill svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fill:none;flex:none;stroke-linecap:round;stroke-linejoin:round}
   .crit-note{
-    font-size:11px;font-weight:700;color:var(--text-2);letter-spacing:-0.02em;white-space:nowrap;flex:none;
-    background:var(--card);padding:7px 11px;border-radius:999px;line-height:1.2;
+    font-size:10.5px;font-weight:700;color:var(--text-2);letter-spacing:-0.02em;white-space:nowrap;flex:none;
+    background:var(--card);padding:6px 10px;border-radius:999px;line-height:1.25;
   }
 
   /* ---------- 본문 ---------- */
   .view{
-    padding:4px 20px 0;
-    padding-bottom:calc(var(--tabh) + var(--footh) + env(safe-area-inset-bottom) + 64px);
+    padding:2px 20px 0;
+    padding-bottom:4px;
   }
-  .section{margin-top:22px}
-  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;min-height:32px}
+  .section{margin-top:20px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;min-height:32px}
   .sec-title{margin:0;font-size:20px;font-weight:800;letter-spacing:-0.03em;line-height:1.3}
   .sec-link{
     display:inline-flex;align-items:center;gap:1px;border:0;background:transparent;color:var(--text-2);
@@ -180,35 +182,36 @@
   /* 1줄 경고 배너 */
   .alert{
     width:100%;display:flex;align-items:center;gap:10px;background:var(--card);border:0;
-    border-radius:18px;padding:16px 16px;text-align:left;min-height:60px;
+    border-radius:18px;padding:13px 14px 13px 16px;text-align:left;min-height:58px;
+    transition:transform .08s ease, background .12s ease;
   }
-  .alert:active{background:var(--card-2)}
+  .alert:active{background:var(--card-2);transform:scale(.99)}
   .alert-ic{width:24px;height:24px;flex:none;color:var(--bad)}
   .alert.ok .alert-ic{color:var(--ok)}
-  .alert-txt{flex:1;font-size:15.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.4}
+  .alert-txt{flex:1;font-size:14.5px;font-weight:700;letter-spacing:-0.025em;line-height:1.4}
   .alert .chev{flex:none;color:var(--text-3);stroke-width:2.4}
 
   /* 메인 하이라이트 카드 */
   .hero{
-    margin-top:12px;border-radius:28px;padding:17px 22px 18px;color:var(--hero-ink);
+    margin-top:10px;border-radius:24px;padding:15px 20px 17px;color:var(--hero-ink);
     background:linear-gradient(150deg,var(--hero-a) 0%,var(--hero-b) 100%);
-    position:relative;overflow:hidden;
+    position:relative;overflow:hidden;box-shadow:none;
   }
   .hero-top{display:flex;align-items:center;justify-content:space-between}
   .status-pill{
-    display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;
-    border:1.5px solid var(--hero-pill);background:transparent;font-size:12.5px;font-weight:700;
-    color:var(--hero-ink);letter-spacing:-0.01em;
+    display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;
+    border:1.5px solid var(--hero-pill);background:transparent;font-size:12px;font-weight:800;
+    color:var(--hero-ink);letter-spacing:-0.01em;line-height:1;
   }
   .status-pill .led{width:7px;height:7px;border-radius:50%;background:var(--hero-led)}
   .status-pill.off{border-color:var(--hero-pill-off);color:var(--hero-sub)}
   .status-pill.off .led{background:var(--hero-sub)}
   .hero-go{width:44px;height:44px;margin:-8px -10px -8px 0;border:0;background:transparent;border-radius:50%;display:grid;place-items:center}
   .hero-go svg{width:22px;height:22px;stroke:var(--hero-ink);opacity:.8}
-  .hero-main{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:4px}
-  .hero-num{display:flex;align-items:baseline;gap:5px;line-height:1.05;letter-spacing:-0.04em}
+  .hero-main{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:2px}
+  .hero-num{display:flex;align-items:baseline;gap:5px;line-height:1.05;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
   .hero-num .hn-pre{font-size:22px;font-weight:800}
-  .hero-num b{font-size:46px;font-weight:800}
+  .hero-num b{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums}
   .hero-num .hn-unit{font-size:22px;font-weight:800}
   .hero-total{
     display:inline-flex;align-items:center;gap:1px;border:0;background:transparent;
@@ -216,45 +219,46 @@
     white-space:nowrap;letter-spacing:-0.01em;
   }
   .hero-total svg{width:18px;height:18px}
-  .hero-sub{font-size:12.5px;font-weight:600;color:var(--hero-sub);margin-top:3px;letter-spacing:-0.01em;line-height:1.5}
+  .hero-sub{font-size:12px;font-weight:600;color:var(--hero-sub);margin-top:2px;letter-spacing:-0.01em;line-height:1.55}
   .hero-sub b{font-weight:800}
   .hero-btn{
-    margin-top:12px;width:100%;height:54px;border:0;border-radius:16px;background:var(--hero-btn-bg);
-    color:var(--hero-btn-ink);font-size:16.5px;font-weight:800;letter-spacing:-0.02em;
+    margin-top:11px;width:100%;height:52px;border:0;border-radius:14px;background:var(--hero-btn-bg);
+    color:var(--hero-btn-ink);font-size:16px;font-weight:800;letter-spacing:-0.02em;
     display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s ease, background .12s ease;
   }
-  .hero-btn:active{background:var(--hero-btn-active)}
+  .hero-btn:active{background:var(--hero-btn-active);transform:scale(0.98)}
 
   /* KPI 요약 3칸 */
   .kpi-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-  .kpi{background:var(--card);border-radius:18px;padding:14px 12px 12px;min-width:0}
-  .kpi small{display:block;font-size:11.5px;font-weight:700;color:var(--text-2);letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .kpi b{display:block;font-size:25px;font-weight:800;letter-spacing:-0.03em;line-height:1.25;margin-top:2px}
-  .kpi b i{font-style:normal;font-size:12.5px;font-weight:700;margin-left:1px;letter-spacing:-0.01em}
+  .kpi{background:var(--card);border-radius:18px;padding:13px 12px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;min-height:78px}
+  .kpi small{display:block;font-size:11px;font-weight:700;color:var(--text-2);letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+  .kpi b{display:block;font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi b i{font-style:normal;font-size:12px;font-weight:700;margin-left:2px;letter-spacing:-0.01em}
   .kpi.k-over b{color:var(--bad)}
   .kpi.k-soon b{color:var(--warn)}
   .kpi.k-ok b{color:var(--ok)}
-  .kpi-note{margin:8px 4px 0;font-size:11.5px;color:var(--text-3);line-height:1.5;font-weight:500}
+  .kpi-note{margin:8px 2px 0;font-size:11px;color:var(--text-2);line-height:1.55;font-weight:500;letter-spacing:-0.01em}
 
   /* 4열 아이콘 퀵메뉴 */
   .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .quick-item{
-    display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:0;
-    padding:4px 2px 6px;min-height:90px;border-radius:16px;min-width:0;
+    display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;
+    padding:4px 2px 4px;min-height:88px;border-radius:16px;min-width:0;
   }
   .quick-item:active .quick-ic{transform:scale(.95)}
   .quick-ic{
-    width:60px;height:60px;border-radius:20px;display:grid;place-items:center;color:#fff;
-    box-shadow:0 10px 18px -12px rgba(25,31,40,.5);transition:transform .1s ease;
+    width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#fff;
+    box-shadow:0 6px 12px -8px rgba(17,17,17,.28);transition:transform .1s ease;
   }
-  .quick-ic svg{width:29px;height:29px;stroke:var(--qic);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .quick-ic svg{width:28px;height:28px;stroke:var(--qic);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .qt-blue{background:var(--qt1)}
   .qt-teal{background:var(--qt2)}
   .qt-navy{background:var(--qt3)}
   .qt-violet{background:var(--qt4)}
   html[data-theme="ktech"] .qt-teal svg,
   html[data-theme="ktech"] .qt-violet svg{stroke:#111111}
-  .quick-lb{font-size:13.5px;font-weight:600;letter-spacing:-0.02em;color:var(--text);white-space:nowrap}
+  .quick-lb{font-size:13px;font-weight:600;letter-spacing:-0.02em;color:var(--text);white-space:nowrap}
 
   /* 이번 달 현황 카드 */
   .month-card{background:var(--card);border-radius:20px;padding:19px 20px 17px}
@@ -463,13 +467,12 @@
   .btn.done{filter:brightness(1.15)}
   .q-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 10px;min-height:36px}
 
-  /* ---------- 하단 고정 표기 + 탭바 ---------- */
+  /* ---------- 하단 브랜드 표기(본문 흐름 맨 아래) + 탭바 ---------- */
   .foot-bar{
-    position:fixed;left:0;right:0;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));z-index:30;
-    background:var(--bg);border-top:1px solid var(--line);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    height:var(--footh);font-size:10.5px;line-height:1.3;color:var(--text-3);letter-spacing:-0.01em;
-    text-align:center;padding:0 10px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    margin:12px 20px 0;padding:16px 12px 4px;border-top:1px solid var(--line);
+    font-size:10.5px;line-height:1.5;color:var(--text-3);letter-spacing:-0.01em;
+    text-align:center;
   }
   .foot-bar b{font-weight:700;color:var(--text-2)}
   .tabbar{
@@ -481,7 +484,8 @@
     border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:3px;color:var(--text-3);min-width:0;padding:0;
   }
-  .tab-ic{position:relative;display:block}
+  .tab-ic{position:relative;display:block;transition:transform .08s ease}
+  .tab:active .tab-ic{transform:scale(.94)}
   .tab-ic svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .tab-lb{font-size:11.5px;font-weight:600;letter-spacing:-0.02em}
   .tab.on{color:var(--text)}
@@ -495,7 +499,7 @@
 
   /* ---------- 토스트 ---------- */
   .toast{
-    position:fixed;left:50%;bottom:calc(var(--tabh) + var(--footh) + env(safe-area-inset-bottom) + 12px);
+    position:fixed;left:50%;bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px);
     transform:translate(-50%, 12px);width:min(calc(100% - 28px), 560px);z-index:90;
     background:var(--toast-bg);color:var(--toast-fg);border-radius:16px;padding:14px 16px 15px;
     display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none;
@@ -680,18 +684,22 @@
 
   .csv-link{display:none}
 
-  /* ---------- PWA: 홈 화면에 추가 1줄 팁 ---------- */
+  /* ---------- 탭 전환 애니메이션 (180ms fade-in + slight lift) ---------- */
+  @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .view.view-in{animation:viewIn 180ms cubic-bezier(.22,.61,.36,1) both}
+
+  /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
-    margin:6px 20px 0;padding:7px 6px 7px 12px;border-radius:12px;
-    background:var(--card);color:var(--text-2);font-size:11.5px;font-weight:600;
-    line-height:1.35;letter-spacing:-0.01em;
+    margin:4px 20px 0;padding:4px 4px 4px 11px;border-radius:10px;
+    background:var(--card);color:var(--text-2);font-size:11px;font-weight:600;
+    line-height:1.35;letter-spacing:-0.01em;min-height:28px;
   }
   .pwa-tip[hidden]{display:none}
   .pwa-tip b{color:var(--text);font-weight:800}
   .pwa-tip-x{
-    flex:none;width:28px;height:28px;border:0;border-radius:8px;background:transparent;
-    color:var(--text-3);font-size:13px;font-weight:800;display:grid;place-items:center;
+    flex:none;width:24px;height:24px;border:0;border-radius:8px;background:transparent;
+    color:var(--text-3);font-size:11px;font-weight:800;display:grid;place-items:center;
   }
   @media (display-mode: standalone){
     .pwa-tip{display:none !important}
@@ -729,11 +737,10 @@
     <button type="button" class="pwa-tip-x" id="pwaTipClose" aria-label="안내 닫기">✕</button>
   </div>
   <main id="view" class="view"></main>
-</div>
-
-<div class="foot-bar" id="footBar">
-  <span><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></span>
-  <span>시연 데이터 · 이 브라우저에만 저장(시연)</span>
+  <footer class="foot-bar" id="footBar">
+    <span><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></span>
+    <span>시연 데이터 · 이 브라우저에만 저장(시연)</span>
+  </footer>
 </div>
 
 <nav class="tabbar" id="tabbar" aria-label="주요 메뉴"></nav>
@@ -1328,7 +1335,7 @@
       '<div class="kpi k-soon"><small>30일 이내 임박</small><b>' + kpi.soon + '<i>건</i></b></div>' +
       '<div class="kpi k-ok"><small>정상 관리 중</small><b>' + kpi.ok + '<i>건</i></b></div>' +
       '</section>';
-    h += '<p class="kpi-note">임박 = 기한 지남 + 30일 이내 · 배너·카드·현황 모두 같은 계산' + (kpi.unknown ? ' · 주기 미설정 ' + kpi.unknown + '건은 제외' : '') + '</p>';
+    h += '<p class="kpi-note">임박 = 기한 지남 + 30일 이내 · 배너·카드·현황 동일 계산' + (kpi.unknown ? ' · 주기 미설정 ' + kpi.unknown + '건 제외' : '') + '</p>';
 
     /* 4) 4열 퀵메뉴 */
     h += '<section class="section">';
@@ -1916,6 +1923,7 @@
     showToast(t === 'ktech' ? '케이텍 노랑·검정 테마로 바꿨어요' : '민트 테마로 바꿨어요');
   }
 
+  var lastRenderedTab = null;
   function render(){
     var co = state.company;
     $('coPillLabel').textContent = coPillText(co);
@@ -1928,6 +1936,13 @@
     else v.innerHTML = viewQuote();
     renderTabbar();
     renderSheet();
+    /* 탭이 실제로 바뀐 경우에만 180ms 페이드·슬라이드 인 */
+    if(lastRenderedTab !== null && lastRenderedTab !== state.tab){
+      v.classList.remove('view-in');
+      void v.offsetWidth;
+      v.classList.add('view-in');
+    }
+    lastRenderedTab = state.tab;
   }
 
   /* =====================================================================
