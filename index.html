@@ -688,6 +688,65 @@
   @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
   .view.view-in{animation:viewIn 180ms cubic-bezier(.22,.61,.36,1) both}
 
+  /* ---------- v4: 역할 미리보기 · 고객 전용 · 관리자 대시보드 ---------- */
+  .role-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
+  .role-bar[hidden]{display:none}
+  .role-cap{font-size:10.5px;font-weight:700;color:var(--text-3);letter-spacing:-0.01em;flex:none}
+  .role-seg{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--card);flex:1;min-width:0}
+  .role-btn{
+    flex:1;min-width:0;height:34px;padding:0 10px;border:0;border-radius:999px;background:transparent;
+    color:var(--text-2);font-size:11.5px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;
+    display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  }
+  .role-btn.on{background:var(--text);color:var(--bg)}
+  .role-user{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .role-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;flex:none}
+  .role-logout{flex:none;background:var(--card);color:var(--text);padding:0 14px}
+  .cust-chip{
+    display:inline-flex;align-items:center;height:36px;max-width:210px;padding:0 14px;border-radius:999px;
+    background:var(--text);color:var(--bg);font-size:13px;font-weight:800;letter-spacing:-0.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+  .cust-chip[hidden]{display:none}
+  .co-pill[hidden]{display:none}
+  .head-actions.single{grid-template-columns:1fr}
+
+  .admin-dash .sec-sub{font-size:11px;font-weight:700;color:var(--text-2);background:var(--card);padding:5px 10px;border-radius:999px}
+  .adash-list{display:grid;gap:8px}
+  .adash-card{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:18px;
+    background:var(--card);padding:13px 12px 13px 16px;min-height:64px;min-width:0;
+  }
+  .adash-card.on{box-shadow:inset 0 0 0 2px var(--text)}
+  .adash-card:active{background:var(--card-2)}
+  .adash-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .adash-main b{font-size:14.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .adash-main small{font-size:11.5px;font-weight:500;color:var(--text-2);line-height:1.4}
+  .adash-badges{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+  .abab{font-style:normal;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;line-height:1.3}
+  .abab.bad{background:var(--bad-bg);color:var(--bad)}
+  .abab.warn{background:var(--warn-bg);color:var(--warn)}
+  .abab.ok{background:var(--ok-bg);color:var(--ok)}
+  .adash-card .chev{flex:none;color:var(--text-3);width:17px;height:17px}
+
+  .q-sent{background:var(--ok-bg);color:var(--ok);border-radius:14px;padding:12px 14px;font-size:12.5px;font-weight:700;line-height:1.5;margin-top:2px}
+
+  /* Supabase 이메일 로그인 화면 */
+  body.sb-login .wrap, body.sb-login .tabbar{display:none}
+  #loginRoot[hidden]{display:none}
+  .login-root{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom));background:var(--page)}
+  .login-card{width:100%;max-width:400px;background:var(--bg);border-radius:24px;padding:30px 22px 22px;box-shadow:0 20px 50px -30px rgba(17,17,17,.35)}
+  .login-logo{width:52px;height:52px;border-radius:16px;background:var(--text);color:#FFD500;font-size:28px;font-weight:800;display:grid;place-items:center;margin:0 auto 14px;letter-spacing:-0.04em}
+  .login-title{margin:0;text-align:center;font-size:23px;font-weight:800;letter-spacing:-0.03em}
+  .login-sub{margin:8px 0 20px;text-align:center;font-size:12.5px;color:var(--text-2);line-height:1.55;font-weight:500}
+  .login-form{display:grid;gap:11px}
+  .login-err{margin:2px 0 0;background:var(--bad-bg);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.45}
+  .login-err.ok{background:var(--ok-bg);color:var(--ok)}
+  .login-link{display:block;width:100%;margin-top:12px;min-height:44px;border:0;background:transparent;color:var(--text-2);font-size:12.5px;font-weight:700;text-decoration:underline;border-radius:12px}
+  .login-load{text-align:center;font-size:13px;color:var(--text-2);margin:6px 0 0}
+  .login-foot{margin-top:16px;text-align:center;font-size:10.5px;color:var(--text-3)}
+  .login-foot b{font-weight:700;color:var(--text-2)}
+
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -712,6 +771,8 @@
 </head>
 <body>
 
+<div id="loginRoot" class="login-root" hidden></div>
+
 <div class="wrap">
   <header class="topbar">
     <div class="top-row">
@@ -729,8 +790,10 @@
         <span id="coPillLabel">전체 통합</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
       </button>
+      <span class="cust-chip" id="custChip" hidden></span>
       <span class="crit-note" id="critNote">임박 = 기한 지남 + 30일 이내</span>
     </div>
+    <div class="role-bar" id="roleBar" hidden></div>
   </header>
   <div class="pwa-tip" id="pwaTip" role="note" hidden>
     <span>📱 메뉴 → <b>«홈 화면에 추가»</b>로 앱처럼 열기</span>
@@ -750,6 +813,19 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="sheetRoot"></div>
 
+<script>
+/* =====================================================================
+   Supabase 연결 설정 슬롯 (v4)
+   · 아래 url · anonKey 가 모두 비어 있으면 → 시연/미리보기 모드
+     (상단 '화면 미리보기: 관리자 모드 / 고객 모드' 로 역할을 미리 봅니다)
+   · 무료 Supabase 프로젝트를 만든 뒤 두 값을 채우면 → 이메일 로그인 화면이
+     먼저 나오고, 로그인한 계정의 profiles.role 에 따라
+     관리자 화면 / 고객(자기 회사 전용) 화면으로 자동 분기합니다.
+   · 자세한 연결 방법: work/kteck_measure_pwa/supabase/INTEGRATION_GUIDE.md
+   · ⚠️ service_role 키는 절대 넣지 마세요. anon public 키만 사용합니다.
+   ===================================================================== */
+window.KTECK_SUPABASE_CONFIG = { url: '', anonKey: '' };
+</script>
 <script>
 (function(){
   'use strict';
@@ -808,14 +884,13 @@
     return co === 'all' ? '전체 통합' : (COMPANIES[co] || '고객사 미지정');
   }
   function coPillText(code){
-    if(code === 'daehan') return '대한석면';
-    if(code === 'ecomac') return '에코맥';
-    return '전체 통합';
+    if(code === 'all') return '전체 통합';
+    if(CO_INFO[code] && CO_INFO[code].short) return CO_INFO[code].short;
+    return COMPANIES[code] || '고객사';
   }
   function coShort(code){
-    if(code === 'daehan') return '대한석면환경연구원';
-    if(code === 'ecomac') return '에코맥';
-    return '고객사 미지정';
+    if(CO_INFO[code]) return CO_INFO[code].name;
+    return COMPANIES[code] || '고객사 미지정';
   }
   function fmtBudget(v){
     var s = String(v == null ? '' : v).trim();
@@ -867,9 +942,26 @@
   function ssSet(k, v){ SS[k] = v; try{ sessionStorage.setItem(k, v); }catch(e){} }
 
   /* =====================================================================
+     2-B. Supabase 설정 슬롯 · 실데이터 캐시 (v4)
+     ===================================================================== */
+  var SB_CFG = window.KTECK_SUPABASE_CONFIG || {};
+  function supabaseEnabled(){
+    return !!(SB_CFG && String(SB_CFG.url || '').trim() && String(SB_CFG.anonKey || '').trim());
+  }
+  var DB = { active:false, eqs:[], cons:[], cals:[], logs:[], quoteRequests:[] };
+  var SB = { lib:null, client:null, user:null, profile:null };
+
+  /* =====================================================================
      3. 상수·아이콘
      ===================================================================== */
+  /* COMPANIES · CO_INFO 는 시연 모드에서는 아래 데모 값, Supabase 모드에서는
+     DB(companies)에서 불러온 값으로 채워진다. */
   var COMPANIES = { daehan: '(주)대한석면환경연구원', ecomac: '에코맥' };
+  var CO_INFO = {
+    daehan: { name: '(주)대한석면환경연구원', short: '대한석면' },
+    ecomac: { name: '에코맥', short: '에코맥' }
+  };
+  var DEMO_CUSTOMER = 'daehan';   /* 고객 모드 미리보기의 고정 고객사 */
   var CATS = ['대기·실내공기질', '가스분석', '미세먼지', '수질·기타'];
   var P = { eq: 'kmf_eq_', con: 'kmf_con_', cal: 'kmf_cal_', log: 'kmf_log_', pick: 'kmf_pick_' };
   var ACK_KEY = 'kmf_budget_ack';
@@ -961,11 +1053,18 @@
     });
     return out;
   }
-  function getEqs(){ return getAll(P.eq); }
-  function getCons(){ return getAll(P.con); }
-  function getCals(){ return getAll(P.cal); }
-  function getLogs(){ return getAll(P.log); }
-  function getOne(type, uid){ var raw = lsGet(P[type] + uid); if(!raw) return null; try{ return JSON.parse(raw); }catch(e){ return null; } }
+  function getEqs(){ return DB.active ? DB.eqs.slice() : getAll(P.eq); }
+  function getCons(){ return DB.active ? DB.cons.slice() : getAll(P.con); }
+  function getCals(){ return DB.active ? DB.cals.slice() : getAll(P.cal); }
+  function getLogs(){ return DB.active ? DB.logs.slice() : getAll(P.log); }
+  function getOne(type, uid){
+    if(DB.active){
+      var arr = type === 'eq' ? DB.eqs : type === 'con' ? DB.cons : type === 'cal' ? DB.cals : DB.logs;
+      for(var i = 0; i < arr.length; i++){ if(arr[i].uid === uid) return arr[i]; }
+      return null;
+    }
+    var raw = lsGet(P[type] + uid); if(!raw) return null; try{ return JSON.parse(raw); }catch(e){ return null; }
+  }
   function saveItem(type, item){ lsSet(P[type] + item.uid, JSON.stringify(item)); }
   function removeItem(type, uid){ lsDel(P[type] + uid); }
   function typeOfUid(uid){
@@ -984,10 +1083,26 @@
     filterCon: 'all',
     filterCal: 'all',
     sheet: null,
-    resetAsk: false
+    resetAsk: false,
+    role: supabaseEnabled() ? 'guest' : 'admin',
+    previewRole: 'admin',
+    lastQuoteSent: null,
+    loginEmail: ''
   };
   if(['home', 'equip', 'con', 'cal', 'quote'].indexOf(state.tab) < 0) state.tab = 'home';
-  if(state.company !== 'all' && !COMPANIES[state.company]) state.company = 'all';
+  if(!supabaseEnabled()){
+    /* 시연 모드: 역할 미리보기 (sessionStorage · 탭에만 저장) */
+    state.previewRole = ssGet('kmf_role_preview') === 'customer' ? 'customer' : 'admin';
+    state.role = state.previewRole;
+    if(state.role === 'customer'){
+      state.company = DEMO_CUSTOMER;
+    } else if(state.company !== 'all' && !COMPANIES[state.company]){
+      state.company = 'all';
+    }
+  }
+  function isCustomer(){ return state.role === 'customer'; }
+  function isAdmin(){ return state.role === 'admin'; }
+  function isDemo(){ return !supabaseEnabled(); }
 
   function inCo(x){ return state.company === 'all' || x.company === state.company; }
   function logInCo(l){ return state.company === 'all' || l.company === state.company; }
@@ -1142,6 +1257,7 @@
   }
 
   function certNo(c){
+    if(c && c._cert_no) return c._cert_no;
     var d = String(c.lastDate || T0).replace(/-/g, '');
     var tail = String(c.serial || c.uid).replace(/[^0-9A-Za-z]/g, '').toUpperCase();
     tail = tail.slice(-4) || '0000';
@@ -1282,7 +1398,8 @@
       add:   { label:'장비등록', cls:'qt-blue',   icon:IC.qAdd },
       logs:  { label:'교체기록', cls:'qt-teal',   icon:IC.qLog },
       cal:   { label:'정도검사', cls:'qt-navy',   icon:IC.qCal },
-      certs: { label:'성적서함', cls:'qt-violet', icon:IC.qCert }
+      certs: { label:'성적서함', cls:'qt-violet', icon:IC.qCert },
+      quote: { label:'견적 요청', cls:'qt-blue',   icon:IC.doc }
     };
     var it = map[q];
     return '<button type="button" class="quick-item" data-act="quick" data-q="' + q + '">' +
@@ -1298,6 +1415,29 @@
       '<span class="rec-sub">' + esc(r.sub) + '</span>' +
       '<button type="button" class="rec-act" data-act="rec-add" data-uid="' + esc(r.uid) + '">' + (picked ? '견적함에서 보기' : '견적 담기') + '</button>' +
       '</div>';
+  }
+
+  /* 관리자 대시보드 — 임박 고객사 한눈에 보기 (관리자 모드 전용) */
+  function adminDashHtml(){
+    var codes = Object.keys(COMPANIES);
+    if(!codes.length) return '';
+    var h = '<section class="section admin-dash" id="adminDash" aria-label="임박 고객사 한눈에 보기">' +
+      '<div class="sec-head"><h2 class="sec-title">임박 고객사 한눈에 보기</h2><span class="sec-sub">관리자 대시보드</span></div><div class="adash-list">';
+    codes.forEach(function(code){
+      var k = kpiCounts(code);
+      var eqn = getEqs().filter(function(x){ return x.company === code; }).length;
+      var on = state.company === code;
+      h += '<button type="button" class="adash-card' + (on ? ' on' : '') + '" data-act="co-select" data-co="' + esc(code) + '" aria-pressed="' + on + '">' +
+        '<span class="adash-main"><b>' + esc(COMPANIES[code]) + '</b>' +
+        '<small>장비 ' + eqn + '대 · 소모품·검사 임박 ' + k.urgent + '건</small></span>' +
+        '<span class="adash-badges">' +
+        (k.over ? '<i class="abab bad">지남 ' + k.over + '</i>' : '') +
+        (k.soon ? '<i class="abab warn">30일내 ' + k.soon + '</i>' : '') +
+        (!k.urgent ? '<i class="abab ok">임박 없음</i>' : '') +
+        '</span>' + IC.chev + '</button>';
+    });
+    h += '</div></section>';
+    return h;
   }
 
   function viewHome(){
@@ -1325,8 +1465,12 @@
       '<div class="hero-num"><span class="hn-pre">임박</span><b>' + u.length + '</b><span class="hn-unit">건</span></div>' +
       '<button type="button" class="hero-total" data-act="tab" data-tab="equip">전체 ' + eqCount + '대 ' + IC.chev + '</button>' +
       '</div>';
-    h += '  <div class="hero-sub">기준: 임박 = 기한 지남 + 30일 이내<br>기한 지남 <b>' + kpi.over + '건</b> · 30일 이내 <b>' + kpi.soon + '건</b> · 시연 데이터</div>';
-    h += '  <button type="button" class="hero-btn" data-act="hero-quote" id="heroQuoteBtn">' + (u.length ? ('임박 ' + u.length + '건 견적함에 한 번에 담기') : '견적함 열기') + '</button>';
+    var modeTail = isCustomer() ? (isDemo() ? '고객 전용 화면' : '고객 전용') : (isDemo() ? '시연 데이터' : '실데이터');
+    var heroBtnLabel = isCustomer()
+      ? (u.length ? ('임박 ' + u.length + '건 견적 요청에 담기') : '견적 요청서 작성하기')
+      : (u.length ? ('임박 ' + u.length + '건 견적함에 한 번에 담기') : '견적함 열기');
+    h += '  <div class="hero-sub">기준: 임박 = 기한 지남 + 30일 이내<br>기한 지남 <b>' + kpi.over + '건</b> · 30일 이내 <b>' + kpi.soon + '건</b> · ' + modeTail + '</div>';
+    h += '  <button type="button" class="hero-btn" data-act="hero-quote" id="heroQuoteBtn">' + heroBtnLabel + '</button>';
     h += '</section>';
 
     /* 3) KPI 요약 — 임박과 같은 계산 */
@@ -1340,8 +1484,12 @@
     /* 4) 4열 퀵메뉴 */
     h += '<section class="section">';
     h += '  <div class="sec-head"><h2 class="sec-title">이용 가능 서비스</h2></div>';
-    h += '  <div class="quick">' + quickItem('add') + quickItem('logs') + quickItem('cal') + quickItem('certs') + '</div>';
+    var quickKeys = isCustomer() ? ['quote', 'certs', 'logs', 'cal'] : ['add', 'logs', 'cal', 'certs'];
+    h += '  <div class="quick">' + quickKeys.map(function(k){ return quickItem(k); }).join('') + '</div>';
     h += '</section>';
+
+    /* 4-B) 관리자 대시보드 — 임박 고객사 한눈에 보기 (관리자 모드 전용) */
+    if(!isCustomer()) h += adminDashHtml();
 
     /* 5) 이번 달 관리현황 */
     h += '<section class="section">';
@@ -1375,9 +1523,9 @@
     var eqs = getEqs().filter(inCo).sort(byOrd);
     var h = '<div class="page-head"><div><h2 class="page-title">장비 <span class="ttl-cnt">' + eqs.length + '대</span></h2>' +
       '<p class="page-desc">' + esc(activeCoText()) + ' 기준 · 장비를 누르면 상세가 열립니다.</p></div></div>' +
-      '<div class="head-actions">' +
+      '<div class="head-actions' + (isCustomer() ? ' single' : '') + '">' +
       '<button type="button" class="btn btn-md btn-soft" data-act="csv" id="btnCsv">' + IC.csv + ' CSV 내보내기</button>' +
-      '<button type="button" class="btn btn-md btn-primary" data-act="quick" data-q="add">+ 장비등록</button>' +
+      (isCustomer() ? '' : '<button type="button" class="btn btn-md btn-primary" data-act="quick" data-q="add">+ 장비등록</button>') +
       '</div>';
     if(!eqs.length){
       return h + emptyBox('등록된 장비가 없어요', '“+ 장비등록”으로 첫 장비를 등록해 보세요.');
@@ -1453,7 +1601,7 @@
         h += '  <div class="meta-line">지난 교체 ' + esc(c.lastDate || '-') + ' · 교체 주기 미설정' + (c.note ? ' · ' + esc(c.note) : '') + '</div>';
       }
       h += '  <div class="card-actions">' + pickBtnHtml(c.uid, 'btn-sm') +
-        '<button type="button" class="btn btn-sm btn-primary" data-act="con-done" data-id="' + esc(c.uid) + '">교체 완료</button></div>';
+        (isCustomer() ? '' : '<button type="button" class="btn btn-sm btn-primary" data-act="con-done" data-id="' + esc(c.uid) + '">교체 완료</button>') + '</div>';
       h += '</div>';
     });
     h += '</div>';
@@ -1504,7 +1652,7 @@
       }
       h += '  <div class="meta-line">만료일 ' + esc(c.dueDate || '-') + ' · 기관 ' + esc(c.agency || '-') + (c.note ? ' · ' + esc(c.note) : '') + '</div>';
       h += '  <div class="card-actions">' + pickBtnHtml(c.uid, 'btn-sm') +
-        '<button type="button" class="btn btn-sm btn-primary" data-act="cal-renew" data-id="' + esc(c.uid) + '">+1년 갱신</button></div>';
+        (isCustomer() ? '' : '<button type="button" class="btn btn-sm btn-primary" data-act="cal-renew" data-id="' + esc(c.uid) + '">+1년 갱신</button>') + '</div>';
       h += '</div>';
     });
     h += '</div>';
@@ -1546,7 +1694,8 @@
   function viewQuote(){
     var picks = pickItems();
     var u = urgentItems();
-    var h = '<div class="page-head"><div><h2 class="page-title">견적함</h2>' +
+    var qTitle = isCustomer() ? '견적 요청' : '견적함';
+    var h = '<div class="page-head"><div><h2 class="page-title">' + qTitle + '</h2>' +
       '<p class="page-desc">체크박스로 항목을 담으면 요청서 5칸의 <b>측정항목·범위</b>가 자동으로 채워집니다. <b>임박 = 기한 지남 + 30일 이내</b></p></div>' +
       (picks.length ? '<button type="button" class="btn btn-sm btn-soft" data-act="clear-picks" id="btnClearPicks">선택 비우기</button>' : '') + '</div>';
 
@@ -1598,13 +1747,24 @@
     h += '  <div class="q-title-row"><h3 class="q-h">3. 완성 문구</h3>' +
       '<button type="button" class="btn btn-xs btn-soft" data-act="select-quote" id="btnSelectAll">문구 전체 선택</button></div>';
     h += '  <pre class="q-preview" id="qPreview" tabindex="0" aria-label="견적 요청 문구">' + esc(quoteText()) + '</pre>';
-    h += '  <div class="q-actions">' +
-      '<button type="button" class="btn btn-lg btn-primary" data-act="copy-quote" id="btnCopy">' + IC.copy + ' 문구 복사</button>' +
-      '<div class="q-row">' +
-      '<button type="button" class="btn btn-md btn-ghost" data-act="quote-file" id="btnTxt">' + IC.file + ' .txt 파일 저장</button>' +
-      '<a class="btn btn-md btn-ghost" id="lnkPrompt" href="prompt:K-TECK 측정종합관리 통합판 견적함에 담은 항목과 요청서 5칸(목적·측정항목·범위·현장·예산)으로 견적 요청 메일 초안을 만들어줘">' + IC.send + ' 듬직이에게 전달</a>' +
-      '</div></div>';
-    h += '  <p class="q-hint">복사가 안 되면 완성 문구가 자동 선택되니 길게 눌러 직접 복사하거나 «.txt 파일 저장»을 눌러 주세요. 복사한 문구는 메일·카카오톡에 붙여넣어 보내세요.</p>';
+    if(isCustomer()){
+      h += '  <div class="q-actions">' +
+        '<button type="button" class="btn btn-lg btn-primary" data-act="submit-quote" id="btnSubmitQuote">' + IC.send + ' 견적 요청 보내기</button>' +
+        (state.lastQuoteSent ? '<div class="q-sent" id="quoteSent" role="status">견적 요청을 접수했어요 · ' + esc(state.lastQuoteSent) + '<br>담당자가 확인 후 연락드립니다.</div>' : '') +
+        '<div class="q-row">' +
+        '<button type="button" class="btn btn-md btn-ghost" data-act="copy-quote" id="btnCopy">' + IC.copy + ' 문구 복사</button>' +
+        '<button type="button" class="btn btn-md btn-ghost" data-act="quote-file" id="btnTxt">' + IC.file + ' .txt 저장</button>' +
+        '</div></div>';
+      h += '  <p class="q-hint">«견적 요청 보내기»를 누르면 담당자가 바로 확인합니다. 문구를 복사해 메일·카카오톡으로 보내셔도 됩니다.</p>';
+    } else {
+      h += '  <div class="q-actions">' +
+        '<button type="button" class="btn btn-lg btn-primary" data-act="copy-quote" id="btnCopy">' + IC.copy + ' 문구 복사</button>' +
+        '<div class="q-row">' +
+        '<button type="button" class="btn btn-md btn-ghost" data-act="quote-file" id="btnTxt">' + IC.file + ' .txt 파일 저장</button>' +
+        '<a class="btn btn-md btn-ghost" id="lnkPrompt" href="prompt:K-TECK 측정종합관리 통합판 견적함에 담은 항목과 요청서 5칸(목적·측정항목·범위·현장·예산)으로 견적 요청 메일 초안을 만들어줘">' + IC.send + ' 듬직이에게 전달</a>' +
+        '</div></div>';
+      h += '  <p class="q-hint">복사가 안 되면 완성 문구가 자동 선택되니 길게 눌러 직접 복사하거나 «.txt 파일 저장»을 눌러 주세요. 복사한 문구는 메일·카카오톡에 붙여넣어 보내세요.</p>';
+    }
     h += '</section>';
 
     h += '</div>';
@@ -1621,7 +1781,7 @@
       { id:'equip', label:'장비',    icon:IC.equip },
       { id:'con',   label:'소모품',  icon:IC.box },
       { id:'cal',   label:'정도검사', icon:IC.clip },
-      { id:'quote', label:'견적함',  icon:IC.doc }
+      { id:'quote', label: isCustomer() ? '견적 요청' : '견적함',  icon:IC.doc }
     ];
     var h = '<div class="tabbar-inner">';
     tabs.forEach(function(t){
@@ -1670,31 +1830,46 @@
     var coLabel = activeCoText();
     var tabs = [
       ['home', '홈', IC.home], ['equip', '장비', IC.equip], ['con', '소모품', IC.box],
-      ['cal', '정도검사', IC.clip], ['quote', '견적함', IC.doc]
+      ['cal', '정도검사', IC.clip], ['quote', isCustomer() ? '견적 요청' : '견적함', IC.doc]
     ];
+    var dsub = isCustomer() ? 'K-TECK · 고객 전용' : (isDemo() ? 'K-TECK · 통합판 v4 (시연)' : 'K-TECK · 관리자');
     var h = '<div class="drawer-head"><div><div class="drawer-brand">측정종합관리</div>' +
-      '<div class="drawer-sub">K-TECK · 통합판 v1 (시연)</div></div>' +
+      '<div class="drawer-sub">' + dsub + '</div></div>' +
       '<button type="button" class="xbtn" data-act="close-sheet" aria-label="닫기">' + IC.x + '</button></div>';
-    h += '<button type="button" class="drawer-co" data-act="company"><span><small>내 고객사</small>' + esc(coLabel) + '</span>' +
-      '<span class="dco-go">변경 ' + IC.chev + '</span></button>';
+    if(isCustomer()){
+      h += '<div class="drawer-co"><span><small>내 고객사</small>' + esc(coLabel) + '</span></div>';
+    } else {
+      h += '<button type="button" class="drawer-co" data-act="company"><span><small>내 고객사</small>' + esc(coLabel) + '</span>' +
+        '<span class="dco-go">변경 ' + IC.chev + '</span></button>';
+    }
     h += '<nav class="drawer-list" aria-label="화면 이동">';
     tabs.forEach(function(t){
       var on = state.tab === t[0];
       h += '<button type="button" class="drawer-item' + (on ? ' on' : '') + '" data-act="tab" data-tab="' + t[0] + '">' + t[2] + '<span>' + t[1] + '</span></button>';
     });
     h += '</nav><div class="drawer-sep"></div><div class="drawer-cap">바로가기</div><div class="drawer-list">';
-    h += '<button type="button" class="drawer-item" data-act="quick" data-q="add">' + IC.qAdd + '<span>장비등록</span></button>';
+    if(!isCustomer()) h += '<button type="button" class="drawer-item" data-act="quick" data-q="add">' + IC.qAdd + '<span>장비등록</span></button>';
     h += '<button type="button" class="drawer-item" data-act="log-view">' + IC.qLog + '<span>교체·갱신 기록</span></button>';
-    h += '<button type="button" class="drawer-item" data-act="quick" data-q="certs">' + IC.qCert + '<span>성적서함 (샘플)</span></button>';
+    h += '<button type="button" class="drawer-item" data-act="quick" data-q="certs">' + IC.qCert + '<span>성적서함' + (isDemo() ? ' (샘플)' : '') + '</span></button>';
     h += '<button type="button" class="drawer-item" data-act="csv">' + IC.csv + '<span>장비대장 CSV 내보내기</span></button>';
+    if(!isDemo()) h += '<button type="button" class="drawer-item" data-act="logout">' + IC.x + '<span>로그아웃</span></button>';
     h += '</div><div class="drawer-sep"></div>';
-    h += '<div class="drawer-info"><b>시연 데이터</b> — 이 브라우저에만 저장(시연)<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b><br>임박 = 기한 지남 + 30일 이내</div>';
-    if(state.resetAsk){
-      h += '<div class="reset-box"><b>시연 데이터를 처음 상태로 되돌릴까요?</b><br>교체·갱신 기록과 견적 선택이 모두 지워집니다.' +
-        '<div class="rb-btns"><button type="button" class="btn btn-sm btn-soft" data-act="reset-cancel">취소</button>' +
-        '<button type="button" class="btn btn-sm btn-primary" data-act="reset-do">초기화</button></div></div>';
-    } else {
-      h += '<button type="button" class="drawer-reset" data-act="reset-ask">시연 데이터 초기화</button>';
+    var dInfo = isDemo()
+      ? (isCustomer()
+          ? '<b>고객 전용 화면</b> — 내 회사 데이터만 표시<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b><br>임박 = 기한 지남 + 30일 이내'
+          : '<b>시연 데이터</b> — 이 브라우저에만 저장(시연)<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b><br>임박 = 기한 지남 + 30일 이내')
+      : (isCustomer()
+          ? '<b>고객 전용</b> — 내 회사 데이터만 표시<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b><br>임박 = 기한 지남 + 30일 이내'
+          : '<b>관리자</b> — Supabase 실데이터<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b><br>임박 = 기한 지남 + 30일 이내');
+    h += '<div class="drawer-info">' + dInfo + '</div>';
+    if(isDemo()){
+      if(state.resetAsk){
+        h += '<div class="reset-box"><b>시연 데이터를 처음 상태로 되돌릴까요?</b><br>교체·갱신 기록과 견적 선택이 모두 지워집니다.' +
+          '<div class="rb-btns"><button type="button" class="btn btn-sm btn-soft" data-act="reset-cancel">취소</button>' +
+          '<button type="button" class="btn btn-sm btn-primary" data-act="reset-do">초기화</button></div></div>';
+      } else {
+        h += '<button type="button" class="drawer-reset" data-act="reset-ask">시연 데이터 초기화</button>';
+      }
     }
     return sheetShell(h, 'drawer', '전체 메뉴');
   }
@@ -1702,13 +1877,14 @@
   function sheetUrgent(){
     var u = urgentItems();
     var allPicked = u.length > 0 && u.every(function(x){ return isPicked(x.uid); });
+    var qName = isCustomer() ? '견적 요청' : '견적함';
     var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
       '<h2>이번 달 조치 목록</h2><span class="full-count">' + u.length + '건</span></div>';
-    h += '<div class="sheet-body"><p class="sheet-desc"><b>임박 = 기한 지남 + 30일 이내</b> · 만료·교체 임박 항목을 한 번에 담거나 처리합니다. 조치 후 6초 동안 되돌릴 수 있어요.</p>';
+    h += '<div class="sheet-body"><p class="sheet-desc"><b>임박 = 기한 지남 + 30일 이내</b> · ' + (isCustomer() ? '만료·교체 임박 항목을 골라 견적 요청에 담습니다.' : '만료·교체 임박 항목을 한 번에 담거나 처리합니다. 조치 후 6초 동안 되돌릴 수 있어요.') + '</p>';
     if(u.length){
       h += allPicked
-        ? '<button type="button" class="btn btn-md btn-soft bundle-btn" data-act="go-quote" id="btnBundle">임박 ' + u.length + '건이 모두 담겼어요 — 견적함 보기</button>'
-        : '<button type="button" class="btn btn-md btn-primary bundle-btn" data-act="bundle-pick" id="btnBundle">임박 ' + u.length + '건 견적함에 한 번에 담기</button>';
+        ? '<button type="button" class="btn btn-md btn-soft bundle-btn" data-act="go-quote" id="btnBundle">임박 ' + u.length + '건이 모두 담겼어요 — ' + qName + ' 보기</button>'
+        : '<button type="button" class="btn btn-md btn-primary bundle-btn" data-act="bundle-pick" id="btnBundle">임박 ' + u.length + '건 ' + (isCustomer() ? '견적 요청에 담기' : '견적함에 한 번에 담기') + '</button>';
     }
     if(!u.length){
       h += emptyBox('이번 달 임박 항목을 모두 처리했어요', '지금은 바로 조치할 만료·교체 항목이 없습니다.');
@@ -1721,14 +1897,14 @@
             '<span class="act-title">' + esc(x.item.name) + '</span>' +
             '<span class="act-sub">' + esc(x.item.eqModel) + ' · ' + (x.st.key === 'over' ? '교체 기준일 ' : '다음 교체 ') + esc(x.next) + '</span></div>' + conBadge(x.st) + '</div>' +
             '<div class="act-btns">' + pickBtnHtml(x.uid, 'btn-md') +
-            '<button type="button" class="btn btn-md btn-primary" data-act="con-done" data-id="' + esc(x.uid) + '">교체 완료</button></div></div>';
+            (isCustomer() ? '' : '<button type="button" class="btn btn-md btn-primary" data-act="con-done" data-id="' + esc(x.uid) + '">교체 완료</button>') + '</div></div>';
         } else {
           h += '<div class="act-row" data-uid="' + esc(x.uid) + '">' +
             '<div class="act-top"><div><span class="act-type">' + esc(x.item.kind) + ' · ' + esc(coShort(x.item.company)) + '</span>' +
             '<span class="act-title">' + esc(x.item.eqModel) + ' ' + esc(x.item.kind) + '</span>' +
             '<span class="act-sub">' + esc(x.item.serial) + ' · 만료일 ' + esc(x.item.dueDate) + ' · ' + esc(x.item.agency) + '</span></div>' + calBadge(x.st) + '</div>' +
             '<div class="act-btns">' + pickBtnHtml(x.uid, 'btn-md') +
-            '<button type="button" class="btn btn-md btn-primary" data-act="cal-renew" data-id="' + esc(x.uid) + '">+1년 갱신</button></div></div>';
+            (isCustomer() ? '' : '<button type="button" class="btn btn-md btn-primary" data-act="cal-renew" data-id="' + esc(x.uid) + '">+1년 갱신</button>') + '</div></div>';
         }
       });
       h += '</div>';
@@ -1856,14 +2032,15 @@
   }
 
   function sheetAdd(){
-    var defCo = state.company === 'all' ? 'daehan' : state.company;
+    var coKeys = Object.keys(COMPANIES);
+    var defCo = (state.company !== 'all' && COMPANIES[state.company]) ? state.company : (coKeys[0] || '');
     var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
       '<h2>장비 등록</h2><span class="full-count"></span></div>';
     h += '<div class="sheet-body"><p class="sheet-desc">새 장비를 등록하면 장비 목록과 전체 대수에 바로 반영됩니다. (시연 · 이 브라우저에만 저장)</p>' +
       '<form class="form" id="addForm">' +
       '<label class="field"><span>고객사</span><select id="fCompany">' +
-      '<option value="daehan"' + (defCo === 'daehan' ? ' selected' : '') + '>(주)대한석면환경연구원</option>' +
-      '<option value="ecomac"' + (defCo === 'ecomac' ? ' selected' : '') + '>에코맥</option></select></label>' +
+      coKeys.map(function(c){ return '<option value="' + esc(c) + '"' + (defCo === c ? ' selected' : '') + '>' + esc(COMPANIES[c]) + '</option>'; }).join('') +
+      '</select></label>' +
       '<label class="field"><span>모델명 *</span><input id="fModel" type="text" placeholder="예: AMOS-100" autocomplete="off"></label>' +
       '<label class="field"><span>제조사</span><input id="fMaker" type="text" placeholder="예: 케이텍" autocomplete="off"></label>' +
       '<label class="field"><span>시리얼</span><input id="fSerial" type="text" placeholder="예: AM100-26-001" autocomplete="off"></label>' +
@@ -1925,9 +2102,9 @@
 
   var lastRenderedTab = null;
   function render(){
-    var co = state.company;
-    $('coPillLabel').textContent = coPillText(co);
+    if(state.role === 'guest') return;
     applyTheme();
+    renderChrome();
     var v = $('view');
     if(state.tab === 'home') v.innerHTML = viewHome();
     else if(state.tab === 'equip') v.innerHTML = viewEquip();
@@ -2000,6 +2177,8 @@
   }
 
   function selectCompany(code){
+    if(isCustomer()) return;
+    if(code !== 'all' && !COMPANIES[code]) return;
     state.company = code;
     ssSet('kmf_company', code);
     state.sheet = null;
@@ -2010,6 +2189,7 @@
   }
 
   function openSheet(kind, arg){
+    if(isCustomer() && (kind === 'company' || kind === 'add')) return;
     state.sheet = { kind:kind, arg:arg || null };
     state.resetAsk = false;
     renderSheet();
@@ -2032,6 +2212,7 @@
   function doConDone(uid){
     var c = getOne('con', uid);
     if(!c) return;
+    if(DB.active){ cloudConDone(c); return; }
     var prev = clone(c);
     var wasPicked = isPicked(uid);
     var updated = clone(c);
@@ -2060,6 +2241,7 @@
   function doCalRenew(uid){
     var c = getOne('cal', uid);
     if(!c) return;
+    if(DB.active){ cloudCalRenew(c); return; }
     var prev = clone(c);
     var wasPicked = isPicked(uid);
     var updated = clone(c);
@@ -2114,15 +2296,16 @@
     lsSet(pickKey(uid), '1');
     invalidateBudgetAck();
     render();
-    showToast('견적함에 담았어요 — 견적함 탭에서 확인하세요');
+    showToast(isCustomer() ? '견적 요청에 담았어요 — 견적 요청 탭에서 확인하세요' : '견적함에 담았어요 — 견적함 탭에서 확인하세요');
   }
 
   /* 임박 한 번에 담기 (히어로 · 견적함 · 조치 목록에서 공용) */
   function bundlePick(stayOnQuote){
     var u = urgentItems();
+    var qName = isCustomer() ? '견적 요청' : '견적함';
     if(!u.length){
       if(stayOnQuote){ showToast('지금은 임박 항목이 없어요'); }
-      else { switchTab('quote'); showToast('지금은 임박 항목이 없어요 — 견적함으로 이동했어요'); }
+      else { switchTab('quote'); showToast('지금은 임박 항목이 없어요 — ' + qName + '으로 이동했어요'); }
       return;
     }
     var added = 0;
@@ -2130,10 +2313,10 @@
     if(added) invalidateBudgetAck();
     if(stayOnQuote){
       render();
-      showToast(added ? ('임박 ' + u.length + '건을 견적함에 담았어요' + (added < u.length ? ' (새로 ' + added + '건)' : '')) : '임박 항목은 이미 견적함에 모두 담겨 있어요');
+      showToast(added ? ('임박 ' + u.length + '건을 ' + qName + '에 담았어요' + (added < u.length ? ' (새로 ' + added + '건)' : '')) : '임박 항목은 이미 ' + qName + '에 모두 담겨 있어요');
     } else {
       switchTab('quote');
-      showToast(added ? ('임박 ' + u.length + '건을 견적함에 한 번에 담았어요') : '임박 항목이 이미 모두 담겨 있어요');
+      showToast(added ? ('임박 ' + u.length + '건을 ' + qName + '에 한 번에 담았어요') : '임박 항목이 이미 모두 담겨 있어요');
     }
   }
 
@@ -2299,6 +2482,7 @@
       buyDate:val('fBuy') || T0,
       note:(val('fNote') || '').trim()
     };
+    if(DB.active){ cloudAddEquipment(it); return; }
     saveItem('eq', it);
     state.sheet = null;
     render();
@@ -2309,7 +2493,8 @@
     lsKeys('kmf_').forEach(lsDel);
     try{ sessionStorage.removeItem('kmf_tab'); sessionStorage.removeItem('kmf_company'); }catch(e){}
     state.tab = 'home';
-    state.company = 'all';
+    state.company = isCustomer() ? DEMO_CUSTOMER : 'all';
+    state.lastQuoteSent = null;
     state.filterCon = 'all';
     state.filterCal = 'all';
     state.sheet = null;
@@ -2322,6 +2507,478 @@
   }
 
   /* =====================================================================
+     15-B. v4 — 역할 미리보기 · 헤더 크롬 · 고객 견적 요청 · Supabase 어댑터
+     ===================================================================== */
+  function setPreviewRole(role){
+    if(!isDemo()) return;
+    var next = role === 'customer' ? 'customer' : 'admin';
+    if(state.previewRole === next) return;
+    if(next === 'customer'){
+      ssSet('kmf_company_admin', state.company);
+      state.previewRole = 'customer';
+      state.role = 'customer';
+      state.company = DEMO_CUSTOMER;
+      ssSet('kmf_role_preview', 'customer');
+    } else {
+      state.previewRole = 'admin';
+      state.role = 'admin';
+      var prev = ssGet('kmf_company_admin') || ssGet('kmf_company') || 'all';
+      state.company = (prev !== 'all' && COMPANIES[prev]) ? prev : 'all';
+      ssSet('kmf_role_preview', 'admin');
+      ssSet('kmf_company', state.company);
+    }
+    state.sheet = null;
+    state.resetAsk = false;
+    state.lastQuoteSent = null;
+    invalidateBudgetAck();
+    render();
+    window.scrollTo(0, 0);
+    showToast(next === 'customer' ? '고객 모드(대한석면) 미리보기로 보여드려요' : '관리자 모드로 전환했어요');
+  }
+
+  function renderChrome(){
+    if(state.role === 'guest') return;
+    var co = state.company;
+    var pill = $('coPill'), lbl = $('coPillLabel'), chip = $('custChip'), rb = $('roleBar'), fb = $('footBar');
+    if(isCustomer()){
+      /* 고객 모드: 고객사 전환(전체 통합) 완전 숨김 + 내 회사 고정 칩 */
+      if(pill){ pill.hidden = true; pill.setAttribute('aria-hidden', 'true'); }
+      if(lbl) lbl.textContent = '';
+      if(chip){ chip.hidden = false; chip.textContent = COMPANIES[co] || '내 고객사'; }
+    } else {
+      if(pill){ pill.hidden = false; pill.removeAttribute('aria-hidden'); }
+      if(chip){ chip.hidden = true; chip.textContent = ''; }
+      if(lbl) lbl.textContent = coPillText(co);
+    }
+    if(rb){
+      rb.hidden = false;
+      if(isDemo()){
+        rb.innerHTML = '<span class="role-cap">화면 미리보기</span>' +
+          '<div class="role-seg" role="group" aria-label="역할 미리보기 전환">' +
+          '<button type="button" class="role-btn' + (isCustomer() ? '' : ' on') + '" data-act="role" data-role="admin" aria-pressed="' + (!isCustomer()) + '">관리자 모드</button>' +
+          '<button type="button" class="role-btn' + (isCustomer() ? ' on' : '') + '" data-act="role" data-role="customer" aria-pressed="' + isCustomer() + '">고객 모드(대한석면)</button>' +
+          '</div>';
+      } else {
+        var nm = SB.profile ? (SB.profile.display_name || (SB.user && SB.user.email) || '') : '';
+        rb.innerHTML = '<span class="role-user"><i class="role-dot"></i>' + esc(isCustomer() ? '고객' : '관리자') + (nm ? ' · ' + esc(nm) : '') + '</span>' +
+          '<button type="button" class="role-btn role-logout" data-act="logout">로그아웃</button>';
+      }
+    }
+    if(fb){
+      fb.innerHTML = isDemo()
+        ? '<span><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></span><span>' + (isCustomer() ? '고객 전용 화면 · 이 브라우저에만 저장(시연)' : '시연 데이터 · 이 브라우저에만 저장(시연)') + '</span>'
+        : '<span><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></span><span>' + (isCustomer() ? '고객 전용 · Supabase 실데이터' : '관리자 · Supabase 실데이터') + '</span>';
+    }
+  }
+
+  /* ---------- 고객 견적 요청 ---------- */
+  function buildQuotePayload(){
+    var picks = pickItems();
+    return {
+      company_id: state.company,
+      requested_by: (DB.active && SB.user) ? SB.user.id : null,
+      items_json: picks.map(function(p){
+        return {
+          uid: p.uid, type: p.type, title: pickLineTitle(p),
+          due: p.type === 'cal' ? (p.item.dueDate || '') : (p.st.next || p.item.lastDate || '')
+        };
+      }),
+      purpose: (lsGet(QK.purpose) || '').trim(),
+      measure_item: metricsText(),
+      scope: scopeText(),
+      site: (lsGet(QK.site) || '').trim(),
+      budget_text: (lsGet(QK.budget) || '').trim(),
+      status: 'new'
+    };
+  }
+
+  function submitQuoteRequest(){
+    if(!isCustomer()) return;
+    var payload = buildQuotePayload();
+    if(!payload.items_json.length && !payload.purpose && !payload.site && !payload.budget_text){
+      showToast('먼저 항목을 체크하거나 요청서 5칸을 입력해 주세요');
+      return;
+    }
+    if(DB.active){
+      showToast('견적 요청을 보내는 중…');
+      Cloud.createQuoteRequest(payload).then(function(){
+        state.lastQuoteSent = nowTime();
+        render();
+        window.scrollTo(0, 0);
+        showToast('견적 요청을 접수했어요 — 담당자가 확인 후 연락드립니다');
+      }, function(err){
+        showToast('견적 요청을 보내지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
+      });
+      return;
+    }
+    var id = 'qr_' + Date.now();
+    var rec = clone(payload);
+    rec.id = id;
+    rec.requested_by = 'demo';
+    rec.created_at = T0 + 'T' + nowTime();
+    rec.status = 'new';
+    lsSet('kmf_quote_req_' + id, JSON.stringify(rec));
+    state.lastQuoteSent = nowTime();
+    render();
+    window.scrollTo(0, 0);
+    showToast('견적 요청을 접수했어요 — 담당자가 확인 후 연락드립니다 (시연)');
+  }
+
+  /* =====================================================================
+     Supabase 어댑터 (supabase-js v2 · 설정이 채워졌을 때만 CDN 에서 로드)
+     ===================================================================== */
+  var Cloud = {
+    loadLib: function(){
+      return new Promise(function(resolve, reject){
+        if(window.supabase && window.supabase.createClient) return resolve(window.supabase);
+        var sc = document.createElement('script');
+        sc.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+        sc.async = true;
+        sc.onload = function(){
+          if(window.supabase && window.supabase.createClient) resolve(window.supabase);
+          else reject(new Error('supabase-js 라이브러리를 불러오지 못했습니다.'));
+        };
+        sc.onerror = function(){ reject(new Error('supabase-js 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')); };
+        document.head.appendChild(sc);
+      });
+    },
+    init: async function(){
+      var lib = await Cloud.loadLib();
+      SB.lib = lib;
+      SB.client = lib.createClient(String(SB_CFG.url).trim().replace(/\/+$/, ''), String(SB_CFG.anonKey).trim(), {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      var res = await SB.client.auth.getSession();
+      return (res && res.data) ? res.data.session : null;
+    },
+    profile: async function(userId){
+      var r = await SB.client.from('profiles').select('id, company_id, role, display_name, phone').eq('id', userId).maybeSingle();
+      if(r.error) throw r.error;
+      return r.data;
+    },
+    loadAll: async function(){
+      var rCo = await SB.client.from('companies').select('id, name, contact_name, contact_phone, contact_email, created_at').order('name');
+      if(rCo.error) throw rCo.error;
+      var rEq = await SB.client.from('equipment').select('*').order('created_at');
+      if(rEq.error) throw rEq.error;
+      var rCon = await SB.client.from('consumables').select('*').order('created_at');
+      if(rCon.error) throw rCon.error;
+      var rCert = await SB.client.from('certificates').select('*').order('issued_date', { ascending: false });
+      if(rCert.error) throw rCert.error;
+      var rLog = await SB.client.from('activity_logs').select('*').order('created_at', { ascending: false });
+      if(rLog.error) throw rLog.error;
+      Cloud.apply(rCo.data || [], rEq.data || [], rCon.data || [], rCert.data || [], rLog.data || []);
+    },
+    apply: function(companies, equipment, consumables, certificates, logs){
+      CO_INFO = {};
+      COMPANIES = {};
+      companies.forEach(function(c){
+        var nm = c.name || '고객사';
+        COMPANIES[c.id] = nm;
+        CO_INFO[c.id] = { name: nm, short: nm };
+      });
+      var eqModelById = {}, eqSerialById = {};
+      DB.eqs = equipment.map(function(row, i){
+        eqModelById[row.id] = row.model || '-';
+        eqSerialById[row.id] = row.serial_no || '-';
+        return {
+          uid: row.id, _o: i, company: row.company_id, model: row.model || '-',
+          maker: row.name || '-', serial: row.serial_no || '-',
+          cat: row.cert_status === 'expired' ? '만료' : row.cert_status === 'due' ? '임박' : '정상',
+          loc: row.location || '-', owner: '-',
+          buyDate: String(row.created_at || '').slice(0, 10), note: row.spec_note || ''
+        };
+      });
+      var certEqIds = {};
+      DB.cals = certificates.map(function(row, i){
+        if(row.equipment_id) certEqIds[row.equipment_id] = 1;
+        return {
+          uid: row.id, _o: i, company: row.company_id,
+          eqModel: eqModelById[row.equipment_id] || '-', serial: eqSerialById[row.equipment_id] || '-',
+          kind: row.kind || '정도검사', lastDate: row.issued_date || '', dueDate: row.valid_until || '',
+          agency: row.agency || '-', note: row.note || '',
+          _src: 'cert', _cert_no: row.cert_no || '', _file_path: row.file_path || '', _eq_id: row.equipment_id || null
+        };
+      });
+      equipment.forEach(function(row, i){
+        if(!row.next_cert_date || certEqIds[row.id]) return;
+        DB.cals.push({
+          uid: 'eqcal_' + row.id, _o: DB.cals.length + i, company: row.company_id,
+          eqModel: row.model || '-', serial: row.serial_no || '-', kind: '정도검사',
+          lastDate: row.cert_date || '', dueDate: row.next_cert_date, agency: '-', note: row.spec_note || '',
+          _src: 'equipment', _eq_id: row.id
+        });
+      });
+      DB.cons = consumables.map(function(row, i){
+        return {
+          uid: row.id, _o: i, company: row.company_id,
+          eqModel: eqModelById[row.equipment_id] || '-', name: row.item_name || '-',
+          partNo: row.part_no || '-', lastDate: row.last_replaced_at || '',
+          cycleDays: Number(row.cycle_days || 0), qty: '', note: row.note || '',
+          _eq_id: row.equipment_id || null
+        };
+      });
+      DB.logs = logs.map(function(row, i){
+        var ts = String(row.created_at || '');
+        return {
+          uid: row.id, _o: i, ts: ts.slice(0, 16), date: ts.slice(0, 10),
+          type: row.type || 'con', action: row.action || '', company: row.company_id || '',
+          eqModel: row.eq_model || '', title: row.title || '', note: row.note || ''
+        };
+      });
+    },
+    createQuoteRequest: async function(payload){
+      var row = {
+        company_id: payload.company_id,
+        requested_by: SB.user ? SB.user.id : null,
+        items_json: payload.items_json,
+        purpose: payload.purpose || null,
+        measure_item: payload.measure_item || null,
+        scope: payload.scope || null,
+        site: payload.site || null,
+        budget_text: payload.budget_text || null,
+        status: 'new'
+      };
+      var r = await SB.client.from('quote_requests').insert(row).select().single();
+      if(r.error) throw r.error;
+      return r.data;
+    },
+    consumableDone: async function(c){
+      var next = c.cycleDays > 0 ? addDays(T0, c.cycleDays) : null;
+      var r = await SB.client.from('consumables')
+        .update({ last_replaced_at: T0, next_due_at: next }).eq('id', c.uid).select().single();
+      if(r.error) throw r.error;
+      var lg = await SB.client.from('activity_logs').insert({
+        company_id: c.company, consumable_id: c.uid, type: 'con', action: '교체 완료',
+        title: c.name, eq_model: c.eqModel, note: next ? '다음 교체 ' + next : '주기 미설정'
+      }).select().single();
+      if(lg.error) throw lg.error;
+      return { logId: lg.data.id };
+    },
+    consumableUndo: async function(c, logId){
+      var prevNext = (c.cycleDays > 0 && c.lastDate) ? addDays(c.lastDate, c.cycleDays) : null;
+      var r = await SB.client.from('consumables')
+        .update({ last_replaced_at: c.lastDate || null, next_due_at: prevNext }).eq('id', c.uid);
+      if(r.error) throw r.error;
+      if(logId){ await SB.client.from('activity_logs').delete().eq('id', logId); }
+    },
+    calRenew: async function(c){
+      var newDue = addYears(c.dueDate || T0, 1);
+      if(c._src === 'equipment' && c._eq_id){
+        var dd = ddayOf(newDue);
+        var st = dd === null ? 'unknown' : dd < 0 ? 'expired' : dd <= SOON_DAYS ? 'due' : 'valid';
+        var r = await SB.client.from('equipment')
+          .update({ cert_date: T0, next_cert_date: newDue, cert_status: st }).eq('id', c._eq_id).select().single();
+        if(r.error) throw r.error;
+      } else {
+        var r2 = await SB.client.from('certificates')
+          .update({ issued_date: T0, valid_until: newDue }).eq('id', c.uid).select().single();
+        if(r2.error) throw r2.error;
+      }
+      var lg = await SB.client.from('activity_logs').insert({
+        company_id: c.company, equipment_id: c._eq_id || null, type: 'cal', action: '+1년 갱신',
+        title: c.kind, eq_model: c.eqModel,
+        note: (c.agency && c.agency !== '-' ? c.agency + ' · ' : '') + '새 만료일 ' + newDue
+      }).select().single();
+      if(lg.error) throw lg.error;
+      return { newDue: newDue, logId: lg.data.id };
+    },
+    calRenewUndo: async function(c, logId){
+      if(c._src === 'equipment' && c._eq_id){
+        var dd = ddayOf(c.dueDate || T0);
+        var st = dd === null ? 'unknown' : dd < 0 ? 'expired' : dd <= SOON_DAYS ? 'due' : 'valid';
+        var r = await SB.client.from('equipment')
+          .update({ cert_date: c.lastDate || null, next_cert_date: c.dueDate || null, cert_status: st }).eq('id', c._eq_id);
+        if(r.error) throw r.error;
+      } else {
+        var r2 = await SB.client.from('certificates')
+          .update({ issued_date: c.lastDate || null, valid_until: c.dueDate || null }).eq('id', c.uid);
+        if(r2.error) throw r2.error;
+      }
+      if(logId){ await SB.client.from('activity_logs').delete().eq('id', logId); }
+    },
+    addEquipment: async function(it){
+      var spec = [it.note, it.cat ? ('분류 ' + it.cat) : '', it.owner && it.owner !== '-' ? ('담당 ' + it.owner) : '']
+        .filter(function(x){ return !!x; }).join(' · ');
+      var r = await SB.client.from('equipment').insert({
+        company_id: it.company, model: it.model, name: it.maker || null, serial_no: it.serial || null,
+        location: it.loc || null, spec_note: spec || null, cert_status: 'unknown'
+      }).select().single();
+      if(r.error) throw r.error;
+      return r.data;
+    }
+  };
+
+  async function cloudReload(){
+    await Cloud.loadAll();
+    DB.active = true;
+    if(isCustomer()){
+      if(!COMPANIES[state.company]) throw new Error('연결된 고객사 정보를 찾을 수 없습니다. 케이텍 관리자에게 문의해 주세요.');
+    } else if(state.company !== 'all' && !COMPANIES[state.company]){
+      state.company = 'all';
+    }
+    render();
+  }
+
+  async function cloudConDone(c){
+    var prev = clone(c);
+    showToast(c.name + ' 교체 완료 처리 중…');
+    try{
+      var res = await Cloud.consumableDone(c);
+      if(isPicked(c.uid)){ lsDel(pickKey(c.uid)); invalidateBudgetAck(); }
+      await cloudReload();
+      var next = c.cycleDays > 0 ? addDays(T0, c.cycleDays) : '';
+      showToast(c.name + ' 교체 완료했어요' + (next ? ' · 다음 ' + next : ''), {
+        undo: function(){
+          Cloud.consumableUndo(prev, res.logId).then(cloudReload, function(err){
+            showToast('되돌리지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
+          });
+        }
+      });
+    }catch(err){
+      showToast('교체 완료를 저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
+    }
+  }
+
+  async function cloudCalRenew(c){
+    var prev = clone(c);
+    showToast(c.eqModel + ' ' + c.kind + ' 갱신 처리 중…');
+    try{
+      var res = await Cloud.calRenew(c);
+      if(isPicked(c.uid)){ lsDel(pickKey(c.uid)); invalidateBudgetAck(); }
+      await cloudReload();
+      showToast(c.eqModel + ' ' + c.kind + ' — +1년 갱신 완료 (만료 ' + res.newDue + ')', {
+        undo: function(){
+          Cloud.calRenewUndo(prev, res.logId).then(cloudReload, function(err){
+            showToast('되돌리지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
+          });
+        }
+      });
+    }catch(err){
+      showToast('갱신을 저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
+    }
+  }
+
+  async function cloudAddEquipment(it){
+    showToast(it.model + ' 장비 등록 중…');
+    try{
+      await Cloud.addEquipment(it);
+      state.sheet = null;
+      await cloudReload();
+      showToast(it.model + ' 장비를 등록했어요');
+    }catch(err){
+      showToast('장비를 등록하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
+    }
+  }
+
+  /* ---------- Supabase 이메일 로그인 화면 ---------- */
+  function renderLogin(mode, msg, ok){
+    var root = $('loginRoot');
+    if(!root) return;
+    root.hidden = false;
+    if(mode === 'loading'){
+      root.innerHTML = '<div class="login-card"><div class="login-logo" aria-hidden="true">K</div>' +
+        '<h1 class="login-title">측정종합관리</h1>' +
+        '<p class="login-load">로그인 상태를 확인하는 중…</p></div>';
+      return;
+    }
+    var err = msg ? '<p class="login-err' + (ok ? ' ok' : '') + '" role="alert">' + esc(msg) + '</p>' : '';
+    root.innerHTML = '<div class="login-card">' +
+      '<div class="login-logo" aria-hidden="true">K</div>' +
+      '<h1 class="login-title">측정종합관리</h1>' +
+      '<p class="login-sub">케이텍 담당자와 고객사 담당자만 이용할 수 있습니다.<br>등록된 이메일로 로그인해 주세요.</p>' +
+      '<form class="login-form" id="loginForm" autocomplete="on">' +
+      '<label class="field"><span>이메일</span><input id="loginEmail" type="email" inputmode="email" autocomplete="username" placeholder="name@company.co.kr" value="' + esc(state.loginEmail || '') + '"></label>' +
+      '<label class="field"><span>비밀번호</span><input id="loginPw" type="password" autocomplete="current-password" placeholder="비밀번호"></label>' +
+      err +
+      '<button type="button" class="btn btn-lg btn-primary" data-act="login-submit" id="btnLogin">로그인</button>' +
+      '</form>' +
+      '<button type="button" class="login-link" data-act="login-magic" id="btnMagic">비밀번호 없이 이메일 링크로 로그인</button>' +
+      '<div class="login-foot"><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div>' +
+      '</div>';
+  }
+
+  async function doLogin(){
+    if(!SB.client) return;
+    var email = (val('loginEmail') || '').trim();
+    var pw = val('loginPw') || '';
+    state.loginEmail = email;
+    if(!email || !pw){ renderLogin('form', '이메일과 비밀번호를 모두 입력해 주세요.'); return; }
+    renderLogin('loading');
+    try{
+      var r = await SB.client.auth.signInWithPassword({ email: email, password: pw });
+      if(r.error) throw r.error;
+      await bootWithSession(r.data.session);
+    }catch(err){
+      renderLogin('form', '로그인하지 못했습니다: ' + (err && err.message ? err.message : '이메일과 비밀번호를 확인해 주세요.'));
+    }
+  }
+
+  async function doMagicLink(){
+    if(!SB.client) return;
+    var email = (val('loginEmail') || '').trim();
+    state.loginEmail = email;
+    if(!email){ renderLogin('form', '이메일을 먼저 입력해 주세요.'); return; }
+    try{
+      var r = await SB.client.auth.signInWithOtp({
+        email: email,
+        options: { emailRedirectTo: location.origin + location.pathname }
+      });
+      if(r.error) throw r.error;
+      renderLogin('form', '로그인 링크를 ' + email + ' 로 보냈습니다. 메일함을 확인해 주세요.', true);
+    }catch(err){
+      renderLogin('form', '링크를 보내지 못했습니다: ' + (err && err.message ? err.message : '이메일을 확인해 주세요.'));
+    }
+  }
+
+  async function doLogout(){
+    try{ if(SB.client) await SB.client.auth.signOut(); }catch(e){}
+    SB.user = null; SB.profile = null;
+    DB.active = false; DB.eqs = []; DB.cons = []; DB.cals = []; DB.logs = [];
+    state.role = 'guest'; state.sheet = null; state.resetAsk = false;
+    document.body.classList.add('sb-login');
+    renderLogin('form');
+  }
+
+  async function bootWithSession(session){
+    if(!session || !session.user) throw new Error('로그인 세션을 찾을 수 없습니다.');
+    SB.user = session.user;
+    var p = await Cloud.profile(session.user.id);
+    if(!p) throw new Error('계정 프로필이 아직 없습니다. 케이텍 관리자에게 문의해 주세요.');
+    if(p.role !== 'admin' && p.role !== 'customer') throw new Error('계정 권한이 올바르지 않습니다.');
+    SB.profile = p;
+    DB.active = true;
+    if(p.role === 'admin'){
+      state.role = 'admin';
+      state.company = 'all';
+    } else {
+      if(!p.company_id) throw new Error('계정에 고객사가 연결되어 있지 않습니다. 케이텍 관리자에게 문의해 주세요.');
+      state.role = 'customer';
+      state.company = p.company_id;
+    }
+    await cloudReload();
+    document.body.classList.remove('sb-login');
+    if($('loginRoot')) $('loginRoot').hidden = true;
+    render();
+  }
+
+  async function cloudBoot(){
+    document.body.classList.add('sb-login');
+    try{
+      renderLogin('loading');
+      var session = await Cloud.init();
+      if(session && session.user){
+        await bootWithSession(session);
+      } else {
+        renderLogin('form');
+      }
+    }catch(err){
+      document.body.classList.add('sb-login');
+      renderLogin('form', (err && err.message) ? err.message : '연결하지 못했습니다.');
+    }
+  }
+
+  /* =====================================================================
      16. 이벤트 위임
      ===================================================================== */
   function onClick(e){
@@ -2330,6 +2987,11 @@
     var act = t.getAttribute('data-act');
 
     if(act === 'tab'){ switchTab(t.getAttribute('data-tab')); }
+    else if(act === 'role'){ setPreviewRole(t.getAttribute('data-role')); }
+    else if(act === 'submit-quote'){ submitQuoteRequest(); }
+    else if(act === 'login-submit'){ doLogin(); }
+    else if(act === 'login-magic'){ doMagicLink(); }
+    else if(act === 'logout'){ doLogout(); }
     else if(act === 'company'){ openSheet('company'); }
     else if(act === 'menu'){ openSheet('menu'); }
     else if(act === 'close-sheet'){ closeSheet(); }
@@ -2347,6 +3009,7 @@
       else if(q === 'logs') openSheet('logs');
       else if(q === 'cal') switchTab('cal');
       else if(q === 'certs') openSheet('certs');
+      else if(q === 'quote') switchTab('quote');
     }
     else if(act === 'alarm-toggle'){ toggleAlarm(); }
     else if(act === 'hero-quote'){ bundlePick(false); }
@@ -2397,6 +3060,7 @@
 
   function onKeydown(e){
     if(e.key === 'Escape' && state.sheet) closeSheet();
+    if(e.key === 'Enter' && e.target && e.target.id === 'loginPw'){ e.preventDefault(); doLogin(); }
   }
 
   document.addEventListener('click', onClick);
@@ -2408,9 +3072,14 @@
   /* =====================================================================
      17. 시작
      ===================================================================== */
-  ensureSeeded();
   applyTheme();
-  render();
+  if(supabaseEnabled()){
+    document.body.classList.add('sb-login');
+    cloudBoot();
+  } else {
+    ensureSeeded();
+    render();
+  }
 })();
 </script>
 <script>
