@@ -1071,10 +1071,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   /* COMPANIES · CO_INFO 는 시연 모드에서는 아래 데모 값, Supabase 모드에서는
      DB(companies)에서 불러온 값으로 채워진다. */
   /* v7: 로그인 없이 보이는 시연 데이터에는 실제 고객 상호 대신 가상 상호를 쓴다. */
-  var COMPANIES = { daehan: '(주)한빛환경', ecomac: '미래측정(주)' };
+  var COMPANIES = { daehan: '업체상호명 A', ecomac: '업체상호명 B' };
   var CO_INFO = {
-    daehan: { name: '(주)한빛환경', short: '한빛환경' },
-    ecomac: { name: '미래측정(주)', short: '미래측정' }
+    daehan: { name: '업체상호명 A', short: '업체상호명 A' },
+    ecomac: { name: '업체상호명 B', short: '업체상호명 B' }
   };
   var DEMO_CUSTOMER = 'daehan';   /* 고객 모드 미리보기의 고정 고객사 */
   var CATS = ['대기·실내공기질', '가스분석', '미세먼지', '수질·기타'];
@@ -3342,7 +3342,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     invalidateBudgetAck();
     render();
     window.scrollTo(0, 0);
-    showToast(next === 'customer' ? '고객 모드(한빛환경) 미리보기로 보여드려요' : '관리자 모드로 전환했어요');
+    showToast(next === 'customer' ? '고객 모드(업체상호명 A) 미리보기로 보여드려요' : '관리자 모드로 전환했어요');
   }
 
   function renderChrome(){
@@ -3365,7 +3365,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         rb.innerHTML = '<span class="role-cap">화면 미리보기</span>' +
           '<div class="role-seg" role="group" aria-label="역할 미리보기 전환">' +
           '<button type="button" class="role-btn' + (isCustomer() ? '' : ' on') + '" data-act="role" data-role="admin" aria-pressed="' + (!isCustomer()) + '">관리자 모드</button>' +
-          '<button type="button" class="role-btn' + (isCustomer() ? ' on' : '') + '" data-act="role" data-role="customer" aria-pressed="' + isCustomer() + '">고객 모드(한빛환경)</button>' +
+          '<button type="button" class="role-btn' + (isCustomer() ? ' on' : '') + '" data-act="role" data-role="customer" aria-pressed="' + isCustomer() + '">고객 모드(업체상호명 A)</button>' +
           '</div>' +
           (supabaseEnabled() && state.demoPreview ? '<button type="button" class="role-btn role-logout" data-act="back-login" aria-label="로그인 화면으로 이동">로그인</button>' : '');
       } else {
@@ -4290,11 +4290,11 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     authView = 'login';
     state.demoPreview = true;
     state.sheet = null; state.resetAsk = false;
-    /* 시연 데이터는 두 회사 코드로 저장되어 있고, 화면에는 가상 상호(한빛환경·미래측정)를 쓴다. */
-    COMPANIES = { daehan: '(주)한빛환경', ecomac: '미래측정(주)' };
+    /* 시연 데이터는 두 회사 코드로 저장되어 있고, 화면에는 시연용 상호(업체상호명 A·B)를 쓴다. */
+    COMPANIES = { daehan: '업체상호명 A', ecomac: '업체상호명 B' };
     CO_INFO = {
-      daehan: { name: '(주)한빛환경', short: '한빛환경' },
-      ecomac: { name: '미래측정(주)', short: '미측정' }
+      daehan: { name: '업체상호명 A', short: '업체상호명 A' },
+      ecomac: { name: '업체상호명 B', short: '업체상호명 B' }
     };
     ensureSeeded();
     state.previewRole = ssGet('kmf_role_preview') === 'customer' ? 'customer' : 'admin';
