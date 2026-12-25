@@ -798,6 +798,8 @@
   .tl-item.pend:before{box-shadow:0 0 0 3px var(--info)}
   .tl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
   .tl-top > div:first-child{flex:1;min-width:0}
+  .tl-row1{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+  .tl-row1 .tl-title{margin-top:0;flex:1 1 140px;min-width:0}
   .tl-date{font-size:12px;font-weight:800;color:var(--text-2);letter-spacing:0.01em}
   .tl-title{display:block;font-size:14.5px;font-weight:800;letter-spacing:-0.02em;margin-top:2px;line-height:1.35}
   .tl-sub{display:block;font-size:12.5px;color:var(--text-2);font-weight:500;margin-top:3px;line-height:1.5}
@@ -2442,9 +2444,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(r.nextCheck) subs.push('다음 점검일 ' + esc(r.nextCheck));
       if(r.note) subs.push(esc(r.note));
       h += '<li class="tl-item' + (r.verification === 'pending' ? ' pend' : '') + '" data-rid="' + esc(r.uid) + '">' +
-        '<div class="tl-top"><div><span class="tl-date">' + esc(dotDate(r.date)) + '</span>' +
+        '<div class="tl-row1"><span class="tl-date">' + esc(dotDate(r.date)) + '</span>' + badges + '</div>' +
         '<span class="tl-title">' + esc(r.symptom) + '</span>' +
-        '<span class="tl-sub">' + (subs.length ? subs.join('<br>') : '추가 내용 없음') + '</span></div>' + badges + '</div>';
+        '<span class="tl-sub">' + (subs.length ? subs.join('<br>') : '추가 내용 없음') + '</span>';
       var acts = [];
       if(isAdmin()){
         if(r.verification === 'pending'){
@@ -2479,12 +2481,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     cons.forEach(function(c){
       var cs = calcCon(c);
       h += '<div class="tl-item" data-uid="' + esc(c.uid) + '" style="margin-bottom:10px">' +
-        '<div class="tl-top"><div><span class="tl-title">' + esc(c.name) + '</span>' +
+        '<div class="tl-row1"><span class="tl-title">' + esc(c.name) + '</span>' +
+        '<div class="tl-badges">' + conBadge(cs) + verBadge(c.verification) + delReqBadge(c) + '</div></div>' +
         '<span class="tl-sub">' + esc(c.partNo || '-') + (c.qty ? ' · 수량 ' + esc(c.qty) : '') + (c.cycleDays ? ' · 주기 ' + esc(c.cycleDays) + '일' : '') +
         '<br>교체일 ' + esc(c.lastDate || '-') + (cs.next ? ' · 다음 교체 예정일 ' + esc(cs.next) : '') +
         (c.vendor ? ' · ' + esc(c.vendor) : '') + (c.unitPrice ? ' · ' + esc(Number(c.unitPrice).toLocaleString('en-US')) + '원' : '') +
-        (c.note ? '<br>' + esc(c.note) : '') + '</span></div>' +
-        '<div class="tl-badges">' + conBadge(cs) + verBadge(c.verification) + delReqBadge(c) + '</div></div>';
+        (c.note ? '<br>' + esc(c.note) : '') + '</span>';
       if(isAdmin()){
         var acts = [];
         if(c.verification === 'pending'){
@@ -2503,12 +2505,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(logs.length){
       h += '<div class="detail-cap">소모품 교체 입력 이력 ' + logs.length + '건</div><ul class="tl">';
       logs.forEach(function(l){
-        h += '<li class="tl-item' + (l.verification === 'pending' ? ' pend' : '') + '"><div class="tl-top"><div><span class="tl-date">' + esc(dotDate(l.replacedAt)) + '</span>' +
-          '<span class="tl-title">' + esc(l.itemName) + '</span>' +
+        h += '<li class="tl-item' + (l.verification === 'pending' ? ' pend' : '') + '"><div class="tl-row1"><span class="tl-date">' + esc(dotDate(l.replacedAt)) + '</span>' +
+          '<span class="tl-title" style="flex-basis:100%">' + esc(l.itemName) + '</span>' +
+          '<div class="tl-badges">' + verBadge(l.verification) + '</div></div>' +
           '<span class="tl-sub">' + (l.specModel ? '규격 ' + esc(l.specModel) + ' · ' : '') + (l.quantity ? '수량 ' + esc(l.quantity) + ' · ' : '') +
           (l.cycleDays ? '주기 ' + esc(l.cycleDays) + '일' : '주기 미설정') + (l.nextDue ? ' · 다음 ' + esc(l.nextDue) : '') +
-          (l.note ? '<br>' + esc(l.note) : '') + '</span></div>' +
-          '<div class="tl-badges">' + verBadge(l.verification) + '</div></div></li>';
+          (l.note ? '<br>' + esc(l.note) : '') + '</span></li>';
       });
       h += '</ul>';
     }
