@@ -259,6 +259,8 @@
   html[data-theme="ktech"] .qt-teal svg,
   html[data-theme="ktech"] .qt-violet svg{stroke:#111111}
   .quick-lb{font-size:13px;font-weight:600;letter-spacing:-0.02em;color:var(--text);white-space:nowrap}
+  .quick.q6{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}
+  .quick.q6 .quick-lb{font-size:12.5px}
 
   /* 이번 달 현황 카드 */
   .month-card{background:var(--card);border-radius:20px;padding:19px 20px 17px}
@@ -328,6 +330,10 @@
   .page-desc{margin:4px 0 0;font-size:13px;color:var(--text-2);font-weight:500;line-height:1.45}
   .page-desc b{color:var(--text);font-weight:800}
   .head-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 4px}
+  /* v11 — 페이지 제목 행 우측 바로 입력 버튼 */
+  .page-head.ph-col{display:block}
+  .ph-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .ph-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;
@@ -1084,7 +1090,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   var P = { eq: 'kmf_eq_', con: 'kmf_con_', cal: 'kmf_cal_', log: 'kmf_log_', pick: 'kmf_pick_', rep: 'kmf_rep_', conlog: 'kmf_conl_' };
   /* v7: 구분 · 확인 상태 · 견적 상태 라벨 */
   var ORIGIN_LABEL = { kteck: '케이텍 납품', third_party: '타사 구매' };
-  var QSTATUS = { new: '접수', reviewing: '검토중', quoted: '견적발송', closed: '완료' };
+  var QSTATUS = { new: '접수', reviewing: '담당자 확인 중', quoted: '견적발송', closed: '완료' };
   var QSTATUS_FLOW = ['new', 'reviewing', 'quoted', 'closed'];
   var REPAIR_STATUS = ['접수', '진단', '수리중', '완료'];
   var ACK_KEY = 'kmf_budget_ack';
@@ -1116,6 +1122,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     qLog: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>',
     qCal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="2.5"/><path d="M9 3.5h6v2.2H9zM9 12l2.2 2.2L15 10.5"/></svg>',
     qCert: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5"/><path d="M9 13.5l2 2 4-4"/></svg>',
+    qConAdd: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 4.3l6.6 3.7v7.5l-6.6 3.9-6.6-3.9V8z"/><path d="M4 8l6.6 4 6.6-4M10.6 12v7.4"/><path d="M19 3v5M16.5 5.5h5"/></svg>',
+    qRepair: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/><path d="M18.6 15.2v5M16.1 17.7h5"/></svg>',
     csv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5M8 11l4 4 4-4M5 19.5h14"/></svg>',
     key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.6 12.4L19 4M15.5 7.5l2.5 2.5M13 10l2 2"/></svg>',
     chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6c-4.7 0-8.4 2.9-8.4 6.6 0 2.1 1.2 4 3.1 5.2L6 19.9l3.5-1.9c.8.2 1.6.3 2.5.3 4.7 0 8.4-2.9 8.4-6.6S16.7 4.6 12 4.6z"/></svg>'
@@ -1621,11 +1629,13 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
      ===================================================================== */
   function quickItem(q){
     var map = {
-      add:   { label:'장비등록', cls:'qt-blue',   icon:IC.qAdd },
-      logs:  { label:'교체기록', cls:'qt-teal',   icon:IC.qLog },
-      cal:   { label:'정도검사', cls:'qt-navy',   icon:IC.qCal },
-      certs: { label:'성적서함', cls:'qt-violet', icon:IC.qCert },
-      quote: { label:'견적 요청', cls:'qt-blue',   icon:IC.doc }
+      add:       { label:'장비등록',    cls:'qt-blue',   icon:IC.qAdd },
+      conadd:    { label:'소모품 추가', cls:'qt-teal',   icon:IC.qConAdd },
+      repairadd: { label:'수리 추가',   cls:'qt-violet', icon:IC.qRepair },
+      logs:      { label:'교체기록',    cls:'qt-teal',   icon:IC.qLog },
+      cal:       { label:'정도검사',    cls:'qt-navy',   icon:IC.qCal },
+      certs:     { label:'성적서함',    cls:'qt-violet', icon:IC.qCert },
+      quote:     { label:'견적 요청',   cls:'qt-blue',   icon:IC.doc }
     };
     var it = map[q];
     return '<button type="button" class="quick-item" data-act="quick" data-q="' + q + '">' +
@@ -1791,17 +1801,19 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       '</section>';
     h += '<p class="kpi-note">임박 = 기한 지남 + 30일 이내 · 배너·카드·현황 동일 계산' + (kpi.unknown ? ' · 주기 미설정 ' + kpi.unknown + '건 제외' : '') + '</p>';
 
-    /* 4) 4열 퀵메뉴 */
+    /* 4) v11 — 퀵메뉴 6칸 (바로 입력: 장비등록 · 소모품 추가 · 수리 추가) */
     h += '<section class="section">';
     h += '  <div class="sec-head"><h2 class="sec-title">이용 가능 서비스</h2></div>';
-    var quickKeys = isCustomer() ? ['quote', 'certs', 'logs', 'cal'] : ['add', 'logs', 'cal', 'certs'];
-    h += '  <div class="quick">' + quickKeys.map(function(k){ return quickItem(k); }).join('') + '</div>';
+    var quickKeys = isCustomer()
+      ? ['quote', 'conadd', 'repairadd', 'certs', 'logs', 'cal']
+      : ['add', 'conadd', 'repairadd', 'logs', 'cal', 'certs'];
+    h += '  <div class="quick q6">' + quickKeys.map(function(k){ return quickItem(k); }).join('') + '</div>';
     h += '</section>';
 
     /* 4-B) 관리자 대시보드 — 임박 고객사 한눈에 보기 (관리자 모드 전용) */
     if(!isCustomer()) h += adminDashHtml();
 
-    /* 4-C) v7 — 받은 견적 요청 (관리자 전용: 접수 → 검토중 → 견적발송 → 완료) */
+    /* 4-C) v7 — 받은 견적 요청 (관리자 전용: 접수 → 담당자 확인 중 → 견적발송 → 완료) */
     if(!isCustomer()) h += receivedQuotesHtml();
 
     /* 5) 이번 달 관리현황 */
@@ -1892,8 +1904,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(f === 'unknown') return st.key === 'unknown';
       return true;
     });
-    var h = '<div class="page-head"><div><h2 class="page-title">소모품 <span class="ttl-cnt">' + all.length + '건</span></h2>' +
-      '<p class="page-desc"><b>임박 = 기한 지남 + 30일 이내</b> · 교체 주기와 지난 교체일로 다음 교체 시점을 계산합니다.</p></div></div>';
+    var h = '<div class="page-head ph-col">' +
+      '<div class="ph-top"><h2 class="page-title">소모품 <span class="ttl-cnt">' + all.length + '건</span></h2>' +
+      '<button type="button" class="btn btn-sm btn-primary" data-act="open-con-add" id="btnConAddTop">+ 소모품 추가</button></div>' +
+      '<p class="page-desc"><b>임박 = 기한 지남 + 30일 이내</b> · 교체 주기와 지난 교체일로 다음 교체 시점을 계산합니다.</p></div>';
     h += '<div class="chips" role="group" aria-label="소모품 필터">' +
       chip('filter-con', 'all', '전체 ' + counts.all, f === 'all') +
       chip('filter-con', 'urgent', '임박 ' + counts.urgent, f === 'urgent') +
@@ -1950,14 +1964,25 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(f === 'ok') return st.key === 'ok';
       return true;
     });
-    var h = '<div class="page-head"><div><h2 class="page-title">정도검사 <span class="ttl-cnt">' + all.length + '건</span></h2>' +
-      '<p class="page-desc"><b>임박 = 기한 지남 + 30일 이내</b> · 만료일 기준으로 임박·만료 항목을 먼저 보여드립니다.</p></div></div>';
+    var h = '<div class="page-head ph-col">' +
+      '<div class="ph-top"><h2 class="page-title">정도검사 <span class="ttl-cnt">' + all.length + '건</span></h2>' +
+      (isCustomer()
+        ? '<button type="button" class="btn btn-sm btn-soft" data-act="open-repair-add" id="btnCalRepairAdd">+ 수리이력 추가</button>'
+        : '<span class="ph-btns"><button type="button" class="btn btn-sm btn-soft" data-act="open-repair-add" id="btnCalRepairAdd">+ 수리이력 추가</button>' +
+          '<button type="button" class="btn btn-sm btn-primary" data-act="quick" data-q="add" id="btnCalAddEq">+ 장비등록</button></span>') +
+      '</div>' +
+      '<p class="page-desc"><b>임박 = 기한 지남 + 30일 이내</b> · 만료일 기준으로 임박·만료 항목을 먼저 보여드립니다.</p></div>';
     h += '<div class="chips" role="group" aria-label="정도검사 필터">' +
       chip('filter-cal', 'all', '전체 ' + counts.all, f === 'all') +
       chip('filter-cal', 'urgent', '임박·만료 ' + counts.urgent, f === 'urgent') +
       chip('filter-cal', 'ok', '유효 ' + counts.ok, f === 'ok') +
       '</div>';
     if(!shown.length){
+      if(!all.length){
+        return h + emptyBox('등록된 정도검사 기록이 없어요',
+          isCustomer() ? '정도검사·교정 기록은 케이텍 담당자가 확인해 등록합니다. 수리는 «+ 수리이력 추가»로 기록해 보세요.'
+                       : '«+ 장비등록»으로 장비를 등록하면 정도검사·교정 기록을 함께 관리할 수 있습니다.');
+      }
       return h + emptyBox('조건에 맞는 검사 항목이 없어요', '다른 필터를 선택해 보세요.');
     }
     h += '<div class="list two">';
@@ -2183,7 +2208,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       h += '<button type="button" class="drawer-item' + (on ? ' on' : '') + '" data-act="tab" data-tab="' + t[0] + '">' + t[2] + '<span>' + t[1] + '</span></button>';
     });
     h += '</nav><div class="drawer-sep"></div><div class="drawer-cap">바로가기</div><div class="drawer-list">';
-    if(!isCustomer()) h += '<button type="button" class="drawer-item" data-act="quick" data-q="add">' + IC.qAdd + '<span>장비등록</span></button>';
+    h += '<button type="button" class="drawer-item" data-act="quick" data-q="add" id="menuAddEq">' + IC.qAdd + '<span>' + (isCustomer() ? '내 장비 등록' : '장비등록') + '</span></button>';
+    h += '<button type="button" class="drawer-item" data-act="quick" data-q="conadd" id="menuConAdd">' + IC.qConAdd + '<span>소모품 추가</span></button>';
+    h += '<button type="button" class="drawer-item" data-act="quick" data-q="repairadd" id="menuRepairAdd">' + IC.qRepair + '<span>수리 추가</span></button>';
     if(!isCustomer()) h += '<button type="button" class="drawer-item" data-act="quotes-open">' + IC.doc + '<span>받은 견적 요청' + (getQuotes().length ? ' (' + getQuotes().length + ')' : '') + '</span></button>';
     h += '<button type="button" class="drawer-item" data-act="log-view">' + IC.qLog + '<span>교체·갱신 기록</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="certs">' + IC.qCert + '<span>성적서함' + (isDemo() ? ' (샘플)' : '') + '</span></button>';
@@ -2520,13 +2547,39 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     return h;
   }
 
+  /* v11 — 대상 장비 선택 드롭다운 (현재 권한 범위: 고객 = 자사 장비, 관리자 = 전체 장비 + 상호명) */
+  function eqPickFieldHtml(selId, selectedUid){
+    var eqs = getEqs().filter(inCo).sort(byOrd);
+    var opts = '<option value="">장비를 선택하세요</option>';
+    eqs.forEach(function(e){
+      var t = e.model + (e.name ? ' · ' + e.name : '') + (e.serial && e.serial !== '-' ? ' · ' + e.serial : '');
+      if(!isCustomer()) t += ' — ' + (COMPANIES[e.company] || e.company);
+      opts += '<option value="' + esc(e.uid) + '"' + (e.uid === selectedUid ? ' selected' : '') + '>' + esc(t) + '</option>';
+    });
+    return '<label class="field eq-pick"><span>대상 장비 *</span><select id="' + selId + '" aria-label="대상 장비 선택">' + opts + '</select></label>';
+  }
+
   function sheetRepairAdd(eqUid){
-    var e = getOne('eq', eqUid);
-    if(!e) return '';
-    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="eq-back" data-eq="' + esc(eqUid) + '" aria-label="장비 상세로">' + IC.back + '</button>' +
-      '<h2>수리 추가</h2><span class="full-count">' + esc(e.model) + '</span></div>';
-    h += '<div class="sheet-body"><p class="sheet-desc">' + (isCustomer() ? '고객님이 입력한 수리는 «고객 입력 · 미확인»으로 저장되고, 수리비·완료 확정은 케이텍 관리자가 확인합니다.' : '관리자가 입력한 수리이력은 바로 확인된 기록으로 저장됩니다.') + '</p>' +
+    var fromEq = !!eqUid;
+    var eqs = getEqs().filter(inCo).sort(byOrd);
+    var e = fromEq ? getOne('eq', eqUid) : null;
+    if(fromEq && !e) return '';
+    var headBtn = fromEq
+      ? '<button type="button" class="xbtn" data-act="eq-back" data-eq="' + esc(eqUid) + '" aria-label="장비 상세로">' + IC.back + '</button>'
+      : '<button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>';
+    var h = '<div class="full-head">' + headBtn +
+      '<h2>수리 추가</h2><span class="full-count">' + (e ? esc(e.model) : '대상 장비 선택') + '</span></div>';
+    var desc = (isCustomer() ? '고객님이 입력한 수리는 «고객 입력 · 미확인»으로 저장되고, 수리비·완료 확정은 케이텍 관리자가 확인합니다.' : '관리자가 입력한 수리이력은 바로 확인된 기록으로 저장됩니다.');
+    if(!eqs.length){
+      h += '<div class="sheet-body"><p class="sheet-desc">' + desc + '</p>' +
+        '<div class="empty"><div class="empty-ic">' + IC.emptyOk + '</div><b>먼저 장비를 등록해 주세요</b>' +
+        '<small>수리이력은 대상 장비를 골라 저장해요. 장비를 먼저 등록하면 바로 기록할 수 있어요.</small>' +
+        '<button type="button" class="btn btn-md btn-primary" style="margin-top:14px" data-act="quick" data-q="add" id="btnRepairGoAddEq">장비 등록하러 가기</button></div></div>';
+      return sheetShell(h, 'full', '수리 추가');
+    }
+    h += '<div class="sheet-body"><p class="sheet-desc">' + desc + '</p>' +
       '<form class="form" id="repairForm" autocomplete="off">' +
+      eqPickFieldHtml('rEq', eqUid || '') +
       '<label class="field"><span>처리일(또는 발생일) *</span><input id="rDate" type="date" value="' + T0 + '"></label>' +
       '<label class="field"><span>증상 *</span><input id="rSymptom" type="text" placeholder="예: 전원이 켜지지 않음 / 흡입 유량 저하"></label>' +
       '<label class="field"><span>처리상태</span><select id="rStatus">' +
@@ -2537,18 +2590,32 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       '<label class="field"><span>비용(원)</span><input id="rCost" type="number" inputmode="numeric" min="0" placeholder="예: 50000"></label>' +
       '<label class="field"><span>다음 점검일</span><input id="rNext" type="date"></label>' +
       '<label class="field"><span>메모</span><input id="rNote" type="text" placeholder="예: 부품 재고 확인 필요"></label>' +
-      '<button type="button" class="btn btn-lg btn-primary" id="btnRepairSubmit" style="margin-top:6px" data-act="repair-submit" data-eq="' + esc(eqUid) + '">수리이력 저장</button>' +
+      '<button type="button" class="btn btn-lg btn-primary" id="btnRepairSubmit" style="margin-top:6px" data-act="repair-submit" data-eq="' + esc(eqUid || '') + '">수리이력 저장</button>' +
       '</form></div>';
     return sheetShell(h, 'full', '수리 추가');
   }
 
   function sheetConAdd(eqUid){
-    var e = getOne('eq', eqUid);
-    if(!e) return '';
-    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="eq-back" data-eq="' + esc(eqUid) + '" aria-label="장비 상세로">' + IC.back + '</button>' +
-      '<h2>소모품 추가</h2><span class="full-count">' + esc(e.model) + '</span></div>';
-    h += '<div class="sheet-body"><p class="sheet-desc">' + (isCustomer() ? '고객님이 입력한 소모품은 «고객 입력 · 미확인»으로 저장되고, 케이텍 관리자가 확인합니다.' : '교체 주기를 입력하면 다음 교체 예정일이 자동으로 계산됩니다.') + '</p>' +
+    var fromEq = !!eqUid;
+    var eqs = getEqs().filter(inCo).sort(byOrd);
+    var e = fromEq ? getOne('eq', eqUid) : null;
+    if(fromEq && !e) return '';
+    var headBtn = fromEq
+      ? '<button type="button" class="xbtn" data-act="eq-back" data-eq="' + esc(eqUid) + '" aria-label="장비 상세로">' + IC.back + '</button>'
+      : '<button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>';
+    var h = '<div class="full-head">' + headBtn +
+      '<h2>소모품 추가</h2><span class="full-count">' + (e ? esc(e.model) : '대상 장비 선택') + '</span></div>';
+    var desc = (isCustomer() ? '고객님이 입력한 소모품은 «고객 입력 · 미확인»으로 저장되고, 케이텍 관리자가 확인합니다.' : '교체 주기를 입력하면 다음 교체 예정일이 자동으로 계산됩니다.');
+    if(!eqs.length){
+      h += '<div class="sheet-body"><p class="sheet-desc">' + desc + '</p>' +
+        '<div class="empty"><div class="empty-ic">' + IC.emptyOk + '</div><b>먼저 장비를 등록해 주세요</b>' +
+        '<small>소모품은 대상 장비를 골라 저장해요. 장비를 먼저 등록하면 바로 기록할 수 있어요.</small>' +
+        '<button type="button" class="btn btn-md btn-primary" style="margin-top:14px" data-act="quick" data-q="add" id="btnConGoAddEq">장비 등록하러 가기</button></div></div>';
+      return sheetShell(h, 'full', '소모품 추가');
+    }
+    h += '<div class="sheet-body"><p class="sheet-desc">' + desc + '</p>' +
       '<form class="form" id="conAddForm" autocomplete="off">' +
+      eqPickFieldHtml('cEq', eqUid || '') +
       '<label class="field"><span>품목명 *</span><input id="cName" type="text" placeholder="예: 테들러백 10L(PVF)"></label>' +
       '<label class="field"><span>교체일 *</span><input id="cDate" type="date" value="' + T0 + '"></label>' +
       '<label class="field"><span>규격/모델</span><input id="cSpec" type="text" placeholder="예: TB-10L"></label>' +
@@ -2561,7 +2628,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       '<label class="field"><span>구매처</span><input id="cVendor" type="text" placeholder="예: 케이텍"></label>' +
       '<label class="field"><span>단가(원)</span><input id="cPrice" type="number" inputmode="numeric" min="0" placeholder="예: 12000"></label>' +
       '<label class="field"><span>메모</span><input id="cNote" type="text" placeholder="예: 월 1회 정기 소모"></label>' +
-      '<button type="button" class="btn btn-lg btn-primary" id="btnConAddSubmit" style="margin-top:6px" data-act="con-add-submit" data-eq="' + esc(eqUid) + '">소모품 저장</button>' +
+      '<button type="button" class="btn btn-lg btn-primary" id="btnConAddSubmit" style="margin-top:6px" data-act="con-add-submit" data-eq="' + esc(eqUid || '') + '">소모품 저장</button>' +
       '</form></div>';
     return sheetShell(h, 'full', '소모품 추가');
   }
@@ -2571,7 +2638,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var qs = getQuotes();
     var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
       '<h2>받은 견적 요청</h2><span class="full-count">' + qs.length + '건</span></div>';
-    h += '<div class="sheet-body"><p class="sheet-desc">고객이 보낸 견적 요청을 확인하고 <b>접수 → 검토중 → 견적발송 → 완료</b> 상태로 바꿀 수 있습니다.</p>';
+    h += '<div class="sheet-body"><p class="sheet-desc">고객이 보낸 견적 요청을 확인하고 <b>접수 → 담당자 확인 중 → 견적발송 → 완료</b> 상태로 바꿀 수 있습니다.</p>';
     if(!qs.length){
       h += emptyBox('들어온 견적 요청이 없어요', '고객이 «견적 요청 보내기»를 누르면 여기에 표시됩니다.');
       h += '</div>';
@@ -3200,6 +3267,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   /* v7 — 수리이력 추가 */
   function submitRepair(eqUid){
+    var fromEq = eqUid || '';
+    var pick = $('rEq');
+    if(pick) eqUid = pick.value || '';
+    if(!eqUid){ showToast('대상 장비를 선택해 주세요'); if(pick) pick.focus(); return; }
     var e = getOne('eq', eqUid); if(!e) return;
     var date = val('rDate') || '';
     var symptom = (val('rSymptom') || '').trim();
@@ -3217,7 +3288,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       Cloud.addRepair(e, it).then(function(){
         return cloudReload();
       }).then(function(){
-        state.sheet = { kind:'eq', arg: eqUid }; state.eqTab = 'repair'; renderSheet();
+        state.sheet = fromEq ? { kind:'eq', arg: eqUid } : null;
+        if(fromEq) state.eqTab = 'repair';
+        renderSheet();
         showToast('수리이력을 저장했어요' + (isCustomer() ? ' — «고객 입력 · 미확인»으로 표시됩니다' : ''));
       }, function(err){
         showToast('수리이력을 저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
@@ -3233,12 +3306,17 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       deleteRequestedAt: null, createdAt: T0 + 'T' + nowTime()
     };
     saveItem('rep', rec);
-    state.sheet = { kind:'eq', arg: eqUid }; state.eqTab = 'repair'; render();
+    if(fromEq){ state.sheet = { kind:'eq', arg: eqUid }; state.eqTab = 'repair'; } else { state.sheet = null; }
+    render();
     showToast('수리이력을 저장했어요' + (isCustomer() ? ' — «고객 입력 · 미확인»으로 표시됩니다' : ''));
   }
 
   /* v7 — 소모품 추가(교체일·주기 → 다음 교체 예정일 자동 계산) */
   function submitConLog(eqUid){
+    var fromEq = eqUid || '';
+    var pick = $('cEq');
+    if(pick) eqUid = pick.value || '';
+    if(!eqUid){ showToast('대상 장비를 선택해 주세요'); if(pick) pick.focus(); return; }
     var e = getOne('eq', eqUid); if(!e) return;
     var name = (val('cName') || '').trim();
     var replacedAt = val('cDate') || '';
@@ -3263,7 +3341,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       Cloud.addConsumableLog(e, it).then(function(){
         return cloudReload();
       }).then(function(){
-        state.sheet = { kind:'eq', arg: eqUid }; state.eqTab = 'con'; renderSheet();
+        state.sheet = fromEq ? { kind:'eq', arg: eqUid } : null;
+        if(fromEq) state.eqTab = 'con';
+        renderSheet();
         showToast('소모품을 저장했어요' + (nextDue ? ' · 다음 교체 예정일 ' + nextDue : '') + (isCustomer() ? ' — «고객 입력 · 미확인»' : ''));
       }, function(err){
         showToast('소모품을 저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
@@ -3296,7 +3376,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       itemName: name, specModel: it.spec, quantity: qtyVal, replacedAt: replacedAt, cycleValue: it.cycleValue, cycleUnit: cycleUnit,
       cycleDays: cycleDays, nextDue: nextDue, vendor: it.vendor, unitPrice: priceVal, note: it.note,
       verification: isAdmin() ? 'verified' : 'pending', deleteRequestedAt: null, createdAt: T0 + 'T' + nowTime() });
-    state.sheet = { kind:'eq', arg: eqUid }; state.eqTab = 'con'; render();
+    if(fromEq){ state.sheet = { kind:'eq', arg: eqUid }; state.eqTab = 'con'; } else { state.sheet = null; }
+    render();
     showToast('소모품을 저장했어요' + (nextDue ? ' · 다음 교체 예정일 ' + nextDue : '') + (isCustomer() ? ' — «고객 입력 · 미확인»' : ''));
   }
 
@@ -4417,6 +4498,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'quick'){
       var q = t.getAttribute('data-q');
       if(q === 'add') openSheet('add');
+      else if(q === 'conadd') openSheet('conAdd');
+      else if(q === 'repairadd') openSheet('repairAdd');
       else if(q === 'logs') openSheet('logs');
       else if(q === 'cal') switchTab('cal');
       else if(q === 'certs') openSheet('certs');
@@ -4441,8 +4524,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'add-eq-submit'){ submitAddEq(); }
     else if(act === 'eq-tab'){ state.eqTab = t.getAttribute('data-v') || 'info'; renderSheet(); }
     else if(act === 'eq-back'){ state.eqTab = 'info'; state.sheet = { kind:'eq', arg:t.getAttribute('data-eq') }; renderSheet(); }
-    else if(act === 'open-repair-add'){ state.sheet = { kind:'repairAdd', arg:t.getAttribute('data-id') }; renderSheet(); }
-    else if(act === 'open-con-add'){ state.sheet = { kind:'conAdd', arg:t.getAttribute('data-id') }; renderSheet(); }
+    else if(act === 'open-repair-add'){ state.sheet = { kind:'repairAdd', arg:t.getAttribute('data-id') || null }; renderSheet(); }
+    else if(act === 'open-con-add'){ state.sheet = { kind:'conAdd', arg:t.getAttribute('data-id') || null }; renderSheet(); }
     else if(act === 'repair-submit'){ submitRepair(t.getAttribute('data-eq')); }
     else if(act === 'con-add-submit'){ submitConLog(t.getAttribute('data-eq')); }
     else if(act === 'eq-verify'){ doEqVerify(t.getAttribute('data-id'), 'verified'); }
