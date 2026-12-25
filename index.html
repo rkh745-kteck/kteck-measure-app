@@ -699,6 +699,9 @@
     display:inline-flex;align-items:center;justify-content:center;line-height:1;
   }
   .role-btn.on{background:var(--text);color:var(--bg)}
+  /* v10: 업체상호명 A/B로 길어진 시연 상호 라벨이 잘리지 않도록 자동 폭 + 좁은 여백 */
+  .role-seg{justify-content:center}
+  .role-seg .role-btn{flex:1 1 auto;padding:0 6px}
   .role-user{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .role-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;flex:none}
   .role-logout{flex:none;background:var(--card);color:var(--text);padding:0 14px}
