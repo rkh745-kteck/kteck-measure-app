@@ -12,9 +12,12 @@
 <meta name="apple-mobile-web-app-title" content="K-TECK 관리">
 <meta name="application-name" content="K-TECK 관리">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <meta name="color-scheme" content="light">
 <title>K-TECK 측정종합관리</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAE7klEQVR42t1WW2xUVRTde99z752ZzsxtZ6YPWp7SolWKUJEKBnyAqYRgBI2JJiiJCZoQ/ZCoMSYmJH4I/mlMjIkRP0z4EDAGAyhCNFaS2tA0lkIBK8XWUjrtTKfzuK9zth9TiIGZZGrCjyf34+yc3L2yn2thNFoNd/IQ3OFzxwFEuQfEuTliniOA67LnMyLc8uNNXL5hMoMuUNdxDgCKoanBSMR0pRgAEYHwhlMGQEAApYoYTITJKe9a0iOsGAAB3nh5/vCobTtKaOj5bDtKMehi1odUHApQ8Slg0qIm8+19VyqNgBlMA8eT7v7P/iIk6ctQSLS2hKJV2uBQYeez9a3LQkeOJQ8fmwBg1DQAfu+1haaBjsu3V06UqxgR1saMZMpb0Ro++HFry+IgAOTy0tDR9XnT2uqHH4j++Gv61JnpSJVGhOWKXLZNhQaTKW/H03Xffb58YaOZzcmZrNQFej4DAyG8tL3+i/3L2u4O5QqSyvdcaQAizGRlx8roh+/cVRvXbVtJyVJyMuXbjlKKDZ0AIFatb1hj5XO+0OY4aEpxVVB7c1eTFdZS0z4RhILa8N9225M9p86ka2I6IgCC46qN66qbl4RyBUVUcZsSQTYv25eHt2yMFfIyGCDPY8PAX37LzKszn1hfM/RnIRDQwiEShJu31r4/I/vOZ6XiknnSTDNwywD7PlsRsWfX/ImkNzzqhEOaEDgy5uzYc7F5cbDnXM73eenCgOdxd192oD+7ocNihm++n1SqxPzTbRsCHVe9vrOppTl0/OfU2XPZQIDSGf/Q8WQq7fYOZFMpL1EjgiZFwqL/Yq7vQi5miY1rq9/dvUDKCtqUmXVBdXG9tzejEbz6wrzRcTcSFk9tip/tz27dFN/emTh49LrjKan4lefnmSaePpN2PT5waBypghQVgzjZlU7E9LytVt4btiLCioiaqNjWmVi9IjKV8tc/aEXDQtdxdNx1XH5m9/loWDvZlSbAioqsaeD6qnVpcEGjeeDr8eqoduGPQu+5bEOd8dhDVszSvzw8HqnStnXG93068vi66qBJGqFpkO0orASguHOuT/p7P7o6cCkfClLeVkJD1/E3P1IDCEdOJInwh670dMbv7puxosIwUCmueA4YdIEj15yBy3ldJ89nUyddRwBsqDXSGR9YVYW0iSlPKjZ0KtjS83huhCMVNNYb7cvDrsuEAAhKgaFj27KqFfdUrWqzpGSNgHk23Nq4Xm4XYUnSl5Kf21LbUGs4riq2FgCaBoZDmlScyytfMiEwADMYOk1MugePTmgaVgqAAJmcZCmLljA035UAapZuZj/1L35DyyodRFlGq4vrj65JFBw1NuH29GU62q2O+yNS8VTaj0a0waFCy6JgriBtRxXJ9afutGnQ7Rgl5oAICrZqXhQ88VVbIa8uXbEf6bCujrkfvLXkbH/2xW31iZi+rj1aFzf6B/Of7G1edV/48InJiUmvZIpEKT2B0ufVbeHTXelMVnb3zVweFkrBwOX8tycnOzfUDA4VcnnZWG+YBvb8PlNw1MiYAziXIgNDMEj5ggoGyPVUwVaRsEAAqdg0CAGmpv1EjfAl27ZCQqGh7aiS2xTLSUelmAiVAiJABKWAuXhhABACfZ8R8abTcpxWVhcVCYRolqIRgQiYQQgEnr0wAwLwf1N25bTbzT6ZNf//4vcfBz9cHdTZjEoAAAAASUVORK5CYII=">
 <style>
   /* =========================================================
      테마 토큰 — 케이텍 노랑·검정(기본) / 민트
@@ -238,6 +241,15 @@
   .kpi.k-over b{color:var(--bad)}
   .kpi.k-soon b{color:var(--warn)}
   .kpi.k-ok b{color:var(--ok)}
+  /* v13 — KPI 카드 누르면 해당 내역 보기 */
+  button.kpi{border:0;font-family:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,background .12s ease}
+  button.kpi:active{background:var(--card-2);transform:scale(.98)}
+  button.kpi::after{content:'';position:absolute;right:12px;bottom:20px;width:7px;height:7px;border-top:2px solid var(--text-3);border-right:2px solid var(--text-3);transform:rotate(45deg);opacity:.7}
+  button.kpi:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .kpi-kind{font-size:11.5px;font-weight:800;color:var(--text-2);background:var(--bg);border-radius:99px;padding:3px 8px;letter-spacing:-0.01em}
+  .kpi-item{cursor:pointer}
+  .kpi-item:active{background:var(--card-2)}
+  .tl-actions .btn.pick-btn[aria-pressed="true"]{background:var(--ok-bg);color:var(--ok)}
   .kpi-note{margin:8px 2px 0;font-size:11px;color:var(--text-2);line-height:1.55;font-weight:500;letter-spacing:-0.01em}
 
   /* 4열 아이콘 퀵메뉴 */
@@ -864,6 +876,74 @@
   .exit-btns{display:grid;gap:8px}
   .exit-btns .btn{min-height:50px}
 
+  /* ---------- v13: 소모품 남은 잔량 ---------- */
+  .stock-box{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;padding:10px 12px;border-radius:14px;background:var(--card)}
+  .card .stock-box{background:var(--bg)}
+  .stock-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  .stock-cap{font-size:12px;font-weight:700;color:var(--text-2);letter-spacing:-0.01em}
+  .stock-val{font-size:18px;font-weight:800;letter-spacing:-0.02em;color:var(--text);font-variant-numeric:tabular-nums}
+  .stock-val small{font-size:12.5px;font-weight:700;color:var(--text-2);margin-left:1px}
+  .stock-badge{font-size:11px;font-weight:800;border-radius:99px;padding:3px 8px;letter-spacing:-0.01em;white-space:nowrap}
+  .stock-badge.low{background:var(--warn-bg);color:var(--warn)}
+  .stock-badge.out{background:var(--bad-bg);color:var(--bad)}
+  .stock-ctl{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
+  .stock-btn{width:44px;height:44px;min-width:44px;border:0;border-radius:12px;background:var(--card);color:var(--text);font-size:22px;font-weight:800;display:grid;place-items:center;line-height:1;box-shadow:inset 0 0 0 1px var(--line-2);padding:0}
+  .card .stock-btn{background:var(--card)}
+  .stock-btn:active{background:var(--card-2)}
+  .stock-btn:disabled{opacity:.38}
+  .stock-input{width:62px;height:44px;border:0;border-radius:12px;background:var(--bg);color:var(--text);text-align:center;font-size:17px;font-weight:800;box-shadow:inset 0 0 0 1px var(--line-2);padding:0 4px;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+  .card .stock-input{background:var(--card)}
+  .stock-input::-webkit-outer-spin-button,.stock-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .stock-box.out .stock-val{color:var(--bad)}
+  .stock-box.low .stock-val{color:var(--warn)}
+  .stock-box.out .stock-input{box-shadow:inset 0 0 0 1.5px var(--bad)}
+  .stock-box.low .stock-input{box-shadow:inset 0 0 0 1.5px var(--bar-warn)}
+
+  /* ---------- v13: 교체·갱신 기록 달력 ---------- */
+  .cal{background:var(--card);border-radius:20px;padding:10px 10px 12px;margin-bottom:12px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .cal-title{font-size:16px;font-weight:800;letter-spacing:-0.02em;text-align:center;flex:1;min-width:0}
+  .cal-nav{width:44px;height:44px;border:0;border-radius:12px;background:var(--bg);color:var(--text);display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px var(--line-2)}
+  .cal-nav:active{background:var(--card-2)}
+  .cal-nav svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .cal-nav.prev svg{transform:rotate(180deg)}
+  .cal-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-bottom:2px}
+  .cal-dow span{text-align:center;font-size:11px;font-weight:700;color:var(--text-3);padding:4px 0 2px;letter-spacing:-0.01em}
+  .cal-dow span.sun{color:var(--bad)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+  .cal-cell{position:relative;height:48px;border:0;border-radius:12px;background:transparent;color:var(--text);font-size:14.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+  .cal-cell.empty{pointer-events:none;visibility:hidden}
+  .cal-cell:active{background:var(--card-2)}
+  .cal-cell.sun{color:var(--bad)}
+  .cal-cell.today{box-shadow:inset 0 0 0 1.5px var(--text)}
+  .cal-cell.has-log{background:var(--bg)}
+  .cal-dot{width:6px;height:6px;border-radius:50%;background:var(--text);display:block;flex:none}
+  .cal-dot.off{visibility:hidden}
+  .cal-cell.sel{background:var(--text);color:var(--bg)}
+  .cal-cell.sel .cal-dot{background:var(--hero-a)}
+  .cal-cell.sel.sun{color:var(--bg)}
+  .cal-legend{display:flex;align-items:center;gap:6px;margin:8px 4px 0;font-size:11px;font-weight:600;color:var(--text-3);letter-spacing:-0.01em}
+  .cal-legend i{width:6px;height:6px;border-radius:50%;background:var(--text);display:block}
+  .cal-selbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:8px 12px;border-radius:14px;background:var(--ok-bg);color:var(--ok);font-size:13px;font-weight:800;letter-spacing:-0.01em}
+  .cal-selbar .btn{flex:none}
+
+  /* ---------- v13: 장비 검색 ---------- */
+  .eq-search{position:relative;display:flex;align-items:center;margin:10px 0 2px;background:var(--card);border-radius:16px;min-height:48px;padding:0 4px 0 12px;box-shadow:inset 0 0 0 1px var(--line-2)}
+  .eq-search:focus-within{box-shadow:inset 0 0 0 2px var(--text)}
+  .eq-search .eq-search-ic{flex:none;width:22px;height:22px;display:grid;place-items:center;color:var(--text-2)}
+  .eq-search .eq-search-ic svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+  .eq-search input{flex:1;min-width:0;height:44px;border:0;background:transparent;color:var(--text);font-size:15px;font-weight:600;padding:0 8px;outline:none;-webkit-appearance:none;appearance:none}
+  .eq-search input::placeholder{color:var(--text-3);font-weight:500;font-size:14px}
+  .eq-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+  .eq-search-x{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--text-2);font-size:16px;font-weight:800;display:grid;place-items:center}
+  .eq-search-x:active{background:var(--card-2)}
+  .eq-search-x[hidden]{display:none}
+  .eq-search-reset{margin-top:10px}
+  .search-sum{margin:4px 2px 8px;font-size:12px;font-weight:700;color:var(--text-2);letter-spacing:-0.01em}
+  .search-sum[hidden]{display:none}
+  .eq-search + .chips{margin-top:6px}
+  .sheet .eq-search{margin:2px 0 10px}
+
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -1165,13 +1245,13 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     { uid:'eq_007', _o:7, company:'daehan', model:'AMOS-100', maker:'케이텍', serial:'AM100-24-008', cat:'대기·실내공기질', loc:'본사 2층 측정실', owner:'김민수', buyDate:'2024-06-02', note:'2호기 — 1호기와 같은 소모품·같은 주기' }
   ];
   var SEED_CON = [
-    { uid:'con_001', _o:1, company:'ecomac', eqModel:'G701 PLUS', name:'테들러백 10L(PVF)', partNo:'TB-10L', lastDate:addDays(T0, -28), cycleDays:30, qty:10, note:'월 1회 정기 소모' },
-    { uid:'con_002', _o:2, company:'daehan', eqModel:'AEROCET 831', name:'Advantec GS-25 여지', partNo:'GS-25', lastDate:addDays(T0, -42), cycleDays:45, qty:14, note:'박스 단위 발주' },
-    { uid:'con_003', _o:3, company:'ecomac', eqModel:'FMD-htV-m', name:'교정용 카트리지·필터', partNo:'FM-FLT', lastDate:addDays(T0, -95), cycleDays:90, qty:2, note:'주기 초과 — 즉시 확인' },
-    { uid:'con_004', _o:4, company:'ecomac', eqModel:'KMS-4100', name:'전기화학 가스 센서', partNo:'KM-SN01', lastDate:addDays(T0, -9), cycleDays:365, qty:1, note:'연 1회 권장' },
-    { uid:'con_005', _o:5, company:'daehan', eqModel:'AMOS-100', name:'흡입 프리필터 세트', partNo:'AM-PF', lastDate:addDays(T0, -10), cycleDays:60, qty:5, note:'정상 사용 중' },
-    { uid:'con_006', _o:6, company:'daehan', eqModel:'SENSONIC 1400', name:'실리콘 튜브(10m)', partNo:'SN-TB10', lastDate:addDays(T0, -20), cycleDays:0, qty:1, note:'고객 확인 필요' },
-    { uid:'con_007', _o:7, company:'daehan', eqModel:'AMOS-100', name:'테들러백 10L(PVF)', partNo:'TB-10L', lastDate:addDays(T0, -28), cycleDays:30, qty:10, note:'2호기 정기 소모 — 1호기와 같은 주기' }
+    { uid:'con_001', _o:1, company:'ecomac', eqModel:'G701 PLUS', name:'테들러백 10L(PVF)', partNo:'TB-10L', lastDate:addDays(T0, -28), cycleDays:30, qty:10, initialQty:10, unit:'개', note:'월 1회 정기 소모' },
+    { uid:'con_002', _o:2, company:'daehan', eqModel:'AEROCET 831', name:'Advantec GS-25 여지', partNo:'GS-25', lastDate:addDays(T0, -42), cycleDays:45, qty:14, initialQty:14, unit:'매', note:'박스 단위 발주' },
+    { uid:'con_003', _o:3, company:'ecomac', eqModel:'FMD-htV-m', name:'교정용 카트리지·필터', partNo:'FM-FLT', lastDate:addDays(T0, -95), cycleDays:90, qty:2, initialQty:10, unit:'개', note:'주기 초과 — 즉시 확인' },
+    { uid:'con_004', _o:4, company:'ecomac', eqModel:'KMS-4100', name:'전기화학 가스 센서', partNo:'KM-SN01', lastDate:addDays(T0, -9), cycleDays:365, qty:1, initialQty:4, unit:'개', note:'연 1회 권장' },
+    { uid:'con_005', _o:5, company:'daehan', eqModel:'AMOS-100', name:'흡입 프리필터 세트', partNo:'AM-PF', lastDate:addDays(T0, -10), cycleDays:60, qty:5, initialQty:5, unit:'세트', note:'정상 사용 중' },
+    { uid:'con_006', _o:6, company:'daehan', eqModel:'SENSONIC 1400', name:'실리콘 튜브(10m)', partNo:'SN-TB10', lastDate:addDays(T0, -20), cycleDays:0, qty:1, initialQty:1, unit:'개', note:'고객 확인 필요' },
+    { uid:'con_007', _o:7, company:'daehan', eqModel:'AMOS-100', name:'테들러백 10L(PVF)', partNo:'TB-10L', lastDate:addDays(T0, -28), cycleDays:30, qty:10, initialQty:10, unit:'개', note:'2호기 정기 소모 — 1호기와 같은 주기' }
   ];
   var SEED_CAL = [
     { uid:'cal_001', _o:1, company:'ecomac', eqModel:'FMD-htV-m', serial:'F18701', kind:'교정검사', lastDate:addDays(T0, -372), dueDate:addDays(T0, -7), agency:'KTL / 케이텍 대행', note:'교정 성적서 만료' },
@@ -1225,6 +1305,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(c.vendor === undefined) c.vendor = '';
     if(c.unitPrice === undefined) c.unitPrice = null;
     if(c.srcLog === undefined) c.srcLog = null;
+    if(c.initialQty === undefined) c.initialQty = null;
+    if(c.unit === undefined) c.unit = '';
     return c;
   }
   function normQuote(q){
@@ -1283,6 +1365,16 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     eqTab: 'info',
     resetAsk: false,
     exitAsk: false,
+    repairFilterEq: 'all',
+    kpiKey: 'over',
+    logYM: '',
+    logDay: '',
+    eqQuery: ssGet('kmf_eqq') || '',
+    conQuery: ssGet('kmf_conq') || '',
+    calQuery: ssGet('kmf_calq') || '',
+    quoteQuery: ssGet('kmf_quotq') || '',
+    repQuery: ssGet('kmf_repq') || '',
+    logQuery: ssGet('kmf_logq') || '',
     role: supabaseEnabled() ? 'guest' : 'admin',
     previewRole: 'admin',
     demoPreview: false,
@@ -1405,24 +1497,56 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   /* KPI 요약 — 같은 계산(urgentItems)으로 센다 */
-  function kpiCounts(forCo){
+  /* v13 — KPI 3카드(지금 조치 필요 / 30일 이내 임박 / 정상 관리 중)의 «바로 그» 목록. kpiCounts 는 이 길이로 센다 */
+  function kpiLists(forCo){
     var co = forCo || state.company;
-    var over = 0, soon = 0, ok = 0, unknown = 0;
+    var out = { over: [], soon: [], ok: [], unknown: [] };
     getCons().filter(function(c){ return coFilterMatch(c, co); }).forEach(function(c){
       var st = calcCon(c);
-      if(isOverSt(st)) over++;
-      else if(isSoonSt(st)) soon++;
-      else if(st.key === 'ok') ok++;
-      else unknown++;
+      var it = { type:'con', uid:c.uid, item:c, st:st, d: st.d };
+      if(isOverSt(st)) out.over.push(it);
+      else if(isSoonSt(st)) out.soon.push(it);
+      else if(st.key === 'ok') out.ok.push(it);
+      else out.unknown.push(it);
     });
     getCals().filter(function(c){ return coFilterMatch(c, co); }).forEach(function(c){
       var st = calcCal(c);
-      if(isOverSt(st)) over++;
-      else if(isSoonSt(st)) soon++;
-      else if(st.key === 'ok') ok++;
-      else unknown++;
+      var it = { type:'cal', uid:c.uid, item:c, st:st, d: st.d };
+      if(isOverSt(st)) out.over.push(it);
+      else if(isSoonSt(st)) out.soon.push(it);
+      else if(st.key === 'ok') out.ok.push(it);
+      else out.unknown.push(it);
     });
-    return { over:over, soon:soon, ok:ok, unknown:unknown, urgent:over + soon };
+    ['over', 'soon', 'ok'].forEach(function(k){
+      out[k].sort(function(a, b){
+        var ad = (a.d === null || a.d === undefined) ? 99999 : a.d;
+        var bd = (b.d === null || b.d === undefined) ? 99999 : b.d;
+        if(ad !== bd) return ad - bd;
+        return String(a.uid) < String(b.uid) ? -1 : 1;
+      });
+    });
+    return out;
+  }
+  function kpiCounts(forCo){
+    var l = kpiLists(forCo);
+    return { over: l.over.length, soon: l.soon.length, ok: l.ok.length, unknown: l.unknown.length, urgent: l.over.length + l.soon.length };
+  }
+
+  /* 소모품·정도검사 → 연결된 장비 uid (없으면 '') */
+  function conEqUid(c){
+    if(!c) return '';
+    if(c.eqId) return c.eqId;
+    if(c._eq_id) return c._eq_id;
+    if(!c.eqModel || c.eqModel === '-') return '';
+    var e = getEqs().filter(function(x){ return x.company === c.company && x.model === c.eqModel; })[0];
+    return e ? e.uid : '';
+  }
+  function calEqUid(c){
+    if(!c) return '';
+    if(c._eq_id) return c._eq_id;
+    if(c.eqId) return c.eqId;
+    var e = getEqs().filter(function(x){ return x.company === c.company && ((c.serial && x.serial === c.serial) || x.model === c.eqModel); })[0];
+    return e ? e.uid : '';
   }
 
   function recommendations(){
@@ -1764,20 +1888,83 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     return h;
   }
 
-  /* v7 — 견적 화면 하단: 내 견적 요청 현황(고객) / 받은 견적 요청(관리자) */
-  function myQuotesHtml(){
+  /* v7 — 견적 화면 하단: 내 견적 요청 현황(고객) / 받은 견적 요청(관리자) — v13: 검색어로 거르기 */
+  function quoteHistoryHay(q){
+    var items = (q.items || []).map(function(it){ return (it.title || '') + ' ' + (it.due || ''); }).join(' ');
+    return [q.uid, q.purpose, q.measureItem, q.scope, q.site, q.budget, QSTATUS[q.status] || q.status, quoteCompanyName(q), qWhen(q.createdAt), items].join(' ');
+  }
+  function quoteHistoryHtml(qQuery){
     var qs = getQuotes();
     if(isCustomer()) qs = qs.filter(function(q){ return q.company === state.company; });
     if(!qs.length) return '';
+    var q = String(qQuery || '').trim();
+    var allN = qs.length;
+    var shown = q ? qs.filter(function(x){ return searchMatch(quoteHistoryHay(x), q); }) : qs;
     var h = '<section class="q-block" id="quoteHistory" style="margin-top:12px">' +
-      '<div class="q-block-head"><h3 class="q-h">' + (isCustomer() ? '내 견적 요청 현황' : '받은 견적 요청') + ' <small>' + qs.length + '건</small></h3>' +
+      '<div class="q-block-head"><h3 class="q-h">' + (isCustomer() ? '내 견적 요청 현황' : '받은 견적 요청') + ' <small>' +
+      esc(q ? ('검색 결과 ' + shown.length + ' / 전체 ' + allN + '건') : (allN + '건')) + '</small></h3>' +
       (isCustomer() ? '' : '<button type="button" class="btn btn-xs btn-soft" data-act="quotes-open">상태 변경</button>') + '</div>';
-    qs.slice(0, 6).forEach(function(q){
-      h += '<div class="q-request-item" data-qid="' + esc(q.uid) + '"><div><b>' + esc(q.purpose || quoteItemsText(q)) + '</b>' +
-        '<small>' + esc(String(q.measureItem || quoteItemsText(q)).split('\n').join(' · ')) + '</small>' +
-        '<small>' + esc(quoteCompanyName(q)) + ' · ' + esc(qWhen(q.createdAt)) + (q.budget ? ' · 예산 ' + esc(fmtBudget(q.budget)) : '') + '</small></div>' +
-        '<div>' + qStatusBadge(q.status) + '</div></div>';
+    if(!shown.length){
+      h += emptyBox('일치하는 견적 요청이 없어요', '다른 검색어를 입력하거나 «검색 초기화»를 눌러 보세요.') + searchResetBtnHtml('quote', 'btnSearchReset_quote2');
+    } else {
+      shown.slice(0, 6).forEach(function(qq){
+        h += '<div class="q-request-item" data-qid="' + esc(qq.uid) + '"><div><b>' + esc(qq.purpose || quoteItemsText(qq)) + '</b>' +
+          '<small>' + esc(String(qq.measureItem || quoteItemsText(qq)).split('\n').join(' · ')) + '</small>' +
+          '<small>' + esc(quoteCompanyName(qq)) + ' · ' + esc(qWhen(qq.createdAt)) + (qq.budget ? ' · 예산 ' + esc(fmtBudget(qq.budget)) : '') + '</small></div>' +
+          '<div>' + qStatusBadge(qq.status) + '</div></div>';
+      });
+    }
+    return h + '</section>';
+  }
+  function myQuotesHtml(){ return quoteHistoryHtml(''); }
+
+  /* v13 — 수리이력: 최신순 정렬(발생일 → 입력 시각) */
+  function repairsSorted(){
+    var list = getRepairs().filter(inCo).slice();
+    list.sort(function(a, b){
+      if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+      var ac = String(a.createdAt || ''), bc = String(b.createdAt || '');
+      if(ac !== bc) return ac < bc ? 1 : -1;
+      return String(a.uid) < String(b.uid) ? 1 : -1;
     });
+    return list;
+  }
+
+  function repairEqText(r){
+    var e = r && r.eqId ? getOne('eq', r.eqId) : null;
+    return e ? (e.model + (e.serial && e.serial !== '-' ? ' · ' + e.serial : '')) : '장비 미지정';
+  }
+
+  function repairStatusBadgeHtml(r){
+    return '<span class="badge ' + (r.status === '완료' ? 'ok' : 'info') + '">' + esc(r.status || '접수') + (r.status === '완료' && !r.completedConfirmed ? ' · 확인 대기' : '') + '</span>' + verBadge(r.verification);
+  }
+
+  /* v13 — 홈 «수리이력» 섹션: 최근 2건 + 전체보기 */
+  function recentRepairsHtml(){
+    var rs = repairsSorted();
+    var h = '<section class="section" id="homeRepairs" aria-label="최근 수리이력">' +
+      '<div class="sec-head"><h2 class="sec-title">수리이력 <span class="ttl-cnt">' + rs.length + '건</span></h2>' +
+      '<button type="button" class="sec-link" data-act="repairs-open" id="btnRepairsOpen">전체보기 ' + IC.chev + '</button></div>';
+    if(!rs.length){
+      h += '<div class="rec-empty">아직 수리이력이 없어요. «+ 수리 추가»로 증상과 조치 내용을 기록해 보세요.</div>' +
+        '<button type="button" class="btn btn-md btn-primary" style="width:100%;margin-top:10px" data-act="quick" data-q="repairadd" id="btnHomeRepairAdd">+ 수리 추가</button>';
+      return h + '</section>';
+    }
+    h += '<div class="act-list" id="homeRepairList">';
+    rs.slice(0, 2).forEach(function(r){
+      var sub = [];
+      if(r.action) sub.push('조치 ' + r.action);
+      if(r.shop) sub.push(r.shop);
+      if(r.cost !== null && r.cost !== undefined && r.cost !== '') sub.push(Number(r.cost).toLocaleString('en-US') + '원');
+      h += '<div class="act-row" data-rep="' + esc(r.uid) + '">' +
+        '<div class="act-top"><div>' +
+        '<span class="act-type">' + esc(dotDate(r.date)) + ' · ' + esc(repairEqText(r)) + '</span>' +
+        '<span class="act-title">' + esc(r.symptom) + '</span>' +
+        '<span class="act-sub">' + (sub.length ? esc(sub.join(' · ')) : '추가 내용 없음') + '</span></div>' +
+        '<div class="card-badges">' + repairStatusBadgeHtml(r) + '</div></div></div>';
+    });
+    h += '</div>';
+    h += '<button type="button" class="btn btn-md btn-soft" style="width:100%;margin-top:10px" data-act="repairs-open" id="btnRepairsOpenAll">수리이력 전체보기 (' + rs.length + '건)</button>';
     return h + '</section>';
   }
 
@@ -1815,10 +2002,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     h += '</section>';
 
     /* 3) KPI 요약 — 임박과 같은 계산 */
-    h += '<section class="kpi-row" aria-label="KPI 요약">' +
-      '<div class="kpi k-over"><small>지금 조치 필요</small><b>' + kpi.over + '<i>건</i></b></div>' +
-      '<div class="kpi k-soon"><small>30일 이내 임박</small><b>' + kpi.soon + '<i>건</i></b></div>' +
-      '<div class="kpi k-ok"><small>정상 관리 중</small><b>' + kpi.ok + '<i>건</i></b></div>' +
+    h += '<section class="kpi-row" aria-label="KPI 요약 — 카드를 누르면 해당 내역을 봅니다">' +
+      '<button type="button" class="kpi k-over" data-act="kpi-open" data-k="over" id="kpiOver" aria-label="지금 조치 필요 ' + kpi.over + '건 — 내역 보기"><small>지금 조치 필요</small><b>' + kpi.over + '<i>건</i></b></button>' +
+      '<button type="button" class="kpi k-soon" data-act="kpi-open" data-k="soon" id="kpiSoon" aria-label="30일 이내 임박 ' + kpi.soon + '건 — 내역 보기"><small>30일 이내 임박</small><b>' + kpi.soon + '<i>건</i></b></button>' +
+      '<button type="button" class="kpi k-ok" data-act="kpi-open" data-k="ok" id="kpiOk" aria-label="정상 관리 중 ' + kpi.ok + '건 — 내역 보기"><small>정상 관리 중</small><b>' + kpi.ok + '<i>건</i></b></button>' +
       '</section>';
     h += '<p class="kpi-note">임박 = 기한 지남 + 30일 이내 · 배너·카드·현황 동일 계산' + (kpi.unknown ? ' · 주기 미설정 ' + kpi.unknown + '건 제외' : '') + '</p>';
 
@@ -1830,6 +2017,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       : ['add', 'conadd', 'repairadd', 'logs', 'cal', 'certs'];
     h += '  <div class="quick q6">' + quickKeys.map(function(k){ return quickItem(k); }).join('') + '</div>';
     h += '</section>';
+
+    /* 4-D) v13 — 최근 수리이력 (방금 입력한 내용 · 이전 기록 바로 확인) */
+    h += recentRepairsHtml();
 
     /* 4-B) 관리자 대시보드 — 임박 고객사 한눈에 보기 (관리자 모드 전용) */
     if(!isCustomer()) h += adminDashHtml();
@@ -1873,35 +2063,111 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   /* =====================================================================
      8. 렌더링 — 장비
      ===================================================================== */
+  /* v13 — 공통 목록 검색 (장비·소모품·정도검사·견적 요청·수리이력·교체·갱신 기록) */
+  var SEARCH_DEF = {
+    equip:   { ph:'장비명·시리얼·제조사·위치·담당자 검색', stateKey:'eqQuery',    ss:'kmf_eqq' },
+    con:     { ph:'소모품명·규격·업체·장비 검색',          stateKey:'conQuery',   ss:'kmf_conq' },
+    cal:     { ph:'장비명·시리얼·기관·성적서·비고 검색',   stateKey:'calQuery',   ss:'kmf_calq' },
+    quote:   { ph:'항목명·장비명·상태·메모 검색',          stateKey:'quoteQuery', ss:'kmf_quotq' },
+    repairs: { ph:'장비명·증상·조치·업체·날짜 검색',       stateKey:'repQuery',   ss:'kmf_repq' },
+    logs:    { ph:'항목명·장비명·구분·메모·날짜 검색',     stateKey:'logQuery',   ss:'kmf_logq' }
+  };
+  function searchNorm(v){ return String(v === null || v === undefined ? '' : v).toLowerCase(); }
+  function searchMatch(hay, q){
+    var toks = searchNorm(q).trim().split(/\s+/).filter(Boolean);
+    if(!toks.length) return true;
+    var h = searchNorm(hay);
+    return toks.every(function(t){ return h.indexOf(t) >= 0; });
+  }
+  function searchBarHtml(kind, value, inputId, clearId){
+    var d = SEARCH_DEF[kind] || { ph:'검색' };
+    return '<div class="eq-search" role="search">' +
+      '<span class="eq-search-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>' +
+      '<input id="' + (inputId || ('search_' + kind)) + '" class="search-input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" ' +
+      'data-search-kind="' + kind + '" placeholder="' + esc(d.ph) + '" aria-label="' + esc(d.ph) + '" value="' + esc(value || '') + '">' +
+      '<button type="button" class="eq-search-x" data-act="search-clear" data-kind="' + kind + '" id="' + (clearId || ('btnSearchClear_' + kind)) + '" aria-label="검색어 지우기"' + (value ? '' : ' hidden') + '>✕</button>' +
+      '</div>';
+  }
+  function searchResetBtnHtml(kind, id){
+    return '<button type="button" class="btn btn-md btn-soft eq-search-reset" style="width:100%" data-act="search-clear" data-kind="' + kind + '" id="' + id + '">검색 초기화</button>';
+  }
+  function setSearchQuery(kind, v){
+    var d = SEARCH_DEF[kind]; if(!d) return;
+    state[d.stateKey] = v || '';
+    ssSet(d.ss, state[d.stateKey]);
+  }
+  function applySearch(kind){
+    if(kind === 'equip') applyEqSearch();
+    else if(kind === 'con') applyConSearch();
+    else if(kind === 'cal') applyCalSearch();
+    else if(kind === 'quote') applyQuoteSearch();
+    else if(kind === 'repairs') applyRepairSearch();
+    else if(kind === 'logs') applyLogSearch();
+  }
+
+  /* v13 — 장비 검색: 모델명·장비명·시리얼·제조사·구분·분류·설치위치·담당자·메모 (대소문자 무시 · 여러 단어는 모두 포함) */
+  function eqFilterList(all, q){
+    if(!String(q || '').trim()) return all;
+    return all.filter(function(e){
+      return searchMatch([e.model, e.name, e.serial, e.maker, e.cat, e.loc, e.owner, originText(e.originType), e.note].join(' '), q);
+    });
+  }
+  function eqCardHtml(e){
+    var cal = calForEq(e);
+    var st = cal ? calcCal(cal) : null;
+    var consUrgent = getCons().filter(function(c){ return c.company === e.company && c.eqModel === e.model; })
+      .map(calcCon).filter(isUrgentSt).length;
+    var repN = getRepairs().filter(function(r){ return r.eqId === e.uid; }).length;
+    return '<button type="button" class="card" data-act="open-eq" data-id="' + esc(e.uid) + '" data-uid="' + esc(e.uid) + '">' +
+      '<div class="card-top"><div><div class="card-title">' + esc(e.model) + (e.name ? '<span class="card-name">' + esc(e.name) + '</span>' : '') + '</div>' +
+      '<div class="card-sub">' + esc(e.maker) + ' · ' + esc(e.serial) + '</div></div>' +
+      '<div class="card-badges">' + (cal ? calBadge(st) : '<span class="badge mut">검사 미등록</span>') +
+      verBadge(e.verification) + delReqBadge(e) + '</div></div>' +
+      '<div class="meta-line">구분 ' + esc(originText(e.originType)) + ' · ' + esc(e.cat) + ' · ' + esc(e.loc) + '</div>' +
+      '<div class="meta-line">담당 ' + esc(e.owner) + ' · 구입 ' + esc(e.buyDate || '-') + (repN ? ' · 수리 ' + repN + '건' : '') +
+      (consUrgent ? ' · <span class="txt-warn">소모품 임박 ' + consUrgent + '</span>' : '') + '</div>' +
+      '</button>';
+  }
+  function eqListHtml(shown, q){
+    if(!shown.length){
+      return '<div id="eqSearchEmpty">' + emptyBox('일치하는 장비가 없어요', '다른 검색어를 입력하거나 «검색 초기화»를 눌러 보세요.') +
+        searchResetBtnHtml('equip', 'btnEqSearchReset') + '</div>';
+    }
+    var h = '<div class="list two" id="eqList">';
+    shown.forEach(function(e){ h += eqCardHtml(e); });
+    h += '</div>';
+    return h;
+  }
+  function eqCountText(total, shown, q){
+    return String(q || '').trim() ? ('검색 결과 ' + shown + ' / 전체 ' + total + '대') : (total + '대');
+  }
+  function applyEqSearch(){
+    var all = getEqs().filter(inCo).sort(byOrd);
+    var q = (state.eqQuery || '').trim();
+    var shown = eqFilterList(all, q);
+    var cnt = $('eqCount');
+    if(cnt) cnt.textContent = eqCountText(all.length, shown.length, q);
+    var wrap = $('eqListWrap');
+    if(wrap) wrap.innerHTML = eqListHtml(shown, q);
+    var clr = $('btnEqSearchClear');
+    if(clr) clr.hidden = !q;
+  }
+
   function viewEquip(){
-    var eqs = getEqs().filter(inCo).sort(byOrd);
-    var h = '<div class="page-head"><div><h2 class="page-title">장비 <span class="ttl-cnt">' + eqs.length + '대</span></h2>' +
+    var all = getEqs().filter(inCo).sort(byOrd);
+    var q = (state.eqQuery || '').trim();
+    var shown = eqFilterList(all, q);
+    var h = '<div class="page-head"><div><h2 class="page-title">장비 <span class="ttl-cnt" id="eqCount">' + esc(eqCountText(all.length, shown.length, q)) + '</span></h2>' +
       '<p class="page-desc">' + esc(activeCoText()) + ' 기준 · 장비를 누르면 상세가 열립니다.</p></div></div>' +
       '<div class="head-actions">' +
       '<button type="button" class="btn btn-md btn-soft" data-act="csv" id="btnCsv">' + IC.csv + ' CSV 내보내기</button>' +
       '<button type="button" class="btn btn-md btn-primary" data-act="quick" data-q="add" id="btnAddEq">' + (isCustomer() ? '+ 내 장비 등록' : '+ 장비등록') + '</button>' +
       '</div>';
-    if(!eqs.length){
+    if(!all.length){
       return h + emptyBox('등록된 장비가 없어요', isCustomer() ? '“+ 내 장비 등록”으로 첫 장비를 등록해 보세요.' : '“+ 장비등록”으로 첫 장비를 등록해 보세요.');
     }
-    h += '<div class="list two">';
-    eqs.forEach(function(e){
-      var cal = calForEq(e);
-      var st = cal ? calcCal(cal) : null;
-      var consUrgent = getCons().filter(function(c){ return c.company === e.company && c.eqModel === e.model; })
-        .map(calcCon).filter(isUrgentSt).length;
-      var repN = getRepairs().filter(function(r){ return r.eqId === e.uid; }).length;
-      h += '<button type="button" class="card" data-act="open-eq" data-id="' + esc(e.uid) + '" data-uid="' + esc(e.uid) + '">' +
-        '<div class="card-top"><div><div class="card-title">' + esc(e.model) + (e.name ? '<span class="card-name">' + esc(e.name) + '</span>' : '') + '</div>' +
-        '<div class="card-sub">' + esc(e.maker) + ' · ' + esc(e.serial) + '</div></div>' +
-        '<div class="card-badges">' + (cal ? calBadge(st) : '<span class="badge mut">검사 미등록</span>') +
-        verBadge(e.verification) + delReqBadge(e) + '</div></div>' +
-        '<div class="meta-line">구분 ' + esc(originText(e.originType)) + ' · ' + esc(e.cat) + ' · ' + esc(e.loc) + '</div>' +
-        '<div class="meta-line">담당 ' + esc(e.owner) + ' · 구입 ' + esc(e.buyDate || '-') + (repN ? ' · 수리 ' + repN + '건' : '') +
-        (consUrgent ? ' · <span class="txt-warn">소모품 임박 ' + consUrgent + '</span>' : '') + '</div>' +
-        '</button>';
-    });
-    h += '</div>';
+    h += searchBarHtml('equip', q, 'eqSearch', 'btnEqSearchClear');
+    h += '<div id="eqListWrap">' + eqListHtml(shown, q) + '</div>';
     return h;
   }
 
@@ -1911,8 +2177,154 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   /* v12 — 장비 없이 등록된 소모품: 장비명('-')은 표시에서 생략 */
   function conEqName(c){ var m = c && c.eqModel; return (m && m !== '-') ? m : ''; }
 
-  function viewCon(){
+  var CON_UNITS = ['개', 'EA', '매', '팩', '롤', '박스', '세트', 'L'];
+
+  /* v13 — 소모품 남은 잔량: qty(남은 수량) · initialQty(등록 시 수량) · unit(단위) */
+  function conQtyInfo(c){
+    var raw = c ? c.qty : '';
+    var left = (raw === '' || raw === null || raw === undefined) ? null : Number(raw);
+    if(left !== null && isNaN(left)) left = null;
+    var ir = c ? c.initialQty : null;
+    var init = (ir === '' || ir === null || ir === undefined) ? null : Number(ir);
+    if(init !== null && isNaN(init)) init = null;
+    var unit = (c && c.unit) ? String(c.unit) : '개';
+    var st = 'ok';
+    if(left !== null){
+      if(left <= 0) st = 'out';
+      else {
+        var th = init !== null ? Math.max(1, Math.ceil(init * 0.2)) : 2;
+        if(left <= th && (init === null || left < init)) st = 'low';
+      }
+    }
+    return { left: left, init: init, unit: unit, st: st };
+  }
+
+  function conStockBoxHtml(c){
+    var qi = conQtyInfo(c);
+    var valTxt = qi.left === null
+      ? '미입력'
+      : esc(String(qi.left)) + '<small>' + (qi.init !== null && qi.init >= qi.left ? ' / ' + esc(String(qi.init)) : '') + esc(qi.unit) + '</small>';
+    var badge = qi.st === 'out' ? '<span class="stock-badge out">소진</span>'
+      : qi.st === 'low' ? '<span class="stock-badge low">재고 부족</span>' : '';
+    return '<div class="stock-box' + (qi.st === 'ok' ? '' : ' ' + qi.st) + '" data-stock="' + esc(c.uid) + '">' +
+      '<div class="stock-top"><span class="stock-cap">남은 잔량</span>' +
+      '<span class="stock-val" role="status" aria-live="polite">' + valTxt + '</span>' + badge + '</div>' +
+      '<div class="stock-ctl">' +
+      '<button type="button" class="stock-btn" data-act="con-qty-dec" data-id="' + esc(c.uid) + '" aria-label="남은 수량 1 빼기"' + (qi.left !== null && qi.left <= 0 ? ' disabled' : '') + '>−</button>' +
+      '<input class="stock-input" type="number" inputmode="numeric" min="0" step="1" value="' + (qi.left === null ? '' : esc(String(qi.left))) + '" data-uid="' + esc(c.uid) + '" aria-label="남은 수량 직접 입력" placeholder="0">' +
+      '<button type="button" class="stock-btn" data-act="con-qty-inc" data-id="' + esc(c.uid) + '" aria-label="남은 수량 1 더하기">+</button>' +
+      '</div></div>';
+  }
+
+  function changeConQty(uid, delta){
+    var c = getOne('con', uid);
+    if(!c) return;
+    var qi = conQtyInfo(c);
+    if(qi.left === null && delta < 0){ showToast('남은 수량을 먼저 입력해 주세요'); return; }
+    var next = (qi.left === null ? 0 : qi.left) + delta;
+    if(next < 0){ showToast('남은 수량은 0 아래로 줄일 수 없어요'); return; }
+    setConQty(uid, next);
+  }
+
+  function setConQty(uid, val){
+    var c = getOne('con', uid);
+    if(!c) return;
+    var v = Math.floor(Number(val));
+    if(isNaN(v)) v = 0;
+    if(v < 0) v = 0;
+    if(v > 99999) v = 99999;
+    var qi = conQtyInfo(c);
+    if(qi.left === v){ render(); return; }
+    var msg = '남은 잔량 ' + v + qi.unit + (v === 0 ? ' — 소진' : '');
+    if(DB.active){
+      var prev = c.qty;
+      c.qty = v; render();
+      showToast(msg);
+      Cloud.updateConsumableQty(c, v).then(function(){}, function(err){
+        c.qty = prev; render();
+        showToast('수량을 바꾸지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
+      });
+      return;
+    }
+    var cc = getOne('con', uid);
+    cc.qty = v;
+    saveItem('con', cc);
+    render();
+    showToast(msg);
+  }
+
+  /* v13 — 소모품 검색어: 소모품명·품번/규격·단위·업체·메모·연결 장비·상태 */
+  function conHay(c){
+    var st = calcCon(c);
+    var qi = conQtyInfo(c);
+    return [c.name, c.partNo, c.unit, c.vendor, c.note, conEqName(c), conStateText(st),
+      (qi.st === 'out' ? '소진' : qi.st === 'low' ? '재고 부족' : '재고 있음'),
+      (qi.left === null ? '미입력' : (qi.left + ' ' + qi.unit))].join(' ');
+  }
+  function conCardHtml(c){
+    var st = calcCon(c);
+    var cls = pctCls(st.key);
+    var h = '<div class="card" data-uid="' + esc(c.uid) + '" data-urgent="' + (isUrgentSt(st) ? '1' : '0') + '">';
+    h += '  <div class="card-top"><div><div class="card-title">' + esc(c.name) + '</div>' +
+      '<div class="card-sub">' + (conEqName(c) ? esc(conEqName(c)) + ' · ' : '') + '품번 ' + esc(c.partNo || '-') + (c.vendor ? ' · ' + esc(c.vendor) : '') + '</div></div>' +
+      '<div class="card-badges">' + conBadge(st) + verBadge(c.verification) + delReqBadge(c) + '</div></div>';
+    if(st.key !== 'unknown'){
+      var pctTxt = pctText(st.pct);
+      h += '  <div class="prog">' +
+        '<div class="prog-top"><span>지난 교체 ' + esc(md(c.lastDate)) + ' · 주기 ' + esc(c.cycleDays) + '일</span>' +
+        '<span class="txt-' + cls + '">' + esc(pctTxt) + '</span></div>' +
+        '<div class="prog-bar"><i class="prog-fill ' + cls + '" style="width:' + barWidth(st.pct) + '%"></i></div>' +
+        '</div>';
+      h += '  <div class="meta-line">' + (st.key === 'over' ? '교체 기준일 ' : '다음 교체 ') + esc(st.next) + (c.note ? ' · ' + esc(c.note) : '') + '</div>';
+    } else {
+      h += '  <div class="meta-line">지난 교체 ' + esc(c.lastDate || '-') + ' · 교체 주기 미설정' + (c.note ? ' · ' + esc(c.note) : '') + '</div>';
+    }
+    h += conStockBoxHtml(c);
+    h += '  <div class="card-actions">' + pickBtnHtml(c.uid, 'btn-sm') +
+      (isCustomer() ? '' : '<button type="button" class="btn btn-sm btn-primary" data-act="con-done" data-id="' + esc(c.uid) + '">교체 완료</button>') + '</div>';
+    h += conRowActionsHtml(c);
+    h += '</div>';
+    return h;
+  }
+  function conSearchState(){
     var all = getCons().filter(inCo).sort(byOrd);
+    var q = (state.conQuery || '').trim();
+    var f = state.filterCon;
+    var searched = q ? all.filter(function(c){ return searchMatch(conHay(c), q); }) : all;
+    var shown = searched.filter(function(c){
+      var st = calcCon(c);
+      if(f === 'urgent') return isUrgentSt(st);
+      if(f === 'ok') return st.key === 'ok';
+      if(f === 'unknown') return st.key === 'unknown';
+      return true;
+    });
+    return { all: all, shown: shown, q: q };
+  }
+  function conCountText(allN, shownN, q){
+    return String(q || '').trim() ? ('검색 결과 ' + shownN + ' / 전체 ' + allN + '건') : (allN + '건');
+  }
+  function conListHtml(shown, q){
+    if(!shown.length){
+      if(String(q || '').trim()){
+        return '<div id="conSearchEmpty">' + emptyBox('일치하는 소모품이 없어요', '다른 검색어를 입력하거나 «검색 초기화»를 눌러 보세요.') +
+          searchResetBtnHtml('con', 'btnSearchReset_con') + '</div>';
+      }
+      return emptyBox('조건에 맞는 소모품이 없어요', '다른 필터를 선택해 보세요.');
+    }
+    var h = '<div class="list two" id="conList">';
+    shown.forEach(function(c){ h += conCardHtml(c); });
+    h += '</div>';
+    return h;
+  }
+  function applyConSearch(){
+    var s = conSearchState();
+    var cnt = $('conCount'); if(cnt) cnt.textContent = conCountText(s.all.length, s.shown.length, s.q);
+    var wrap = $('conListWrap'); if(wrap) wrap.innerHTML = conListHtml(s.shown, s.q);
+    var clr = $('btnSearchClear_con'); if(clr) clr.hidden = !s.q;
+  }
+  function viewCon(){
+    var s = conSearchState();
+    var all = s.all, shown = s.shown, q = s.q;
     var counts = { all:all.length, urgent:0, ok:0, unknown:0 };
     all.forEach(function(c){
       var st = calcCon(c);
@@ -1921,60 +2333,92 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       else counts.unknown++;
     });
     var f = state.filterCon;
-    var shown = all.filter(function(c){
-      var st = calcCon(c);
-      if(f === 'urgent') return isUrgentSt(st);
-      if(f === 'ok') return st.key === 'ok';
-      if(f === 'unknown') return st.key === 'unknown';
-      return true;
-    });
     var h = '<div class="page-head ph-col">' +
-      '<div class="ph-top"><h2 class="page-title">소모품 <span class="ttl-cnt">' + all.length + '건</span></h2>' +
+      '<div class="ph-top"><h2 class="page-title">소모품 <span class="ttl-cnt" id="conCount">' + esc(conCountText(all.length, shown.length, q)) + '</span></h2>' +
       '<button type="button" class="btn btn-sm btn-primary" data-act="open-con-add" data-noeq="1" id="btnConAddTop">+ 소모품 추가</button></div>' +
       '<p class="page-desc"><b>임박 = 기한 지남 + 30일 이내</b> · 교체 주기와 지난 교체일로 다음 교체 시점을 계산합니다.</p></div>';
+    h += searchBarHtml('con', q);
     h += '<div class="chips" role="group" aria-label="소모품 필터">' +
       chip('filter-con', 'all', '전체 ' + counts.all, f === 'all') +
       chip('filter-con', 'urgent', '임박 ' + counts.urgent, f === 'urgent') +
       chip('filter-con', 'ok', '여유 ' + counts.ok, f === 'ok') +
       chip('filter-con', 'unknown', '주기 미설정 ' + counts.unknown, f === 'unknown') +
       '</div>';
-    if(!shown.length){
-      return h + emptyBox('조건에 맞는 소모품이 없어요', '다른 필터를 선택해 보세요.');
-    }
-    h += '<div class="list two">';
-    shown.forEach(function(c){
-      var st = calcCon(c);
-      var picked = isPicked(c.uid);
-      var cls = pctCls(st.key);
-      h += '<div class="card" data-uid="' + esc(c.uid) + '" data-urgent="' + (isUrgentSt(st) ? '1' : '0') + '">';
-      h += '  <div class="card-top"><div><div class="card-title">' + esc(c.name) + '</div>' +
-        '<div class="card-sub">' + (conEqName(c) ? esc(conEqName(c)) + ' · ' : '') + '품번 ' + esc(c.partNo || '-') + (c.qty ? ' · 수량 ' + esc(c.qty) : '') + (c.vendor ? ' · ' + esc(c.vendor) : '') + '</div></div>' +
-        '<div class="card-badges">' + conBadge(st) + verBadge(c.verification) + delReqBadge(c) + '</div></div>';
-      if(st.key !== 'unknown'){
-        var pctTxt = pctText(st.pct);
-        h += '  <div class="prog">' +
-          '<div class="prog-top"><span>지난 교체 ' + esc(md(c.lastDate)) + ' · 주기 ' + esc(c.cycleDays) + '일</span>' +
-          '<span class="txt-' + cls + '">' + esc(pctTxt) + '</span></div>' +
-          '<div class="prog-bar"><i class="prog-fill ' + cls + '" style="width:' + barWidth(st.pct) + '%"></i></div>' +
-          '</div>';
-        h += '  <div class="meta-line">' + (st.key === 'over' ? '교체 기준일 ' : '다음 교체 ') + esc(st.next) + (c.note ? ' · ' + esc(c.note) : '') + '</div>';
-      } else {
-        h += '  <div class="meta-line">지난 교체 ' + esc(c.lastDate || '-') + ' · 교체 주기 미설정' + (c.note ? ' · ' + esc(c.note) : '') + '</div>';
-      }
-      h += '  <div class="card-actions">' + pickBtnHtml(c.uid, 'btn-sm') +
-        (isCustomer() ? '' : '<button type="button" class="btn btn-sm btn-primary" data-act="con-done" data-id="' + esc(c.uid) + '">교체 완료</button>') + '</div>';
-      h += conRowActionsHtml(c);
-      h += '</div>';
-    });
-    h += '</div>';
+    h += '<div id="conListWrap">' + conListHtml(shown, q) + '</div>';
     return h;
   }
 
   /* =====================================================================
      10. 렌더링 — 정도검사
      ===================================================================== */
-  function viewCal(){
+  /* v13 — 정도검사 검색어: 장비명·시리얼·기관·성적서번호·구분·상태·비고·날짜 */
+  function calHay(c){
+    var st = calcCal(c);
+    return [c.eqModel, c.serial, c.kind, c.agency, c.note, c._cert_no || '', c.lastDate, c.dueDate, calStateText(st), '정도검사 교정검사'].join(' ');
+  }
+  function calCardHtml(c){
+    var st = calcCal(c);
+    var cls = pctCls(st.key);
+    var h = '<div class="card" data-uid="' + esc(c.uid) + '" data-urgent="' + (isUrgentSt(st) ? '1' : '0') + '">';
+    h += '  <div class="card-top"><div><div class="card-title">' + esc(c.eqModel) + '</div>' +
+      '<div class="card-sub">' + esc(c.kind) + ' · ' + esc(c.serial) + '</div></div>' + calBadge(st) + '</div>';
+    if(st.pct !== null){
+      h += '  <div class="prog">' +
+        '<div class="prog-top"><span>검사일 ' + esc(dotDate(c.lastDate)) + ' · 유효기간 ' + esc(st.total) + '일</span>' +
+        '<span class="txt-' + cls + '">' + esc(pctText(st.pct)) + '</span></div>' +
+        '<div class="prog-bar"><i class="prog-fill ' + cls + '" style="width:' + barWidth(st.pct) + '%"></i></div>' +
+        '</div>';
+    }
+    var hc = calHistCount(c);
+    h += '  <div class="meta-line">만료일 ' + esc(c.dueDate || '-') + ' · 기관 ' + esc(c.agency || '-') + (c.note ? ' · ' + esc(c.note) : '') + (hc > 1 ? ' · 이력 ' + hc + '건' : '') + '</div>';
+    h += '  <div class="card-actions">' + pickBtnHtml(c.uid, 'btn-sm') +
+      (isCustomer() ? '' : '<button type="button" class="btn btn-sm btn-primary" data-act="cal-renew" data-id="' + esc(c.uid) + '">+1년 갱신</button>') + '</div>';
+    h += '</div>';
+    return h;
+  }
+  function calSearchState(){
     var all = getCals().filter(inCo).sort(byOrd);
+    var q = (state.calQuery || '').trim();
+    var f = state.filterCal;
+    var searched = q ? all.filter(function(c){ return searchMatch(calHay(c), q); }) : all;
+    var shown = searched.filter(function(c){
+      var st = calcCal(c);
+      if(f === 'urgent') return isUrgentSt(st);
+      if(f === 'ok') return st.key === 'ok';
+      return true;
+    });
+    return { all: all, shown: shown, q: q };
+  }
+  function calCountText(allN, shownN, q){
+    return String(q || '').trim() ? ('검색 결과 ' + shownN + ' / 전체 ' + allN + '건') : (allN + '건');
+  }
+  function calListHtml(shown, allN, q){
+    if(!shown.length){
+      if(!allN){
+        return emptyBox('등록된 정도검사 기록이 없어요',
+          isCustomer() ? '정도검사·교정 기록은 케이텍 담당자가 확인해 등록합니다. 수리는 «+ 수리이력 추가»로 기록해 보세요.'
+                       : '«+ 장비등록»으로 장비를 등록하면 정도검사·교정 기록을 함께 관리할 수 있습니다.');
+      }
+      if(String(q || '').trim()){
+        return '<div id="calSearchEmpty">' + emptyBox('일치하는 정도검사 항목이 없어요', '다른 검색어를 입력하거나 «검색 초기화»를 눌러 보세요.') +
+          searchResetBtnHtml('cal', 'btnSearchReset_cal') + '</div>';
+      }
+      return emptyBox('조건에 맞는 검사 항목이 없어요', '다른 필터를 선택해 보세요.');
+    }
+    var h = '<div class="list two" id="calList">';
+    shown.forEach(function(c){ h += calCardHtml(c); });
+    h += '</div>';
+    return h;
+  }
+  function applyCalSearch(){
+    var s = calSearchState();
+    var cnt = $('calCount'); if(cnt) cnt.textContent = calCountText(s.all.length, s.shown.length, s.q);
+    var wrap = $('calListWrap'); if(wrap) wrap.innerHTML = calListHtml(s.shown, s.all.length, s.q);
+    var clr = $('btnSearchClear_cal'); if(clr) clr.hidden = !s.q;
+  }
+  function viewCal(){
+    var s = calSearchState();
+    var all = s.all, shown = s.shown, q = s.q;
     var counts = { all:all.length, urgent:0, ok:0 };
     all.forEach(function(c){
       var st = calcCal(c);
@@ -1982,54 +2426,24 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       else if(st.key === 'ok') counts.ok++;
     });
     var f = state.filterCal;
-    var shown = all.filter(function(c){
-      var st = calcCal(c);
-      if(f === 'urgent') return isUrgentSt(st);
-      if(f === 'ok') return st.key === 'ok';
-      return true;
-    });
     var h = '<div class="page-head ph-col">' +
-      '<div class="ph-top"><h2 class="page-title">정도검사 <span class="ttl-cnt">' + all.length + '건</span></h2>' +
+      '<div class="ph-top"><h2 class="page-title">정도검사 <span class="ttl-cnt" id="calCount">' + esc(calCountText(all.length, shown.length, q)) + '</span></h2>' +
       (isCustomer()
         ? '<button type="button" class="btn btn-sm btn-soft" data-act="open-repair-add" id="btnCalRepairAdd">+ 수리이력 추가</button>'
         : '<span class="ph-btns"><button type="button" class="btn btn-sm btn-soft" data-act="open-repair-add" id="btnCalRepairAdd">+ 수리이력 추가</button>' +
           '<button type="button" class="btn btn-sm btn-primary" data-act="quick" data-q="add" id="btnCalAddEq">+ 장비등록</button></span>') +
       '</div>' +
       '<p class="page-desc"><b>임박 = 기한 지남 + 30일 이내</b> · 만료일 기준으로 임박·만료 항목을 먼저 보여드립니다.</p></div>';
+    h += searchBarHtml('cal', q);
     h += '<div class="chips" role="group" aria-label="정도검사 필터">' +
       chip('filter-cal', 'all', '전체 ' + counts.all, f === 'all') +
       chip('filter-cal', 'urgent', '임박·만료 ' + counts.urgent, f === 'urgent') +
       chip('filter-cal', 'ok', '유효 ' + counts.ok, f === 'ok') +
       '</div>';
-    if(!shown.length){
-      if(!all.length){
-        return h + emptyBox('등록된 정도검사 기록이 없어요',
-          isCustomer() ? '정도검사·교정 기록은 케이텍 담당자가 확인해 등록합니다. 수리는 «+ 수리이력 추가»로 기록해 보세요.'
-                       : '«+ 장비등록»으로 장비를 등록하면 정도검사·교정 기록을 함께 관리할 수 있습니다.');
-      }
-      return h + emptyBox('조건에 맞는 검사 항목이 없어요', '다른 필터를 선택해 보세요.');
+    if(!all.length){
+      return h + calListHtml(shown, all.length, q);
     }
-    h += '<div class="list two">';
-    shown.forEach(function(c){
-      var st = calcCal(c);
-      var cls = pctCls(st.key);
-      h += '<div class="card" data-uid="' + esc(c.uid) + '" data-urgent="' + (isUrgentSt(st) ? '1' : '0') + '">';
-      h += '  <div class="card-top"><div><div class="card-title">' + esc(c.eqModel) + '</div>' +
-        '<div class="card-sub">' + esc(c.kind) + ' · ' + esc(c.serial) + '</div></div>' + calBadge(st) + '</div>';
-      if(st.pct !== null){
-        h += '  <div class="prog">' +
-          '<div class="prog-top"><span>검사일 ' + esc(dotDate(c.lastDate)) + ' · 유효기간 ' + esc(st.total) + '일</span>' +
-          '<span class="txt-' + cls + '">' + esc(pctText(st.pct)) + '</span></div>' +
-          '<div class="prog-bar"><i class="prog-fill ' + cls + '" style="width:' + barWidth(st.pct) + '%"></i></div>' +
-          '</div>';
-      }
-      var hc = calHistCount(c);
-      h += '  <div class="meta-line">만료일 ' + esc(c.dueDate || '-') + ' · 기관 ' + esc(c.agency || '-') + (c.note ? ' · ' + esc(c.note) : '') + (hc > 1 ? ' · 이력 ' + hc + '건' : '') + '</div>';
-      h += '  <div class="card-actions">' + pickBtnHtml(c.uid, 'btn-sm') +
-        (isCustomer() ? '' : '<button type="button" class="btn btn-sm btn-primary" data-act="cal-renew" data-id="' + esc(c.uid) + '">+1년 갱신</button>') + '</div>';
-      h += '</div>';
-    });
-    h += '</div>';
+    h += '<div id="calListWrap">' + calListHtml(shown, all.length, q) + '</div>';
     return h;
   }
 
@@ -2065,13 +2479,57 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       badge + '</button>';
   }
 
+  /* v13 — 견적 요청/견적함 검색: 요청 항목(항목명·장비명·상태·메모) + 견적 요청 현황(요청번호·상태·메모) */
+  function quotePickRows(){
+    var cals = getCals().filter(inCo).map(function(c){ var st = calcCal(c); return { type:'cal', uid:c.uid, item:c, st:st, d: st.d === null ? 9999 : st.d }; });
+    var cons = getCons().filter(inCo).map(function(c){ var st = calcCon(c); return { type:'con', uid:c.uid, item:c, st:st, d: st.d === null ? 9999 : st.d }; });
+    return cals.concat(cons).sort(function(a, b){
+      if(a.d !== b.d) return a.d - b.d;
+      return a.uid < b.uid ? -1 : a.uid > b.uid ? 1 : 0;
+    });
+  }
+  function quoteRowHay(p){
+    var c = p.item;
+    return p.type === 'cal'
+      ? [c.eqModel, c.kind, c.serial, c.agency, c.note, calStateText(p.st), '정도검사 교정검사', c.dueDate].join(' ')
+      : [c.name, conEqName(c), c.partNo, c.vendor, c.note, conStateText(p.st), '소모품'].join(' ');
+  }
+  function quoteCountText(allN, shownN, q){
+    return String(q || '').trim() ? ('검색 결과 ' + shownN + ' / 전체 ' + allN + '건') : '';
+  }
+  function quotePickListHtml(shown, q){
+    if(!shown.length){
+      if(String(q || '').trim()){
+        return emptyBox('일치하는 항목이 없어요', '다른 검색어를 입력하거나 «검색 초기화»를 눌러 보세요.') + searchResetBtnHtml('quote', 'btnSearchReset_quote');
+      }
+      return emptyBox('요청할 항목이 없어요', '장비·소모품·정도검사 탭에서 항목을 확인해 주세요.');
+    }
+    var h = '';
+    shown.forEach(function(p){ h += pickRowHtml(p); });
+    return h;
+  }
+  function applyQuoteSearch(){
+    var q = (state.quoteQuery || '').trim();
+    var rows = quotePickRows();
+    var shown = q ? rows.filter(function(p){ return searchMatch(quoteRowHay(p), q); }) : rows;
+    var cnt = $('quoteCount'); if(cnt) cnt.textContent = quoteCountText(rows.length, shown.length, q);
+    var pl = $('pickList'); if(pl) pl.innerHTML = quotePickListHtml(shown, q);
+    var qw = $('quoteHistoryWrap'); if(qw) qw.innerHTML = quoteHistoryHtml(q);
+    var clr = $('btnSearchClear_quote'); if(clr) clr.hidden = !q;
+  }
+
   function viewQuote(){
     var picks = pickItems();
     var u = urgentItems();
     var qTitle = isCustomer() ? '견적 요청' : '견적함';
-    var h = '<div class="page-head"><div><h2 class="page-title">' + qTitle + '</h2>' +
+    var qq = (state.quoteQuery || '').trim();
+    var qRows = quotePickRows();
+    var qShown = qq ? qRows.filter(function(p){ return searchMatch(quoteRowHay(p), qq); }) : qRows;
+    var h = '<div class="page-head"><div><h2 class="page-title">' + qTitle +
+      ' <span class="ttl-cnt" id="quoteCount">' + esc(quoteCountText(qRows.length, qShown.length, qq)) + '</span></h2>' +
       '<p class="page-desc">체크박스로 항목을 담으면 요청서 5칸의 <b>측정항목·범위</b>가 자동으로 채워집니다. <b>임박 = 기한 지남 + 30일 이내</b></p></div>' +
       (picks.length ? '<button type="button" class="btn btn-sm btn-soft" data-act="clear-picks" id="btnClearPicks">선택 비우기</button>' : '') + '</div>';
+    h += searchBarHtml('quote', qq);
 
     h += '<div class="quote-grid">';
 
@@ -2080,17 +2538,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     h += '  <div class="q-block-head"><h3 class="q-h">1. 요청 항목 <small>체크박스로 담기</small></h3>' +
       (u.length ? '<button type="button" class="btn btn-xs btn-primary" data-act="bundle-pick" id="btnUrgentPick">임박 ' + u.length + '건 한 번에 담기</button>' : '') + '</div>';
     h += '  <div class="pick-list" id="pickList">';
-    var cals = getCals().filter(inCo).map(function(c){ var st = calcCal(c); return { type:'cal', uid:c.uid, item:c, st:st, d: st.d === null ? 9999 : st.d }; });
-    var cons = getCons().filter(inCo).map(function(c){ var st = calcCon(c); return { type:'con', uid:c.uid, item:c, st:st, d: st.d === null ? 9999 : st.d }; });
-    var rows = cals.concat(cons).sort(function(a, b){
-      if(a.d !== b.d) return a.d - b.d;
-      return a.uid < b.uid ? -1 : a.uid > b.uid ? 1 : 0;
-    });
-    if(!rows.length){
-      h += emptyBox('요청할 항목이 없어요', '장비·소모품·정도검사 탭에서 항목을 확인해 주세요.');
-    } else {
-      rows.forEach(function(p){ h += pickRowHtml(p); });
-    }
+    h += quotePickListHtml(qShown, qq);
     h += '  </div>';
     if(!picks.length){
       h += '<p class="q-hint">아직 담긴 항목이 없어요. 위 체크박스를 누르거나 «임박 N건 한 번에 담기»를 눌러 보세요.</p>';
@@ -2146,7 +2594,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     h += '</section>';
 
     h += '</div>';
-    h += myQuotesHtml();
+    h += '<div id="quoteHistoryWrap">' + quoteHistoryHtml(qq) + '</div>';
     return h;
   }
 
@@ -2235,6 +2683,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="add" id="menuAddEq">' + IC.qAdd + '<span>' + (isCustomer() ? '내 장비 등록' : '장비등록') + '</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="conadd" id="menuConAdd">' + IC.qConAdd + '<span>소모품 추가</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="repairadd" id="menuRepairAdd">' + IC.qRepair + '<span>수리 추가</span></button>';
+    h += '<button type="button" class="drawer-item" data-act="repairs-open" id="menuRepairList">' + IC.clip + '<span>수리이력</span>' + (getRepairs().filter(inCo).length ? '<span class="dcount">' + getRepairs().filter(inCo).length + '건</span>' : '') + '</button>';
     if(!isCustomer()) h += '<button type="button" class="drawer-item" data-act="quotes-open">' + IC.doc + '<span>받은 견적 요청' + (getQuotes().length ? ' (' + getQuotes().length + ')' : '') + '</span></button>';
     h += '<button type="button" class="drawer-item" data-act="log-view">' + IC.qLog + '<span>교체·갱신 기록</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="certs">' + IC.qCert + '<span>성적서함' + (isDemo() ? ' (샘플)' : '') + '</span></button>';
@@ -2313,29 +2762,152 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     return sheetShell(h, 'full', '이번 달 조치 목록');
   }
 
-  function sheetLogs(){
-    var logs = getLogs().filter(logInCo).sort(byLog);
-    var mi = monthInfo();
-    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
-      '<h2>교체·갱신 기록</h2><span class="full-count">' + logs.length + '건</span></div>';
-    h += '<div class="sheet-body">';
-    h += '<div class="month-card" style="margin-bottom:12px">' +
-      '<div class="month-row"><span class="month-lb">이번 달 관리 완료</span><span class="month-val">' + mi.done + '건</span></div>' +
-      '<div class="month-sub"><span>예정 <b>' + mi.planned + '건</b></span><span>' + esc(mi.period) + '</span></div></div>';
-    if(!logs.length){
-      h += emptyBox('아직 기록이 없어요', '소모품 “교체 완료”나 정도검사 “+1년 갱신”을 누르면 여기에 쌓입니다.');
-    } else {
-      h += '<div class="log-list">';
-      logs.forEach(function(l){
-        var bcls = l.action === '교체 완료' ? 'ok' : 'info';
-        h += '<div class="log-row"><div class="log-date"><b>' + esc(md(l.date)) + '</b><small>' + esc((l.ts || '').slice(11, 16)) + '</small></div>' +
-          '<div class="log-main"><div class="log-top"><span class="badge ' + bcls + '">' + esc(l.action) + '</span>' +
-          '<span class="log-co">' + esc(coShort(l.company)) + '</span></div>' +
-          '<b class="log-title">' + esc(l.title) + '</b>' +
-          '<small class="log-note">' + esc(l.eqModel || '') + (l.note ? ' · ' + esc(l.note) : '') + '</small></div></div>';
-      });
-      h += '</div>';
+  /* v13 — 교체·갱신 기록: 선택한 달 달력(월 이동 · 날짜 선택) + 그 달/그 날 이력 */
+  function logTypeOk(l){ return l && (l.type === 'con' || l.type === 'cal'); }
+  function logMonthLabel(ym){
+    var p = String(ym || '').split('-');
+    return p[0] + '년 ' + (parseInt(p[1], 10) || 1) + '월';
+  }
+  function logMonthRange(ym){
+    var p = String(ym || '').split('-');
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    var last = new Date(y, m, 0).getDate();
+    var yy = String(y).slice(2), mm = String(m).padStart(2, '0');
+    return yy + '.' + mm + '.01~' + yy + '.' + mm + '.' + String(last).padStart(2, '0');
+  }
+  function shiftYM(ym, delta){
+    var p = String(ym || T0.slice(0, 7)).split('-');
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1 + delta, 1);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+  function openLogsSheet(){
+    state.logYM = T0.slice(0, 7);
+    state.logDay = '';
+    setSearchQuery('logs', '');
+    openSheet('logs');
+  }
+  function logCalendarHtml(ym, day, monthLogs){
+    var y = parseInt(ym.slice(0, 4), 10), m = parseInt(ym.slice(5, 7), 10);
+    var first = new Date(y, m - 1, 1).getDay();
+    var last = new Date(y, m, 0).getDate();
+    var byDate = {};
+    monthLogs.forEach(function(l){ if(l.date){ byDate[l.date] = (byDate[l.date] || 0) + 1; } });
+    var dows = ['일', '월', '화', '수', '목', '금', '토'];
+    var h = '<div class="cal" id="logCalendar">' +
+      '<div class="cal-head">' +
+      '<button type="button" class="cal-nav prev" data-act="cal-prev" id="btnLogPrev" aria-label="이전 달">' + IC.chev + '</button>' +
+      '<div class="cal-title" id="logCalTitle">' + logMonthLabel(ym) + '</div>' +
+      '<button type="button" class="cal-nav" data-act="cal-next" id="btnLogNext" aria-label="다음 달">' + IC.chev + '</button>' +
+      '</div>' +
+      '<div class="cal-dow" aria-hidden="true">' + dows.map(function(d, i){ return '<span' + (i === 0 ? ' class="sun"' : '') + '>' + d + '</span>'; }).join('') + '</div>' +
+      '<div class="cal-grid" role="grid" aria-label="' + logMonthLabel(ym) + ' 달력">';
+    var i, d, k;
+    for(i = 0; i < first; i++) h += '<span class="cal-cell empty" aria-hidden="true"></span>';
+    for(d = 1; d <= last; d++){
+      var ds = ym + '-' + String(d).padStart(2, '0');
+      var cnt = byDate[ds] || 0;
+      var sel = day === ds;
+      var sun = new Date(y, m - 1, d).getDay() === 0;
+      h += '<button type="button" class="cal-cell' + (cnt ? ' has-log' : '') + (sel ? ' sel' : '') + (ds === T0 ? ' today' : '') + (sun ? ' sun' : '') + '"' +
+        ' data-act="cal-day" data-v="' + ds + '" id="calDay' + d + '" aria-pressed="' + sel + '"' +
+        ' aria-label="' + m + '월 ' + d + '일' + (cnt ? ' · 기록 ' + cnt + '건' : ' · 기록 없음') + '">' +
+        '<span>' + d + '</span><i class="cal-dot' + (cnt ? '' : ' off') + '" aria-hidden="true"></i></button>';
     }
+    var pad = (7 - ((first + last) % 7)) % 7;
+    for(k = 0; k < pad; k++) h += '<span class="cal-cell empty" aria-hidden="true"></span>';
+    h += '</div>' +
+      '<div class="cal-legend"><i aria-hidden="true"></i>점이 있는 날 = 기록이 있는 날 · 날짜를 누르면 그날 기록만 봅니다</div></div>';
+    return h;
+  }
+
+  /* v13 — 교체·갱신 기록 검색어: 항목명·장비명·구분(교체 완료/+1년 갱신)·메모·날짜 */
+  function logHay(l){
+    return [l.title, l.eqModel, l.action, l.note, l.date, dotDate(l.date), String(l.ts || '').slice(0, 16), coShort(l.company)].join(' ');
+  }
+  function logSearchState(){
+    var base = T0.slice(0, 7);
+    var ym = (state.logYM && /^\d{4}-\d{2}$/.test(state.logYM)) ? state.logYM : base;
+    var day = state.logDay || '';
+    var q = (state.logQuery || '').trim();
+    var allLogs = getLogs().filter(logInCo).filter(logTypeOk).sort(byLog);
+    var monthLogs = allLogs.filter(function(l){ return l.date && l.date.slice(0, 7) === ym; });
+    var dayLogs = day ? monthLogs.filter(function(l){ return l.date === day; }) : [];
+    var period = day ? dayLogs : monthLogs;
+    var shown = q ? period.filter(function(l){ return searchMatch(logHay(l), q); }) : period;
+    return { ym: ym, day: day, q: q, allLogs: allLogs, monthLogs: monthLogs, dayLogs: dayLogs, period: period, shown: shown };
+  }
+  function logRowHtml(l){
+    var bcls = l.action === '교체 완료' ? 'ok' : 'info';
+    return '<div class="log-row"><div class="log-date"><b>' + esc(md(l.date)) + '</b><small>' + esc((l.ts || '').slice(11, 16)) + '</small></div>' +
+      '<div class="log-main"><div class="log-top"><span class="badge ' + bcls + '">' + esc(l.action) + '</span>' +
+      '<span class="log-co">' + esc(coShort(l.company)) + '</span></div>' +
+      '<b class="log-title">' + esc(l.title) + '</b>' +
+      '<small class="log-note">' + esc(l.eqModel || '') + (l.note ? ' · ' + esc(l.note) : '') + '</small></div></div>';
+  }
+  function logListWrapHtml(s){
+    if(!s.shown.length){
+      if(s.q){
+        return '<div id="logSearchEmpty">' + emptyBox('일치하는 기록이 없어요', '다른 검색어를 입력하거나 «검색 초기화»를 눌러 보세요.') +
+          searchResetBtnHtml('logs', 'btnSearchReset_logs') + '</div>';
+      }
+      var mn = parseInt(s.ym.slice(5, 7), 10);
+      return emptyBox('선택한 기간에 기록된 이력이 없어요',
+        s.day ? (mn + '월 ' + parseInt(s.day.slice(8, 10), 10) + '일에는 기록이 없어요. «월 전체 보기»로 ' + mn + '월 기록을 볼 수 있어요.')
+              : (logMonthLabel(s.ym) + '에는 기록이 없어요. 기록이 있는 다른 달이나 날짜를 선택해 보세요.'));
+    }
+    var h = '<div class="log-list" id="logList">';
+    s.shown.forEach(function(l){ h += logRowHtml(l); });
+    h += '</div>';
+    return h;
+  }
+  function applyLogSearch(){
+    var s = logSearchState();
+    var sum = $('logSearchSum');
+    if(sum){
+      if(s.q){ sum.hidden = false; sum.textContent = '검색 결과 ' + s.shown.length + ' / 전체 ' + s.period.length + '건'; }
+      else { sum.hidden = true; sum.textContent = ''; }
+    }
+    var wrap = $('logListWrap'); if(wrap) wrap.innerHTML = logListWrapHtml(s);
+    var clr = $('btnSearchClear_logs'); if(clr) clr.hidden = !s.q;
+  }
+  function sheetLogs(){
+    var s = logSearchState();
+    var ym = s.ym, day = s.day, q = s.q, monthLogs = s.monthLogs, dayLogs = s.dayLogs, allLogs = s.allLogs;
+    var shown = s.shown;
+
+    /* 선택한 달 기준 관리 완료 · 예정 (현재 달이면 홈 «이번 달 관리현황»과 같은 값) */
+    var done = monthLogs.length;
+    var planned = 0;
+    getCons().filter(inCo).forEach(function(c){
+      var st = calcCon(c);
+      if(st.next && st.next.slice(0, 7) === ym && st.d >= 0) planned++;
+    });
+    getCals().filter(inCo).forEach(function(c){
+      if(c.dueDate && c.dueDate.slice(0, 7) === ym){
+        var dd = ddayOf(c.dueDate);
+        if(dd !== null && dd >= 0) planned++;
+      }
+    });
+    var monthNum = parseInt(ym.slice(5, 7), 10);
+
+    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
+      '<h2>교체·갱신 기록</h2><span class="full-count">' + allLogs.length + '건</span></div>';
+    h += '<div class="sheet-body">';
+    h += '<div class="month-card" id="logMonthCard" style="margin-bottom:12px">' +
+      '<div class="month-row"><span class="month-lb" id="logMonthLabel">' + monthNum + '월 관리 완료</span><span class="month-val" id="logMonthDone">' + done + '건</span></div>' +
+      '<div class="month-sub"><span>예정 <b id="logMonthPlanned">' + planned + '건</b></span><span id="logMonthRange">' + esc(logMonthRange(ym)) + '</span></div></div>';
+
+    h += logCalendarHtml(ym, day, monthLogs);
+
+    h += searchBarHtml('logs', q);
+    h += '<p class="search-sum" id="logSearchSum"' + (q ? '' : ' hidden') + '>' + esc(q ? ('검색 결과 ' + shown.length + ' / 전체 ' + s.period.length + '건') : '') + '</p>';
+
+    if(day){
+      h += '<div class="cal-selbar" id="logDayBar"><span>' + monthNum + '월 ' + parseInt(day.slice(8, 10), 10) + '일 기록 ' + dayLogs.length + '건</span>' +
+        '<button type="button" class="btn btn-xs btn-ghost" data-act="cal-month-all" id="btnLogMonthAll">월 전체 보기</button></div>';
+    }
+
+    h += '<div id="logListWrap">' + logListWrapHtml(s) + '</div>';
     h += '</div>';
     return sheetShell(h, 'full', '교체·갱신 기록');
   }
@@ -2537,10 +3109,11 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       h += '<div class="tl-item" data-uid="' + esc(c.uid) + '" style="margin-bottom:10px">' +
         '<div class="tl-row1"><span class="tl-title">' + esc(c.name) + '</span>' +
         '<div class="tl-badges">' + conBadge(cs) + verBadge(c.verification) + delReqBadge(c) + '</div></div>' +
-        '<span class="tl-sub">' + esc(c.partNo || '-') + (c.qty ? ' · 수량 ' + esc(c.qty) : '') + (c.cycleDays ? ' · 주기 ' + esc(c.cycleDays) + '일' : '') +
+        '<span class="tl-sub">' + esc(c.partNo || '-') + (c.cycleDays ? ' · 주기 ' + esc(c.cycleDays) + '일' : '') +
         '<br>교체일 ' + esc(c.lastDate || '-') + (cs.next ? ' · 다음 교체 예정일 ' + esc(cs.next) : '') +
         (c.vendor ? ' · ' + esc(c.vendor) : '') + (c.unitPrice ? ' · ' + esc(Number(c.unitPrice).toLocaleString('en-US')) + '원' : '') +
-        (c.note ? '<br>' + esc(c.note) : '') + '</span>';
+        (c.note ? '<br>' + esc(c.note) : '') + '</span>' +
+        conStockBoxHtml(c);
       if(isAdmin()){
         var acts = [];
         if(c.verification === 'pending'){
@@ -2619,6 +3192,174 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     return sheetShell(h, 'full', '수리 추가');
   }
 
+  /* =====================================================================
+     12-C. v13 — 홈 KPI 카드 내역 화면 (지금 조치 필요 / 30일 이내 임박 / 정상 관리 중)
+     ===================================================================== */
+  var KPI_TITLE = { over:'지금 조치 필요', soon:'30일 이내 임박', ok:'정상 관리 중' };
+  var KPI_DESC = {
+    over:'기한이 지난 소모품·정도검사 항목입니다. (임박 기준 = 기한 지남 + 30일 이내)',
+    soon:'30일 이내에 교체·만료가 다가오는 항목입니다.',
+    ok:'아직 여유가 있는 항목입니다.'
+  };
+
+  function kpiItemHtml(x){
+    var c = x.item, st = x.st;
+    var isCon = x.type === 'con';
+    var eqUid = isCon ? conEqUid(c) : calEqUid(c);
+    var badge = isCon ? conBadge(st) : calBadge(st);
+    var title = isCon ? c.name : (c.eqModel + ' ' + c.kind);
+    var sub;
+    if(isCon){
+      sub = '구분 소모품' + (conEqName(c) ? ' · 장비 ' + esc(conEqName(c)) : '') + (c.partNo && c.partNo !== '-' ? ' · 품번 ' + esc(c.partNo) : '') +
+        '<br>다음 교체 예정일 ' + esc(st.next || '-') + ' · ' + esc(conStateText(st)) +
+        (c.lastDate ? ' · 지난 교체 ' + esc(dotDate(c.lastDate)) + (c.cycleDays ? ' (주기 ' + esc(c.cycleDays) + '일)' : '') : '');
+    } else {
+      sub = '구분 정도검사' + (c.serial && c.serial !== '-' ? ' · ' + esc(c.serial) : '') + (c.agency && c.agency !== '-' ? ' · ' + esc(c.agency) : '') +
+        '<br>만료일 ' + esc(c.dueDate || '-') + ' · ' + esc(calStateText(st));
+    }
+    var acts = '';
+    if(eqUid) acts += '<button type="button" class="btn btn-sm btn-soft" data-act="kpi-eq" data-uid="' + esc(eqUid) + '">장비 상세 보기</button>';
+    if(state.kpiKey !== 'ok') acts += pickBtnHtml(c.uid, 'btn-sm');
+    return '<li class="tl-item kpi-item" data-uid="' + esc(c.uid) + '" data-type="' + x.type + '"' +
+      (eqUid ? ' data-act="kpi-eq" data-eq="' + esc(eqUid) + '" role="button" tabindex="0"' : '') + '>' +
+      '<div class="tl-row1"><span class="kpi-kind">' + (isCon ? '소모품' : '정도검사') + '</span>' +
+      '<div class="tl-badges">' + badge + (isCon ? verBadge(c.verification) : '') + '</div></div>' +
+      '<span class="tl-title">' + esc(title) + '</span>' +
+      '<span class="tl-sub">' + sub + '</span>' +
+      (acts ? '<div class="tl-actions">' + acts + '</div>' : '') +
+      '</li>';
+  }
+
+  function sheetKpi(){
+    var lists = kpiLists();
+    var k = state.kpiKey || 'over';
+    if(!lists[k]) k = 'over';
+    var list = lists[k];
+    var title = KPI_TITLE[k] || '내역';
+    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
+      '<h2 id="kpiSheetTitle">' + esc(title) + ' (' + list.length + '건)</h2></div>';
+    h += '<div class="sheet-body"><p class="sheet-desc">' + esc(KPI_DESC[k] || '') + ' · 항목을 누르면 장비 상세로 이동합니다.</p>';
+    if(!list.length){
+      h += emptyBox(title + ' 항목이 없어요', k === 'ok' ? '모든 항목이 조치가 필요해 홈에서 확인해 주세요.' : '지금은 해당 항목이 없어요.') + '</div>';
+      return sheetShell(h, 'full', title + ' 내역');
+    }
+    h += '<ul class="tl" id="kpiList">';
+    list.forEach(function(x){ h += kpiItemHtml(x); });
+    h += '</ul></div>';
+    return sheetShell(h, 'full', title + ' 내역');
+  }
+
+  /* =====================================================================
+     12-B. v13 — 수리이력 모아 보기 (전체 타임라인 · 최신순 · 장비별 필터)
+     ===================================================================== */
+  function repairListItemHtml(r, showEq){
+    var badges = '<div class="tl-badges">' + repairStatusBadgeHtml(r) + delReqBadge(r) + '</div>';
+    var subs = [];
+    if(showEq) subs.push('장비 ' + esc(repairEqText(r)));
+    if(r.action) subs.push('조치 ' + esc(r.action));
+    if(r.shop) subs.push('업체 ' + esc(r.shop));
+    if(r.cost !== null && r.cost !== undefined && r.cost !== '') subs.push('비용 ' + esc(Number(r.cost).toLocaleString('en-US')) + '원' + (r.costConfirmed ? ' (확정)' : ' (미확정)'));
+    if(r.nextCheck) subs.push('다음 점검일 ' + esc(r.nextCheck));
+    if(r.note) subs.push(esc(r.note));
+    var h = '<li class="tl-item' + (r.verification === 'pending' ? ' pend' : '') + '" data-rid="' + esc(r.uid) + '">' +
+      '<div class="tl-row1"><span class="tl-date">' + esc(dotDate(r.date)) + '</span>' + badges + '</div>' +
+      '<span class="tl-title">' + esc(r.symptom) + '</span>' +
+      '<span class="tl-sub">' + (subs.length ? subs.join('<br>') : '추가 내용 없음') + '</span>';
+    var acts = [];
+    if(isAdmin()){
+      if(r.verification === 'pending'){
+        acts.push('<button type="button" class="btn btn-sm btn-primary" data-act="repair-approve" data-id="' + esc(r.uid) + '">확인·승인</button>');
+        acts.push('<button type="button" class="btn btn-sm btn-soft" data-act="repair-reject" data-id="' + esc(r.uid) + '">반려</button>');
+      }
+      if(r.cost !== null && r.cost !== undefined && r.cost !== '' && !r.costConfirmed){
+        acts.push('<button type="button" class="btn btn-sm btn-soft" data-act="repair-confirm-cost" data-id="' + esc(r.uid) + '">수리비 확정</button>');
+      }
+      if(!r.completedConfirmed){
+        acts.push('<button type="button" class="btn btn-sm btn-soft" data-act="repair-confirm-done" data-id="' + esc(r.uid) + '">완료 확정</button>');
+      }
+      acts.push('<button type="button" class="btn btn-sm btn-ghost" data-act="repair-delete" data-id="' + esc(r.uid) + '">삭제</button>');
+    } else if(r.deleteRequestedAt){
+      acts.push('<span class="badge bad">삭제 요청됨 · 관리자 확인 대기</span>');
+    } else {
+      acts.push('<button type="button" class="btn btn-sm btn-ghost" data-act="repair-delreq" data-id="' + esc(r.uid) + '">삭제 요청</button>');
+    }
+    if(acts.length) h += '<div class="tl-actions">' + acts.join('') + '</div>';
+    h += '</li>';
+    return h;
+  }
+
+  /* v13 — 수리이력 검색어: 장비명·시리얼·증상·조치·업체·상태·날짜·메모 */
+  function repairHay(r){
+    return [r.symptom, r.action, r.shop, r.note, r.status, dotDate(r.date), r.date, repairEqText(r),
+      (r.verification === 'pending' ? '고객 입력 미확인' : r.verification === 'rejected' ? '반려됨' : ''),
+      (r.cost !== null && r.cost !== undefined && r.cost !== '' ? String(r.cost) : '')].join(' ');
+  }
+  function repairSearchState(){
+    var all = repairsSorted();
+    var q = (state.repQuery || '').trim();
+    var f = state.repairFilterEq || 'all';
+    var eqCount = {}, eqOrder = [];
+    all.forEach(function(r){
+      var k = r.eqId || '_none';
+      if(eqCount[k] === undefined){ eqCount[k] = 0; eqOrder.push(k); }
+      eqCount[k]++;
+    });
+    if(f !== 'all' && eqCount[f] === undefined) f = 'all';
+    var searched = q ? all.filter(function(r){ return searchMatch(repairHay(r), q); }) : all;
+    var shown = searched.filter(function(r){ return f === 'all' || (r.eqId || '_none') === f; });
+    return { all: all, shown: shown, q: q, f: f, eqCount: eqCount, eqOrder: eqOrder };
+  }
+  function repairCountText(allN, shownN, q){
+    return String(q || '').trim() ? ('검색 결과 ' + shownN + ' / 전체 ' + allN + '건') : (allN + '건');
+  }
+  function repairListWrapHtml(shown, q, f){
+    if(!shown.length){
+      if(String(q || '').trim()){
+        return '<div id="repairSearchEmpty">' + emptyBox('일치하는 수리이력이 없어요', '다른 검색어를 입력하거나 «검색 초기화»를 눌러 보세요.') +
+          searchResetBtnHtml('repairs', 'btnSearchReset_repairs') + '</div>';
+      }
+      return emptyBox('이 장비의 수리이력이 없어요', '다른 장비를 선택해 보세요.');
+    }
+    var h = '<ul class="tl" id="repairList">';
+    shown.forEach(function(r){ h += repairListItemHtml(r, true); });
+    h += '</ul>';
+    return h;
+  }
+  function applyRepairSearch(){
+    var s = repairSearchState();
+    var cnt = $('repairListCount'); if(cnt) cnt.textContent = repairCountText(s.all.length, s.shown.length, s.q);
+    var wrap = $('repairListWrap'); if(wrap) wrap.innerHTML = repairListWrapHtml(s.shown, s.q, s.f);
+    var clr = $('btnSearchClear_repairs'); if(clr) clr.hidden = !s.q;
+  }
+  function sheetRepairs(){
+    var s = repairSearchState();
+    var all = s.all, shown = s.shown, q = s.q, f = s.f, eqCount = s.eqCount, eqOrder = s.eqOrder;
+    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
+      '<h2>수리이력</h2><span class="full-count" id="repairListCount">' + esc(repairCountText(all.length, shown.length, q)) + '</span></div>';
+    h += '<div class="sheet-body">' +
+      '<div class="sub-head"><h3>수리이력 <small style="font-weight:700;color:var(--text-2)">' + all.length + '건</small></h3>' +
+      '<button type="button" class="btn btn-sm btn-primary" data-act="repair-add-from-list" id="btnRepairListAdd">+ 수리 추가</button></div>' +
+      '<p class="sheet-desc">방금 입력한 수리이력과 이전 기록을 <b>최신순</b>으로 모아 보여드려요. 장비를 골라 좁혀 볼 수 있습니다.</p>';
+    if(!all.length){
+      h += emptyBox('아직 수리이력이 없어요', '«+ 수리 추가»로 증상과 조치 내용을 기록해 보세요.') + '</div>';
+      return sheetShell(h, 'full', '수리이력');
+    }
+    h += searchBarHtml('repairs', q);
+    if(eqOrder.length >= 1){
+      h += '<div class="chips" role="group" aria-label="장비별 수리이력 필터">' +
+        chip('filter-repair', 'all', '전체 ' + all.length, f === 'all');
+      eqOrder.forEach(function(k){
+        var e = k !== '_none' ? getOne('eq', k) : null;
+        var lb = k === '_none' ? '장비 미지정' : (e ? (e.model + (e.name ? ' · ' + e.name : '')) : '삭제된 장비');
+        h += chip('filter-repair', k, lb + ' ' + eqCount[k], f === k);
+      });
+      h += '</div>';
+    }
+    h += '<div id="repairListWrap">' + repairListWrapHtml(shown, q, f) + '</div>';
+    h += '</div>';
+    return sheetShell(h, 'full', '수리이력');
+  }
+
   function sheetConAdd(eqUid, noEq){
     noEq = !!noEq && !eqUid;   /* v12: 소모품 탭에서 연 경우 — 장비 선택 칸 없이 저장 */
     var fromEq = !!eqUid;
@@ -2630,7 +3371,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       : '<button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>';
     var h = '<div class="full-head">' + headBtn +
       '<h2>소모품 추가</h2>' + (noEq ? '' : '<span class="full-count">' + (e ? esc(e.model) : '대상 장비 선택') + '</span>') + '</div>';
-    var desc = (isCustomer() ? '고객님이 입력한 소모품은 «고객 입력 · 미확인»으로 저장되고, 케이텍 관리자가 확인합니다.' : '교체 주기를 입력하면 다음 교체 예정일이 자동으로 계산됩니다.');
+    var desc = (isCustomer() ? '고객님이 입력한 소모품은 «고객 입력 · 미확인»으로 저장되고, 케이텍 관리자가 확인합니다.' : '교체 주기를 입력하면 다음 교체 예정일이 자동으로 계산됩니다.') + ' 쓸 때마다 남은 잔량을 − / + 로 조절할 수 있어요.';
     if(!noEq && !eqs.length){
       h += '<div class="sheet-body"><p class="sheet-desc">' + desc + '</p>' +
         '<div class="empty"><div class="empty-ic">' + IC.emptyOk + '</div><b>먼저 장비를 등록해 주세요</b>' +
@@ -2656,7 +3397,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       '<label class="field"><span>품목명 *</span><input id="cName" type="text" placeholder="예: 테들러백 10L(PVF)"></label>' +
       '<label class="field"><span>교체일 *</span><input id="cDate" type="date" value="' + T0 + '"></label>' +
       '<label class="field"><span>규격/모델</span><input id="cSpec" type="text" placeholder="예: TB-10L"></label>' +
-      '<label class="field"><span>수량</span><input id="cQty" type="number" inputmode="numeric" min="0" value="1"></label>' +
+      '<label class="field"><span>수량 (초기 잔량)</span><div class="cycle-row">' +
+      '<input id="cQty" type="number" inputmode="numeric" min="0" value="1" aria-label="초기 수량">' +
+      '<select id="cUnit" aria-label="수량 단위">' + CON_UNITS.map(function(u){ return '<option value="' + u + '">' + u + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field-note">등록한 수량이 «남은 잔량»으로 표시되고, 쓸 때마다 목록에서 − / + 로 조절할 수 있어요.</div></label>' +
       '<label class="field"><span>교체 주기 (일 또는 개월)</span><div class="cycle-row">' +
       '<input id="cCycleVal" type="number" inputmode="numeric" min="0" placeholder="예: 30 또는 3" aria-label="교체 주기 값">' +
       '<select id="cCycleUnit" aria-label="교체 주기 단위"><option value="day">일</option><option value="month">개월</option></select></div>' +
@@ -2827,6 +3571,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(sh.kind === 'add') html = sheetAdd();
     else if(sh.kind === 'repairAdd') html = sheetRepairAdd(sh.arg);
     else if(sh.kind === 'conAdd') html = sheetConAdd(sh.arg, !!sh.noEq);
+    else if(sh.kind === 'repairs') html = sheetRepairs();
+    else if(sh.kind === 'kpi') html = sheetKpi();
     else if(sh.kind === 'quotes') html = sheetQuotes();
     else if(sh.kind === 'eqmerge') html = sheetEqMerge(sh.arg);
     else if(sh.kind === 'pwchg') html = sheetPwChange();
@@ -2884,15 +3630,17 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   /* =====================================================================
      14. 토스트 & 되돌리기(6초)
      ===================================================================== */
-  var toastTimer = null, toastHideTimer = null, pendingUndo = null;
+  var toastTimer = null, toastHideTimer = null, pendingUndo = null, toastAction = null;
 
   function showToast(msg, opts){
     opts = opts || {};
     var el = $('toast');
     pendingUndo = opts.undo || null;
+    toastAction = opts.action || null;
     clearTimeout(toastTimer); clearTimeout(toastHideTimer);
     el.innerHTML = '<span class="toast-msg">' + esc(msg) + '</span>' +
-      (opts.undo ? '<button type="button" class="toast-undo" data-act="undo">되돌리기</button><span class="toast-timer" aria-hidden="true"></span>' : '');
+      (opts.undo ? '<button type="button" class="toast-undo" data-act="undo">되돌리기</button><span class="toast-timer" aria-hidden="true"></span>' : '') +
+      (opts.action ? '<button type="button" class="toast-undo" data-act="toast-action" id="toastActionBtn">' + esc(opts.action.label) + '</button>' : '');
     el.classList.remove('show');
     void el.offsetWidth;
     el.classList.add('show');
@@ -2902,13 +3650,14 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         hideToast();
       }, 6000);
     } else {
-      toastHideTimer = setTimeout(function(){ hideToast(); }, 2600);
+      toastHideTimer = setTimeout(function(){ hideToast(); }, opts.action ? 6000 : 2600);
     }
   }
   function hideToast(){
     var el = $('toast');
     el.classList.remove('show');
     pendingUndo = null;
+    toastAction = null;
     setTimeout(function(){
       if(!el.classList.contains('show')) el.innerHTML = '';
     }, 220);
@@ -3325,10 +4074,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       Cloud.addRepair(e, it).then(function(){
         return cloudReload();
       }).then(function(){
-        state.sheet = fromEq ? { kind:'eq', arg: eqUid } : null;
-        if(fromEq) state.eqTab = 'repair';
+        if(fromEq){ state.sheet = { kind:'eq', arg: eqUid }; state.eqTab = 'repair'; }
+        else { state.repairFilterEq = 'all'; state.sheet = { kind:'repairs' }; }
         renderSheet();
-        showToast('수리이력을 저장했어요' + (isCustomer() ? ' — «고객 입력 · 미확인»으로 표시됩니다' : ''));
+        render();
+        if(fromEq) showToast('수리이력을 저장했어요' + (isCustomer() ? ' — «고객 입력 · 미확인»으로 표시됩니다' : ''), { action: { label: '수리이력 보기', fn: function(){ state.repairFilterEq = 'all'; openSheet('repairs'); } } });
+        else showToast('수리이력을 저장했어요 — 방금 입력한 내용이 수리이력 맨 위에 있어요' + (isCustomer() ? ' · «고객 입력 · 미확인»' : ''));
       }, function(err){
         showToast('수리이력을 저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
       });
@@ -3343,9 +4094,11 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       deleteRequestedAt: null, createdAt: T0 + 'T' + nowTime()
     };
     saveItem('rep', rec);
-    if(fromEq){ state.sheet = { kind:'eq', arg: eqUid }; state.eqTab = 'repair'; } else { state.sheet = null; }
+    if(fromEq){ state.sheet = { kind:'eq', arg: eqUid }; state.eqTab = 'repair'; }
+    else { state.repairFilterEq = 'all'; state.sheet = { kind:'repairs' }; }
     render();
-    showToast('수리이력을 저장했어요' + (isCustomer() ? ' — «고객 입력 · 미확인»으로 표시됩니다' : ''));
+    if(fromEq) showToast('수리이력을 저장했어요' + (isCustomer() ? ' — «고객 입력 · 미확인»으로 표시됩니다' : ''), { action: { label: '수리이력 보기', fn: function(){ state.repairFilterEq = 'all'; openSheet('repairs'); } } });
+    else showToast('수리이력을 저장했어요 — 방금 입력한 내용이 수리이력 맨 위에 있어요' + (isCustomer() ? ' · «고객 입력 · 미확인»' : ''));
   }
 
   /* v7 — 소모품 추가(교체일·주기 → 다음 교체 예정일 자동 계산)
@@ -3377,6 +4130,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     }
     var qtyRaw = (val('cQty') || '').trim();
     var qtyVal = qtyRaw === '' ? null : Math.max(0, parseInt(qtyRaw, 10) || 0);
+    var unitVal = (val('cUnit') || '').trim() || '개';
     var cycRaw = (val('cCycleVal') || '').trim();
     var cycParsed = cycRaw === '' ? 0 : Math.max(0, parseInt(cycRaw, 10) || 0);
     var cycleValue = cycParsed > 0 ? cycParsed : null;
@@ -3385,7 +4139,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var priceVal = priceRaw === '' ? null : Math.max(0, parseInt(priceRaw, 10) || 0);
     var nextDue = calcNextDue(replacedAt, cycleValue, cycleUnit);
     var it = {
-      name: name, spec: (val('cSpec') || '').trim(), qty: qtyVal, replacedAt: replacedAt,
+      name: name, spec: (val('cSpec') || '').trim(), qty: qtyVal, initialQty: qtyVal, unit: unitVal, replacedAt: replacedAt,
       cycleValue: cycleValue, cycleUnit: cycleUnit,
       vendor: (val('cVendor') || '').trim(), price: priceVal, note: (val('cNote') || '').trim(), nextDue: nextDue
     };
@@ -3417,7 +4171,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       var cc = getOne('con', existing.uid);
       if(eqUid) cc.eqId = eqUid;
       cc.partNo = it.spec || cc.partNo || '-'; cc.cycleDays = cycleDays;
-      cc.lastDate = replacedAt; cc.qty = (qtyVal === null ? '' : qtyVal);
+      cc.lastDate = replacedAt;
+      if(qtyVal !== null){ cc.qty = qtyVal; cc.initialQty = qtyVal; }
+      cc.unit = unitVal || cc.unit || '개';
       cc.vendor = it.vendor || cc.vendor || ''; cc.unitPrice = (priceVal === null ? null : priceVal);
       cc.note = it.note || cc.note || ''; cc.verification = isAdmin() ? 'verified' : 'pending';
       cc.srcLog = logUid; cc.deleteRequestedAt = null;
@@ -3426,11 +4182,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       conUid = 'con_' + Date.now();
       saveItem('con', { uid: conUid, _o: Date.now(), company: company, eqModel: eqModel, eqId: eqUid || null, name: name,
         partNo: it.spec || '-', lastDate: replacedAt, cycleDays: cycleDays, qty: (qtyVal === null ? '' : qtyVal),
+        initialQty: qtyVal, unit: unitVal,
         vendor: it.vendor, unitPrice: (priceVal === null ? null : priceVal), note: it.note,
         verification: isAdmin() ? 'verified' : 'pending', deleteRequestedAt: null, srcLog: logUid });
     }
     saveItem('conlog', { uid: logUid, _o: Date.now(), company: company, eqId: eqUid || null, consumableId: conUid,
-      itemName: name, specModel: it.spec, quantity: qtyVal, replacedAt: replacedAt, cycleValue: it.cycleValue, cycleUnit: cycleUnit,
+      itemName: name, specModel: it.spec, quantity: qtyVal, initialQty: qtyVal, unit: unitVal, replacedAt: replacedAt, cycleValue: it.cycleValue, cycleUnit: cycleUnit,
       cycleDays: cycleDays, nextDue: nextDue, vendor: it.vendor, unitPrice: priceVal, note: it.note,
       verification: isAdmin() ? 'verified' : 'pending', deleteRequestedAt: null, createdAt: T0 + 'T' + nowTime() });
     if(fromEq){ state.sheet = { kind:'eq', arg: eqUid }; state.eqTab = 'con'; } else { state.sheet = null; }
@@ -3715,6 +4472,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
           eqModel: eq ? eq.model : '-', name: row.item_name || '-',
           partNo: row.part_no || '-', lastDate: row.last_replaced_at || '',
           cycleDays: Number(row.cycle_days || 0), qty: (row.quantity === null || row.quantity === undefined) ? '' : row.quantity,
+          initialQty: (row.initial_qty === null || row.initial_qty === undefined) ? null : row.initial_qty,
+          unit: row.unit || '',
           note: row.note || '', vendor: row.vendor || '', unitPrice: row.unit_price || null,
           verification: row.verification_status || 'verified', deleteRequestedAt: row.delete_requested_at || null,
           srcLog: row.source_log_id || null,
@@ -3889,12 +4648,19 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     addConsumableLog: async function(eq, it, companyId){
       var r = await SB.client.from('consumable_logs').insert({
         company_id: companyId || eq.company, equipment_id: eq ? eq.uid : null, item_name: it.name, spec_model: it.spec || null,
-        quantity: (it.qty === undefined ? null : it.qty), replaced_at: it.replacedAt,
+        quantity: (it.qty === undefined ? null : it.qty), initial_qty: (it.initialQty === undefined ? null : it.initialQty), unit: it.unit || null,
+        replaced_at: it.replacedAt,
         cycle_value: (it.cycleValue === undefined ? null : it.cycleValue), cycle_unit: it.cycleUnit,
         vendor: it.vendor || null, unit_price: (it.price === undefined ? null : it.price), note: it.note || null,
         verification_status: isAdmin() ? 'verified' : 'pending',
         created_by: SB.user ? SB.user.id : null
       }).select().single();
+      if(r.error) throw r.error;
+      return r.data;
+    },
+    /* v13 — 남은 잔량(quantity)만 바로 저장 */
+    updateConsumableQty: async function(c, qty){
+      var r = await SB.client.from('consumables').update({ quantity: qty }).eq('id', c.uid).select().single();
       if(r.error) throw r.error;
       return r.data;
     },
@@ -4546,7 +5312,11 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'close-sheet'){ closeSheet(); }
     else if(act === 'co-select'){ selectCompany(t.getAttribute('data-co')); }
     else if(act === 'urgent'){ openSheet('urgent'); }
-    else if(act === 'log-view'){ openSheet('logs'); }
+    else if(act === 'log-view'){ openLogsSheet(); }
+    else if(act === 'cal-prev'){ state.logYM = shiftYM(state.logYM || T0.slice(0, 7), -1); state.logDay = ''; renderSheet(); }
+    else if(act === 'cal-next'){ state.logYM = shiftYM(state.logYM || T0.slice(0, 7), 1); state.logDay = ''; renderSheet(); }
+    else if(act === 'cal-day'){ var cd = t.getAttribute('data-v') || ''; state.logDay = (state.logDay === cd) ? '' : cd; renderSheet(); }
+    else if(act === 'cal-month-all'){ state.logDay = ''; renderSheet(); }
     else if(act === 'certs-back'){ openSheet('certs'); }
     else if(act === 'cert-detail'){ openSheet('cert', t.getAttribute('data-id')); }
     else if(act === 'open-eq'){ openSheet('eq', t.getAttribute('data-id')); }
@@ -4557,7 +5327,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(q === 'add') openSheet('add');
       else if(q === 'conadd') openSheet('conAdd');
       else if(q === 'repairadd') openSheet('repairAdd');
-      else if(q === 'logs') openSheet('logs');
+      else if(q === 'logs') openLogsSheet();
       else if(q === 'cal') switchTab('cal');
       else if(q === 'certs') openSheet('certs');
       else if(q === 'quote') switchTab('quote');
@@ -4566,6 +5336,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'hero-quote'){ bundlePick(false); }
     else if(act === 'bundle-pick'){ bundlePick(true); }
     else if(act === 'con-done'){ doConDone(t.getAttribute('data-id')); }
+    else if(act === 'con-qty-dec'){ changeConQty(t.getAttribute('data-id'), -1); }
+    else if(act === 'con-qty-inc'){ changeConQty(t.getAttribute('data-id'), 1); }
     else if(act === 'cal-renew'){ doCalRenew(t.getAttribute('data-id')); }
     else if(act === 'pick'){ togglePick(t.getAttribute('data-uid')); }
     else if(act === 'rec-add'){ recAdd(t.getAttribute('data-uid')); }
@@ -4606,6 +5378,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'con-delete'){ doConDelete(t.getAttribute('data-id')); }
     else if(act === 'con-delreq'){ doConDelReq(t.getAttribute('data-id')); }
     else if(act === 'quotes-open'){ openSheet('quotes'); }
+    else if(act === 'repairs-open'){ state.repairFilterEq = 'all'; setSearchQuery('repairs', ''); openSheet('repairs'); }
+    else if(act === 'kpi-open'){ state.kpiKey = t.getAttribute('data-k') || 'over'; openSheet('kpi'); }
+    else if(act === 'kpi-eq'){ var keq = t.getAttribute('data-eq') || t.getAttribute('data-uid'); if(keq && getOne('eq', keq)) openSheet('eq', keq); else showToast('연결된 장비를 찾을 수 없어요'); }
+    else if(act === 'filter-repair'){ state.repairFilterEq = t.getAttribute('data-v') || 'all'; renderSheet(); }
+    else if(act === 'repair-add-from-list'){ state.sheet = { kind:'repairAdd', arg:null }; renderSheet(); }
+    else if(act === 'toast-action'){ var ta = toastAction; hideToast(); if(ta && ta.fn) ta.fn(); }
     else if(act === 'quote-status'){ doQuoteStatus(t.getAttribute('data-id'), t.getAttribute('data-status')); }
     else if(act === 'reset-ask'){ state.resetAsk = true; renderSheet(); }
     else if(act === 'reset-cancel'){ state.resetAsk = false; renderSheet(); }
@@ -4613,6 +5391,13 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'theme'){ setTheme(t.getAttribute('data-theme')); }
     else if(act === 'exit-cancel'){ closeExitAsk(); }
     else if(act === 'exit-confirm'){ doExitApp(); }
+    else if(act === 'search-clear'){
+      var skd = t.getAttribute('data-kind') || '';
+      setSearchQuery(skd, '');
+      var si = document.getElementById(skd === 'equip' ? 'eqSearch' : ('search_' + skd));
+      if(si){ si.value = ''; try{ si.focus({ preventScroll:true }); }catch(e){} }
+      applySearch(skd);
+    }
     else if(act === 'csv'){ exportCsv(); }
   }
 
@@ -4633,6 +5418,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   function onInput(e){
     var t = e.target;
+    if(t && t.classList && t.classList.contains('search-input')){
+      var sk = t.getAttribute('data-search-kind') || '';
+      setSearchQuery(sk, t.value);
+      applySearch(sk);
+      return;
+    }
     if(t && (t.id === 'cDate' || t.id === 'cCycleVal' || t.id === 'cCycleUnit')) updateConNextPreview();
     if(t && t.getAttribute && t.getAttribute('data-qf')){
       var k = t.getAttribute('data-qf');
@@ -4646,6 +5437,13 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   function onChange(e){
     var t = e.target;
+    if(t && t.classList && t.classList.contains('stock-input')){
+      if(t.value === ''){ render(); return; }
+      var sv = parseInt(t.value, 10);
+      if(isNaN(sv) || sv < 0) sv = 0;
+      setConQty(t.getAttribute('data-uid'), sv);
+      return;
+    }
     if(t && (t.id === 'cDate' || t.id === 'cCycleVal' || t.id === 'cCycleUnit')) updateConNextPreview();
     if(t && t.getAttribute && t.getAttribute('data-qf')){
       var k = t.getAttribute('data-qf');
@@ -4658,6 +5456,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function onKeydown(e){
+    if(e.key === 'Enter' && e.target && e.target.getAttribute && e.target.getAttribute('data-act') === 'kpi-eq'){ e.preventDefault(); var keq2 = e.target.getAttribute('data-eq') || e.target.getAttribute('data-uid'); if(keq2 && getOne('eq', keq2)) openSheet('eq', keq2); return; }
     if(e.key === 'Escape' && state.exitAsk){ closeExitAsk(); return; }
     if(e.key === 'Escape' && state.sheet) closeSheet();
     if(e.key === 'Enter' && e.target && e.target.id){
