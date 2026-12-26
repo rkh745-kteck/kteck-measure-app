@@ -845,6 +845,25 @@
   .merge-opt b{display:block;font-size:14.5px;font-weight:800}
   .merge-opt small{display:block;font-size:11.5px;color:var(--text-2);font-weight:500}
 
+  /* ---------- v12: 뒤로가기 종료 확인 모달 ---------- */
+  body.exit-open{overflow:hidden}
+  #exitRoot{position:fixed;inset:0;z-index:85;pointer-events:none}
+  #exitRoot:empty{display:none}
+  .exit-scrim{position:absolute;inset:0;background:rgba(15,23,32,.5);pointer-events:auto;opacity:0;animation:fadeIn .18s ease forwards}
+  .exit-modal{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(calc(100% - 40px),360px);max-height:calc(100dvh - 40px);overflow-y:auto;
+    background:var(--bg);color:var(--text);border-radius:24px;
+    padding:24px 20px 18px;pointer-events:auto;
+    box-shadow:0 24px 64px rgba(0,0,0,.32);
+    animation:exitPop .2s ease both;
+  }
+  @keyframes exitPop{from{transform:translate(-50%,-46%);opacity:.4}to{transform:translate(-50%,-50%);opacity:1}}
+  .exit-title{margin:0 0 8px;text-align:center;font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.35}
+  .exit-desc{margin:0 0 18px;text-align:center;font-size:13.5px;color:var(--text-2);line-height:1.55;font-weight:500}
+  .exit-btns{display:grid;gap:8px}
+  .exit-btns .btn{min-height:50px}
+
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -910,6 +929,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="sheetRoot"></div>
+<div id="exitRoot"></div>
 
 <script>
 /* =====================================================================
@@ -1262,6 +1282,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     sheet: null,
     eqTab: 'info',
     resetAsk: false,
+    exitAsk: false,
     role: supabaseEnabled() ? 'guest' : 'admin',
     previewRole: 'admin',
     demoPreview: false,
@@ -1417,7 +1438,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         type:'con', uid:x.c.uid,
         tag:'소모품 · 여유 D-' + x.st.d,
         title:x.c.name + ' 재발주',
-        sub:x.c.eqModel + ' · 교체 주기 ' + x.c.cycleDays + '일 · 다음 ' + dotDate(x.st.next)
+        sub:(conEqName(x.c) ? conEqName(x.c) + ' · ' : '') + '교체 주기 ' + x.c.cycleDays + '일 · 다음 ' + dotDate(x.st.next)
       });
     });
     cals.slice(0, 1).forEach(function(x){
@@ -1512,7 +1533,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   function pickLineTitle(p){
     if(p.type === 'cal') return p.item.eqModel + ' — ' + p.item.kind + ' 대행';
-    return p.item.eqModel + ' — ' + p.item.name + ' 교체';
+    return (conEqName(p.item) ? conEqName(p.item) + ' — ' : '') + p.item.name + ' 교체';
   }
   function pickLineWithDue(p){
     var due = p.type === 'cal' ? ('만료일 ' + p.item.dueDate) : ('다음 교체 ' + (p.st.next || p.item.lastDate));
@@ -1557,7 +1578,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var devs = {};
     var cons = 0, cals = 0;
     picks.forEach(function(p){
-      devs[p.item.eqModel] = 1;
+      if(conEqName(p.item)) devs[p.item.eqModel] = 1;
       if(p.type === 'con') cons++; else cals++;
     });
     return '총 ' + picks.length + '건 · 대상 장비 ' + Object.keys(devs).length + '대 · 소모품 ' + cons + '건 · 정도검사·교정 ' + cals + '건';
@@ -1887,6 +1908,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   /* =====================================================================
      9. 렌더링 — 소모품
      ===================================================================== */
+  /* v12 — 장비 없이 등록된 소모품: 장비명('-')은 표시에서 생략 */
+  function conEqName(c){ var m = c && c.eqModel; return (m && m !== '-') ? m : ''; }
+
   function viewCon(){
     var all = getCons().filter(inCo).sort(byOrd);
     var counts = { all:all.length, urgent:0, ok:0, unknown:0 };
@@ -1906,7 +1930,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     });
     var h = '<div class="page-head ph-col">' +
       '<div class="ph-top"><h2 class="page-title">소모품 <span class="ttl-cnt">' + all.length + '건</span></h2>' +
-      '<button type="button" class="btn btn-sm btn-primary" data-act="open-con-add" id="btnConAddTop">+ 소모품 추가</button></div>' +
+      '<button type="button" class="btn btn-sm btn-primary" data-act="open-con-add" data-noeq="1" id="btnConAddTop">+ 소모품 추가</button></div>' +
       '<p class="page-desc"><b>임박 = 기한 지남 + 30일 이내</b> · 교체 주기와 지난 교체일로 다음 교체 시점을 계산합니다.</p></div>';
     h += '<div class="chips" role="group" aria-label="소모품 필터">' +
       chip('filter-con', 'all', '전체 ' + counts.all, f === 'all') +
@@ -1924,7 +1948,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       var cls = pctCls(st.key);
       h += '<div class="card" data-uid="' + esc(c.uid) + '" data-urgent="' + (isUrgentSt(st) ? '1' : '0') + '">';
       h += '  <div class="card-top"><div><div class="card-title">' + esc(c.name) + '</div>' +
-        '<div class="card-sub">' + esc(c.eqModel) + ' · 품번 ' + esc(c.partNo || '-') + (c.qty ? ' · 수량 ' + esc(c.qty) : '') + (c.vendor ? ' · ' + esc(c.vendor) : '') + '</div></div>' +
+        '<div class="card-sub">' + (conEqName(c) ? esc(conEqName(c)) + ' · ' : '') + '품번 ' + esc(c.partNo || '-') + (c.qty ? ' · 수량 ' + esc(c.qty) : '') + (c.vendor ? ' · ' + esc(c.vendor) : '') + '</div></div>' +
         '<div class="card-badges">' + conBadge(st) + verBadge(c.verification) + delReqBadge(c) + '</div></div>';
       if(st.key !== 'unknown'){
         var pctTxt = pctText(st.pct);
@@ -2032,7 +2056,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       title = p.item.eqModel + ' — ' + p.item.kind;
       sub = p.item.serial + ' · 만료일 ' + p.item.dueDate + ' · ' + calStateText(p.st);
     } else {
-      title = p.item.eqModel + ' — ' + p.item.name;
+      title = (conEqName(p.item) ? conEqName(p.item) + ' — ' : '') + p.item.name;
       sub = '소모품 · 품번 ' + (p.item.partNo || '-') + ' · ' + (p.st.next ? ((p.st.key === 'over' ? '교체 기준일 ' : '다음 교체 ') + p.st.next) : ('기준일 ' + p.item.lastDate)) + ' · ' + conStateText(p.st);
     }
     return '<button type="button" class="pick-row" data-act="pick" data-uid="' + esc(p.uid) + '" data-type="' + p.type + '" role="checkbox" aria-checked="' + on + '">' +
@@ -2271,7 +2295,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
           h += '<div class="act-row" data-uid="' + esc(x.uid) + '">' +
             '<div class="act-top"><div><span class="act-type">소모품 · ' + esc(coShort(x.item.company)) + '</span>' +
             '<span class="act-title">' + esc(x.item.name) + '</span>' +
-            '<span class="act-sub">' + esc(x.item.eqModel) + ' · ' + (x.st.key === 'over' ? '교체 기준일 ' : '다음 교체 ') + esc(x.next) + '</span></div>' + conBadge(x.st) + '</div>' +
+            '<span class="act-sub">' + (conEqName(x.item) ? esc(conEqName(x.item)) + ' · ' : '') + (x.st.key === 'over' ? '교체 기준일 ' : '다음 교체 ') + esc(x.next) + '</span></div>' + conBadge(x.st) + '</div>' +
             '<div class="act-btns">' + pickBtnHtml(x.uid, 'btn-md') +
             (isCustomer() ? '' : '<button type="button" class="btn btn-md btn-primary" data-act="con-done" data-id="' + esc(x.uid) + '">교체 완료</button>') + '</div></div>';
         } else {
@@ -2595,7 +2619,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     return sheetShell(h, 'full', '수리 추가');
   }
 
-  function sheetConAdd(eqUid){
+  function sheetConAdd(eqUid, noEq){
+    noEq = !!noEq && !eqUid;   /* v12: 소모품 탭에서 연 경우 — 장비 선택 칸 없이 저장 */
     var fromEq = !!eqUid;
     var eqs = getEqs().filter(inCo).sort(byOrd);
     var e = fromEq ? getOne('eq', eqUid) : null;
@@ -2604,18 +2629,30 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       ? '<button type="button" class="xbtn" data-act="eq-back" data-eq="' + esc(eqUid) + '" aria-label="장비 상세로">' + IC.back + '</button>'
       : '<button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>';
     var h = '<div class="full-head">' + headBtn +
-      '<h2>소모품 추가</h2><span class="full-count">' + (e ? esc(e.model) : '대상 장비 선택') + '</span></div>';
+      '<h2>소모품 추가</h2>' + (noEq ? '' : '<span class="full-count">' + (e ? esc(e.model) : '대상 장비 선택') + '</span>') + '</div>';
     var desc = (isCustomer() ? '고객님이 입력한 소모품은 «고객 입력 · 미확인»으로 저장되고, 케이텍 관리자가 확인합니다.' : '교체 주기를 입력하면 다음 교체 예정일이 자동으로 계산됩니다.');
-    if(!eqs.length){
+    if(!noEq && !eqs.length){
       h += '<div class="sheet-body"><p class="sheet-desc">' + desc + '</p>' +
         '<div class="empty"><div class="empty-ic">' + IC.emptyOk + '</div><b>먼저 장비를 등록해 주세요</b>' +
         '<small>소모품은 대상 장비를 골라 저장해요. 장비를 먼저 등록하면 바로 기록할 수 있어요.</small>' +
         '<button type="button" class="btn btn-md btn-primary" style="margin-top:14px" data-act="quick" data-q="add" id="btnConGoAddEq">장비 등록하러 가기</button></div></div>';
       return sheetShell(h, 'full', '소모품 추가');
     }
+    /* v12 — 소모품 탭에서 장비 없이 저장할 때: 관리자·전체 통합이면 소속 고객사만 고른다 */
+    var coField = '';
+    if(noEq && !isCustomer() && (state.company === 'all' || !COMPANIES[state.company])){
+      var codes = Object.keys(COMPANIES).filter(function(c){ return c !== 'all'; });
+      if(codes.length > 1){
+        coField = '<label class="field"><span>고객사 *</span><select id="cCo" aria-label="고객사 선택">' +
+          '<option value="">고객사를 선택하세요</option>' +
+          codes.map(function(c){ return '<option value="' + esc(c) + '">' + esc(COMPANIES[c] || c) + '</option>'; }).join('') +
+          '</select></label>';
+      }
+    }
     h += '<div class="sheet-body"><p class="sheet-desc">' + desc + '</p>' +
       '<form class="form" id="conAddForm" autocomplete="off">' +
-      eqPickFieldHtml('cEq', eqUid || '') +
+      coField +
+      (noEq ? '' : eqPickFieldHtml('cEq', eqUid || '')) +
       '<label class="field"><span>품목명 *</span><input id="cName" type="text" placeholder="예: 테들러백 10L(PVF)"></label>' +
       '<label class="field"><span>교체일 *</span><input id="cDate" type="date" value="' + T0 + '"></label>' +
       '<label class="field"><span>규격/모델</span><input id="cSpec" type="text" placeholder="예: TB-10L"></label>' +
@@ -2789,7 +2826,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(sh.kind === 'eq') html = sheetEq(sh.arg);
     else if(sh.kind === 'add') html = sheetAdd();
     else if(sh.kind === 'repairAdd') html = sheetRepairAdd(sh.arg);
-    else if(sh.kind === 'conAdd') html = sheetConAdd(sh.arg);
+    else if(sh.kind === 'conAdd') html = sheetConAdd(sh.arg, !!sh.noEq);
     else if(sh.kind === 'quotes') html = sheetQuotes();
     else if(sh.kind === 'eqmerge') html = sheetEqMerge(sh.arg);
     else if(sh.kind === 'pwchg') html = sheetPwChange();
@@ -3311,17 +3348,33 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     showToast('수리이력을 저장했어요' + (isCustomer() ? ' — «고객 입력 · 미확인»으로 표시됩니다' : ''));
   }
 
-  /* v7 — 소모품 추가(교체일·주기 → 다음 교체 예정일 자동 계산) */
+  /* v7 — 소모품 추가(교체일·주기 → 다음 교체 예정일 자동 계산)
+     v12 — 소모품 탭에서 연 경우(noEq): 대상 장비 없이 고객사 기준으로 저장 */
   function submitConLog(eqUid){
-    var fromEq = eqUid || '';
+    var sh = (state.sheet && state.sheet.kind === 'conAdd') ? state.sheet : {};
+    var noEq = !!sh.noEq && !eqUid;
     var pick = $('cEq');
-    if(pick) eqUid = pick.value || '';
-    if(!eqUid){ showToast('대상 장비를 선택해 주세요'); if(pick) pick.focus(); return; }
-    var e = getOne('eq', eqUid); if(!e) return;
+    if(!noEq && pick) eqUid = pick.value || '';
+    if(!noEq && !eqUid){ showToast('대상 장비를 선택해 주세요'); if(pick) pick.focus(); return; }
+    var e = eqUid ? getOne('eq', eqUid) : null;
+    if(!noEq && !e) return;
+    var fromEq = eqUid || '';
     var name = (val('cName') || '').trim();
     var replacedAt = val('cDate') || '';
     if(!name){ showToast('품목명을 꼭 입력해 주세요'); var el = $('cName'); if(el) el.focus(); return; }
     if(!replacedAt){ showToast('교체일을 입력해 주세요'); return; }
+    /* v12 — 장비 없이 저장할 때의 소속 고객사 */
+    var coCode = '';
+    if(noEq){
+      if(isCustomer()) coCode = state.company;
+      else if(state.company !== 'all' && COMPANIES[state.company]) coCode = state.company;
+      else {
+        var selCo = $('cCo');
+        var coCodes = Object.keys(COMPANIES).filter(function(c){ return c !== 'all'; });
+        coCode = selCo ? (selCo.value || '') : (coCodes.length === 1 ? coCodes[0] : '');
+        if(!coCode){ showToast('고객사를 선택해 주세요'); if(selCo) selCo.focus(); return; }
+      }
+    }
     var qtyRaw = (val('cQty') || '').trim();
     var qtyVal = qtyRaw === '' ? null : Math.max(0, parseInt(qtyRaw, 10) || 0);
     var cycRaw = (val('cCycleVal') || '').trim();
@@ -3338,7 +3391,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     };
     if(DB.active){
       showToast('소모품 저장 중…');
-      Cloud.addConsumableLog(e, it).then(function(){
+      Cloud.addConsumableLog(noEq ? null : e, it, noEq ? coCode : (e && e.company)).then(function(){
         return cloudReload();
       }).then(function(){
         state.sheet = fromEq ? { kind:'eq', arg: eqUid } : null;
@@ -3350,16 +3403,20 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       });
       return;
     }
+    var company = e ? e.company : coCode;
+    var eqModel = e ? e.model : '-';
     var logUid = 'conl_' + Date.now();
     var cycleDays = (nextDue && replacedAt) ? Math.round((new Date(nextDue + 'T00:00:00') - new Date(replacedAt + 'T00:00:00')) / 86400000) : 0;
     var existing = getCons().filter(function(c){
-      if(c.eqId) return c.eqId === eqUid && String(c.name).toLowerCase() === name.toLowerCase();
-      return c.company === e.company && c.eqModel === e.model && String(c.name).toLowerCase() === name.toLowerCase();
+      if(String(c.name).toLowerCase() !== name.toLowerCase()) return false;
+      if(eqUid) return c.eqId ? c.eqId === eqUid : (c.company === company && c.eqModel === eqModel);
+      return !c.eqId && c.company === company && (!c.eqModel || c.eqModel === '-');
     })[0];
     var conUid;
     if(existing && (!existing.lastDate || replacedAt >= existing.lastDate)){
       var cc = getOne('con', existing.uid);
-      cc.eqId = eqUid; cc.partNo = it.spec || cc.partNo || '-'; cc.cycleDays = cycleDays;
+      if(eqUid) cc.eqId = eqUid;
+      cc.partNo = it.spec || cc.partNo || '-'; cc.cycleDays = cycleDays;
       cc.lastDate = replacedAt; cc.qty = (qtyVal === null ? '' : qtyVal);
       cc.vendor = it.vendor || cc.vendor || ''; cc.unitPrice = (priceVal === null ? null : priceVal);
       cc.note = it.note || cc.note || ''; cc.verification = isAdmin() ? 'verified' : 'pending';
@@ -3367,12 +3424,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       saveItem('con', cc); conUid = cc.uid;
     } else {
       conUid = 'con_' + Date.now();
-      saveItem('con', { uid: conUid, _o: Date.now(), company: e.company, eqModel: e.model, eqId: eqUid, name: name,
+      saveItem('con', { uid: conUid, _o: Date.now(), company: company, eqModel: eqModel, eqId: eqUid || null, name: name,
         partNo: it.spec || '-', lastDate: replacedAt, cycleDays: cycleDays, qty: (qtyVal === null ? '' : qtyVal),
         vendor: it.vendor, unitPrice: (priceVal === null ? null : priceVal), note: it.note,
         verification: isAdmin() ? 'verified' : 'pending', deleteRequestedAt: null, srcLog: logUid });
     }
-    saveItem('conlog', { uid: logUid, _o: Date.now(), company: e.company, eqId: eqUid, consumableId: conUid,
+    saveItem('conlog', { uid: logUid, _o: Date.now(), company: company, eqId: eqUid || null, consumableId: conUid,
       itemName: name, specModel: it.spec, quantity: qtyVal, replacedAt: replacedAt, cycleValue: it.cycleValue, cycleUnit: cycleUnit,
       cycleDays: cycleDays, nextDue: nextDue, vendor: it.vendor, unitPrice: priceVal, note: it.note,
       verification: isAdmin() ? 'verified' : 'pending', deleteRequestedAt: null, createdAt: T0 + 'T' + nowTime() });
@@ -3829,9 +3886,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       var r = await SB.client.from('repair_logs').delete().eq('id', id);
       if(r.error) throw r.error;
     },
-    addConsumableLog: async function(eq, it){
+    addConsumableLog: async function(eq, it, companyId){
       var r = await SB.client.from('consumable_logs').insert({
-        company_id: eq.company, equipment_id: eq.uid, item_name: it.name, spec_model: it.spec || null,
+        company_id: companyId || eq.company, equipment_id: eq ? eq.uid : null, item_name: it.name, spec_model: it.spec || null,
         quantity: (it.qty === undefined ? null : it.qty), replaced_at: it.replacedAt,
         cycle_value: (it.cycleValue === undefined ? null : it.cycleValue), cycle_unit: it.cycleUnit,
         vendor: it.vendor || null, unit_price: (it.price === undefined ? null : it.price), note: it.note || null,
@@ -4525,7 +4582,11 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'eq-tab'){ state.eqTab = t.getAttribute('data-v') || 'info'; renderSheet(); }
     else if(act === 'eq-back'){ state.eqTab = 'info'; state.sheet = { kind:'eq', arg:t.getAttribute('data-eq') }; renderSheet(); }
     else if(act === 'open-repair-add'){ state.sheet = { kind:'repairAdd', arg:t.getAttribute('data-id') || null }; renderSheet(); }
-    else if(act === 'open-con-add'){ state.sheet = { kind:'conAdd', arg:t.getAttribute('data-id') || null }; renderSheet(); }
+    else if(act === 'open-con-add'){
+      var noEqCon = t.getAttribute('data-noeq') === '1';
+      state.sheet = { kind:'conAdd', arg: noEqCon ? null : (t.getAttribute('data-id') || null), noEq: noEqCon };
+      renderSheet();
+    }
     else if(act === 'repair-submit'){ submitRepair(t.getAttribute('data-eq')); }
     else if(act === 'con-add-submit'){ submitConLog(t.getAttribute('data-eq')); }
     else if(act === 'eq-verify'){ doEqVerify(t.getAttribute('data-id'), 'verified'); }
@@ -4550,6 +4611,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'reset-cancel'){ state.resetAsk = false; renderSheet(); }
     else if(act === 'reset-do'){ resetDemo(); }
     else if(act === 'theme'){ setTheme(t.getAttribute('data-theme')); }
+    else if(act === 'exit-cancel'){ closeExitAsk(); }
+    else if(act === 'exit-confirm'){ doExitApp(); }
     else if(act === 'csv'){ exportCsv(); }
   }
 
@@ -4595,6 +4658,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function onKeydown(e){
+    if(e.key === 'Escape' && state.exitAsk){ closeExitAsk(); return; }
     if(e.key === 'Escape' && state.sheet) closeSheet();
     if(e.key === 'Enter' && e.target && e.target.id){
       var tid = e.target.id;
@@ -4612,9 +4676,104 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   document.addEventListener('submit', function(e){ e.preventDefault(); });
 
   /* =====================================================================
+     16-B. v12 — 뒤로가기 종료 확인 가드 (커스텀 모달 · window.confirm 미사용)
+     · 가드 엔트리 1개만 유지(pushState) → 뒤로가기(popstate)를 잡아
+       ① 열린 시트·드로어가 있으면 그것만 닫고  ② 메인 화면이면 종료 확인 모달을 띄운다.
+     ===================================================================== */
+  var exitGuard = { armed: false, allowExit: false, timer1: null, timer2: null, timer3: null };
+
+  function renderExitAsk(){
+    var root = $('exitRoot');
+    if(!root) return;
+    if(!state.exitAsk){
+      root.innerHTML = '';
+      document.body.classList.remove('exit-open');
+      return;
+    }
+    document.body.classList.add('exit-open');
+    root.innerHTML = '<div class="scrim exit-scrim" data-act="exit-cancel"></div>' +
+      '<div class="exit-modal" role="alertdialog" aria-modal="true" aria-labelledby="exitAskTitle" aria-describedby="exitAskDesc">' +
+      '<div class="login-logo" aria-hidden="true">K</div>' +
+      '<h2 class="exit-title" id="exitAskTitle">측정종합관리 앱을 종료할까요?</h2>' +
+      '<p class="exit-desc" id="exitAskDesc">«계속 쓰기»를 누르면 지금 보던 화면 그대로 이어서 사용할 수 있어요.</p>' +
+      '<div class="exit-btns">' +
+      '<button type="button" class="btn btn-lg btn-primary" data-act="exit-cancel" id="btnExitStay">계속 쓰기</button>' +
+      '<button type="button" class="btn btn-lg btn-ghost" data-act="exit-confirm" id="btnExitQuit">종료</button>' +
+      '</div></div>';
+    var stay = $('btnExitStay');
+    if(stay) try{ stay.focus({ preventScroll: true }); }catch(e){}
+  }
+  function openExitAsk(){
+    if(state.exitAsk) return;
+    state.exitAsk = true;
+    renderExitAsk();
+  }
+  function closeExitAsk(){
+    if(!state.exitAsk) return;
+    state.exitAsk = false;
+    renderExitAsk();
+  }
+
+  /* 가드 엔트리 1개 유지 — 중복 누적 방지 */
+  function armExitGuard(){
+    if(exitGuard.allowExit || exitGuard.armed) return;
+    try{ history.pushState({ kteckGuard: true }, ''); }catch(e){ return; }
+    exitGuard.armed = true;
+  }
+  function bootExitGuard(){
+    try{ if(history.state && history.state.kteckGuard){ exitGuard.armed = true; return; } }catch(e){}
+    armExitGuard();
+  }
+  function rearmExitGuard(){
+    exitGuard.armed = false;
+    armExitGuard();
+  }
+
+  /* «종료» — 가드 해제 후 history.back() 2단계(가드 엔트리 → 앱 엔트리 → 이전 화면/앱 밖) →
+     그래도 안 닫히면 window.close() 시도 후 안내 토스트(가드는 다음 터치 때 다시 무장) */
+  function doExitApp(){
+    exitGuard.allowExit = true;
+    state.exitAsk = false;
+    renderExitAsk();
+    clearTimeout(exitGuard.timer1); clearTimeout(exitGuard.timer2); clearTimeout(exitGuard.timer3);
+    try{ history.back(); }catch(e){}
+    exitGuard.timer1 = setTimeout(function(){
+      try{ history.back(); }catch(e){}
+      exitGuard.timer2 = setTimeout(function(){
+        try{ window.close(); }catch(e){}
+        exitGuard.timer3 = setTimeout(function(){
+          if(document.hidden) return;
+          showToast('휴대폰의 홈 버튼이나 창 닫기를 눌러 주세요');
+        }, 350);
+      }, 250);
+    }, 150);
+  }
+
+  function onExitGuardPopState(){
+    exitGuard.armed = false;                 /* 가드 엔트리가 소비됨 */
+    if(exitGuard.allowExit) return;           /* «종료» 뒤의 뒤로가기는 그대로 통과 */
+    if(state.exitAsk){ closeExitAsk(); rearmExitGuard(); return; }   /* 확인 모달에서 뒤로가기 = 계속 쓰기 */
+    if(state.sheet){ closeSheet(); rearmExitGuard(); return; }       /* 열린 시트·드로어만 먼저 닫기 */
+    if(state.role === 'guest' && authView === 'forgot'){ authView = 'login'; renderLogin('form'); rearmExitGuard(); return; }
+    openExitAsk();
+    rearmExitGuard();
+  }
+  window.addEventListener('popstate', onExitGuardPopState);
+
+  /* 첫 사용자 제스처 때 한 번 더 확실히 무장(제스처 없는 pushState 엔트리를 브라우저가 건너뛰는 경우 대비) */
+  function armExitGuardOnGesture(){
+    if(exitGuard.allowExit){ exitGuard.allowExit = false; exitGuard.armed = false; }  /* «종료» 뒤에도 앱을 계속 쓰면 다시 무장 */
+    if(!exitGuard.armed) armExitGuard();
+  }
+  if(window.PointerEvent) document.addEventListener('pointerdown', armExitGuardOnGesture, true);
+  document.addEventListener('touchstart', armExitGuardOnGesture, { passive: true, capture: true });
+  document.addEventListener('keydown', armExitGuardOnGesture, true);
+
+  /* =====================================================================
      17. 시작
      ===================================================================== */
   applyTheme();
+  bootExitGuard();
   if(supabaseEnabled()){
     document.body.classList.add('sb-login');
     cloudBoot();
