@@ -5717,7 +5717,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doRecoveryCancel(){
-    try{ if(SB.client) await SB.client.auth.signOut(); }catch(e){}
+    /* v16 — 비밀번호 재설정 취소도 이 브라우저의 복구 세션만 정리 (다른 기기 로그인은 유지) */
+    try{ if(SB.client) await SB.client.auth.signOut({ scope: 'local' }); }catch(e){}
     SB.user = null; SB.profile = null;
     pendingRecovery = false;
     authView = 'login';
@@ -5760,7 +5761,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doLogout(){
-    try{ if(SB.client) await SB.client.auth.signOut(); }catch(e){}
+    /* v16 — 내 기기만 로그아웃: Supabase 기본값(global)은 이 계정의 다른 기기 세션까지 폐기하므로
+       scope:'local' 로 이 브라우저에 저장된 세션만 지운다. (한 계정을 여러 명이 같이 쓰는 경우 다른 기기 유지) */
+    try{ if(SB.client) await SB.client.auth.signOut({ scope: 'local' }); }catch(e){}
     SB.user = null; SB.profile = null;
     DB.active = false; DB.eqs = []; DB.cons = []; DB.cals = []; DB.logs = []; DB.repairs = []; DB.conLogs = []; DB.calRecords = []; DB.quoteRequests = []; DB.photoUrls = {};
     state.role = 'guest'; state.sheet = null; state.resetAsk = false; state.demoPreview = false;
