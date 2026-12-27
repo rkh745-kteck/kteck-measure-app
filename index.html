@@ -5462,8 +5462,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         '<option value="verified"' + (e.verification === 'verified' ? ' selected' : '') + '>확인됨</option>' +
         '<option value="pending"' + (e.verification === 'pending' ? ' selected' : '') + '>고객 입력 · 미확인</option>' +
         '<option value="rejected"' + (e.verification === 'rejected' ? ' selected' : '') + '>반려됨</option></select></label>' +
-        '<label class="field"><span>최근 교정일</span><input id="eCertDate" type="date" value="' + esc(e.lastCert || '') + '"></label>' +
-        '<label class="field"><span>정도검사 만료일</span><input id="eNextCert" type="date" value="' + esc(e._nextCert || '') + '"></label>' +
+        '<label class="field"><span>최근 교정일</span><input id="eCertDate" type="date" value="' + esc(e.lastCert || (cal && cal.lastDate) || '') + '"></label>' +
+        '<label class="field"><span>정도검사 만료일</span><input id="eNextCert" type="date" value="' + esc(e._nextCert || (cal && cal.dueDate) || '') + '"></label>' +
         '<p class="field-note">정도검사·교정 기록이 있는 장비는 «정도검사» 탭의 최신 기록이 기준이에요. 여기 날짜는 장비 기본 정보(cert_date · next_cert_date)에 저장됩니다.</p>';
     } else {
       h += '<div class="detail-cap">잠긴 항목 · 관리자만 수정</div>' +
