@@ -1008,6 +1008,111 @@
   .eq-cert-row:active{background:var(--card-2)}
   .eq-cert-row .chev{width:18px;height:18px;flex:none;color:var(--text-3)}
 
+  /* ---------- v18: 내보내기 시트(엑셀 · A4 인쇄 · CSV 3형식) ---------- */
+  .export-lead{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 10px}
+  .export-lead small{display:block;font-size:11px;font-weight:700;color:var(--text-2)}
+  .export-lead b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;margin-top:1px}
+  .export-lead > span{font-size:11.5px;font-weight:700;color:var(--text-2);text-align:right;line-height:1.55;flex:none}
+  .export-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:13px 12px 13px 14px;margin-top:8px;font-family:inherit;color:var(--text);min-height:66px}
+  .export-opt:active{background:var(--card-2)}
+  .export-opt.reco{background:var(--ok-bg);box-shadow:inset 0 0 0 1.5px var(--teal)}
+  .export-opt .chev{flex:none;color:var(--text-3)}
+  .export-ic{flex:none;width:42px;height:42px;border-radius:13px;background:var(--bg);display:grid;place-items:center;color:var(--text)}
+  .export-opt.reco .export-ic{background:var(--text);color:var(--bg)}
+  .export-ic svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .export-tx{flex:1;min-width:0}
+  .export-tx b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .export-tx b em{font-style:normal;font-weight:800;color:var(--text-2);font-size:12px}
+  .export-tx small{display:block;font-size:11.5px;font-weight:600;color:var(--text-2);margin-top:2px;line-height:1.45}
+  .export-pill{display:inline-block;margin-left:5px;padding:2px 7px;border-radius:99px;background:var(--text);color:var(--bg);font-size:10.5px;font-weight:800;vertical-align:1px}
+
+  /* ---------- v18: A4 PDF / 인쇄용 장비관리대장 (화면 미리보기) ---------- */
+  #printRoot{display:none}
+  #printRoot.open{display:block}
+  body.print-open{overflow:hidden}
+  .print-overlay{position:fixed;inset:0;z-index:88;background:#E7E9ED;display:flex;flex-direction:column}
+  .print-bar{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;padding-top:calc(9px + env(safe-area-inset-top));background:#FFFFFF;border-bottom:1px solid #DCE0E6}
+  .print-bar-t{flex:1;min-width:0;text-align:center;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#191F28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .print-bar .btn{flex:none}
+  .print-stage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 30px}
+  .print-hint{max-width:1040px;margin:0 auto 8px;font-size:11px;font-weight:600;color:#4E5968;text-align:center;line-height:1.5}
+  .print-hint .ph-mob{display:none}
+  @media (max-width:700px){ .print-hint .ph-mob{display:inline} }
+  .print-sheet{width:100%;min-width:780px;max-width:1040px;margin:0 auto;background:#fff;color:#111;border-radius:8px;box-shadow:0 8px 26px rgba(16,24,40,.16);padding:26px 26px 20px;font-size:11.5px;line-height:1.45;font-weight:500}
+  .pr-head{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2.5px solid #111}
+  .pr-brand{flex:none;display:flex;align-items:center;gap:10px}
+  .pr-logo{flex:none;width:52px;height:52px;border-radius:12px;overflow:hidden;background:#0E0E10}
+  .pr-logo img{display:block;width:100%;height:100%;object-fit:cover}
+  .pr-brand-t b{display:block;font-size:15px;font-weight:900;letter-spacing:.02em;line-height:1.1}
+  .pr-brand-t small{display:block;font-size:9.5px;font-weight:700;color:#5F5D55;margin-top:2px;white-space:nowrap}
+  .pr-title-wrap{flex:1;min-width:0;text-align:right}
+  .pr-title{margin:0;font-size:21px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+  .pr-sub{margin:4px 0 0;font-size:11px;font-weight:600;color:#45433C}
+  .pr-sub b{color:#111;font-weight:800}
+  .pr-dot{margin:0 6px;color:#B8B5AA}
+  .pr-kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .pr-kpi-item{background:#F5F4EF;border-radius:8px;padding:8px 10px}
+  .pr-kpi-item small{display:block;font-size:9.5px;font-weight:700;color:#5F5D55;white-space:nowrap}
+  .pr-kpi-item b{display:block;font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+  .pr-kpi-item b em{font-style:normal;font-size:10px;font-weight:800;margin-left:2px;color:#5F5D55}
+  .pr-kpi-item.warn{background:#FFF4D1}
+  .pr-kpi-item.warn b{color:#7A4F00}
+  .pr-kpi-item.bad{background:#FCE8E6}
+  .pr-kpi-item.bad b{color:#B3261E}
+  .pr-note{margin:8px 2px 0;font-size:9.5px;font-weight:600;color:#5F5D55}
+  .pr-sec{margin-top:16px}
+  .pr-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 6px;padding-bottom:4px;border-bottom:1.5px solid #111}
+  .pr-sec-h h2{margin:0;font-size:13.5px;font-weight:900;letter-spacing:-.02em}
+  .pr-sec-h span{font-size:10px;font-weight:700;color:#5F5D55}
+  .pr-table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .pr-table th{background:#FFF1A8;color:#111;font-size:9.5px;font-weight:800;text-align:left;padding:5px 5px;border:1px solid #B8B5AA;line-height:1.3;word-break:keep-all}
+  .pr-table td{font-size:9.5px;padding:4px 5px;border:1px solid #CFCCC2;vertical-align:top;line-height:1.38;word-break:break-word;overflow-wrap:anywhere}
+  .pr-table tbody tr:nth-child(even) td{background:#FBFAF6}
+  .pr-table td.pr-bad{color:#B3261E;font-weight:800}
+  .pr-table td.pr-warn{color:#7A4F00;font-weight:800}
+  .pr-table td.pr-ok{color:#0A5F50;font-weight:700}
+  .pr-table td.pr-mut{color:#5F5D55}
+  .pr-empty{background:#F5F4EF;border-radius:8px;padding:12px;font-size:10.5px;font-weight:600;color:#5F5D55;text-align:center}
+  .pr-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:9px;border-top:1.5px solid #111;font-size:10px;font-weight:600;color:#45433C}
+  .pr-foot b{color:#111;font-weight:900}
+  .pr-foot-sub{margin:4px 0 0;font-size:9px;color:#6B6860;text-align:right}
+
+  @page{size:A4 landscape;margin:9mm 8mm 10mm}
+  @media print{
+    html,body{background:#fff !important}
+    body.print-open > *:not(#printRoot){display:none !important}
+    body.print-open{overflow:visible !important}
+    #printRoot{display:block !important}
+    #printRoot .print-overlay{position:static !important;inset:auto !important;background:#fff !important;display:block !important;height:auto !important}
+    #printRoot .print-bar,#printRoot .print-hint{display:none !important}
+    #printRoot .print-stage{overflow:visible !important;padding:0 !important;display:block !important}
+    #printRoot .print-sheet{width:auto !important;min-width:0 !important;max-width:none !important;margin:0 !important;padding:0 !important;border-radius:0 !important;box-shadow:none !important;font-size:8.2pt !important;line-height:1.4 !important;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+    #printRoot .pr-head{padding-bottom:2.4mm;border-bottom-width:0.6mm;gap:4mm}
+    #printRoot .pr-brand{gap:2.6mm}
+    #printRoot .pr-logo{width:13mm;height:13mm;border-radius:2.6mm}
+    #printRoot .pr-brand-t b{font-size:12pt}
+    #printRoot .pr-brand-t small{font-size:7pt}
+    #printRoot .pr-title{font-size:17pt}
+    #printRoot .pr-sub{font-size:8.4pt;margin-top:1.2mm}
+    #printRoot .pr-kpi{gap:2mm;margin:2.6mm 0 0}
+    #printRoot .pr-kpi-item{padding:1.6mm 2.4mm;border-radius:1.6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #printRoot .pr-kpi-item small{font-size:7.2pt}
+    #printRoot .pr-kpi-item b{font-size:13pt}
+    #printRoot .pr-kpi-item b em{font-size:7.4pt}
+    #printRoot .pr-note{font-size:7.2pt;margin-top:1.6mm}
+    #printRoot .pr-sec{margin-top:3.6mm}
+    #printRoot .pr-sec-h{margin-bottom:1.4mm;padding-bottom:1mm;border-bottom-width:0.4mm;break-after:avoid;page-break-after:avoid}
+    #printRoot .pr-sec-h h2{font-size:10pt}
+    #printRoot .pr-sec-h span{font-size:7.4pt}
+    #printRoot .pr-table thead{display:table-header-group}
+    #printRoot .pr-table tr{break-inside:avoid;page-break-inside:avoid}
+    #printRoot .pr-table th{font-size:7pt;padding:1.1mm 1.2mm;border-width:0.25mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #printRoot .pr-table td{font-size:7.2pt;padding:1mm 1.2mm;border-width:0.25mm;line-height:1.35}
+    #printRoot .pr-table tbody tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #printRoot .pr-foot{break-inside:avoid;page-break-inside:avoid;margin-top:4mm;padding-top:1.8mm;border-top-width:0.4mm;font-size:7.4pt}
+    #printRoot .pr-foot-sub{font-size:6.8pt}
+  }
+
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -1077,6 +1182,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="sheetRoot"></div>
 <div id="exitRoot"></div>
+<div id="printRoot"></div>
 
 <script>
 /* =====================================================================
@@ -1292,6 +1398,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     qConAdd: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 4.3l6.6 3.7v7.5l-6.6 3.9-6.6-3.9V8z"/><path d="M4 8l6.6 4 6.6-4M10.6 12v7.4"/><path d="M19 3v5M16.5 5.5h5"/></svg>',
     qRepair: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/><path d="M18.6 15.2v5M16.1 17.7h5"/></svg>',
     csv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5M8 11l4 4 4-4M5 19.5h14"/></svg>',
+    xls: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/></svg>',
+    printer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4.5h10V8"/><rect x="4" y="8" width="16" height="8.5" rx="2"/><path d="M7 13.5h10V20H7z"/></svg>',
     key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.6 12.4L19 4M15.5 7.5l2.5 2.5M13 10l2 2"/></svg>',
     chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6c-4.7 0-8.4 2.9-8.4 6.6 0 2.1 1.2 4 3.1 5.2L6 19.9l3.5-1.9c.8.2 1.6.3 2.5.3 4.7 0 8.4-2.9 8.4-6.6S16.7 4.6 12 4.6z"/></svg>'
   };
@@ -2241,7 +2349,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var h = '<div class="page-head"><div><h2 class="page-title">장비 <span class="ttl-cnt" id="eqCount">' + esc(eqCountText(all.length, shown.length, q)) + '</span></h2>' +
       '<p class="page-desc">' + esc(activeCoText()) + ' 기준 · 장비를 누르면 상세가 열립니다.</p></div></div>' +
       '<div class="head-actions">' +
-      '<button type="button" class="btn btn-md btn-soft" data-act="csv" id="btnCsv">' + IC.csv + ' CSV 내보내기</button>' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="export-open" id="btnExport">' + IC.csv + ' 내보내기</button>' +
       '<button type="button" class="btn btn-md btn-primary" data-act="quick" data-q="add" id="btnAddEq">' + (isCustomer() ? '+ 내 장비 등록' : '+ 장비등록') + '</button>' +
       '</div>';
     if(!all.length){
@@ -2768,7 +2876,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(!isCustomer()) h += '<button type="button" class="drawer-item" data-act="quotes-open">' + IC.doc + '<span>받은 견적 요청' + (getQuotes().length ? ' (' + getQuotes().length + ')' : '') + '</span></button>';
     h += '<button type="button" class="drawer-item" data-act="log-view">' + IC.qLog + '<span>교체·갱신 기록</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="certs">' + IC.qCert + '<span>성적서함' + (isDemo() ? ' (샘플)' : '') + '</span></button>';
-    h += '<button type="button" class="drawer-item" data-act="csv">' + IC.csv + '<span>장비대장 CSV 내보내기</span></button>';
+    h += '<button type="button" class="drawer-item" data-act="export-open" id="menuExport">' + IC.csv + '<span>장비관리대장 내보내기</span></button>';
     if(supabaseEnabled() && state.demoPreview) h += '<button type="button" class="drawer-item" data-act="back-login">' + IC.x + '<span>로그인 화면으로</span></button>';
     h += '</div>';
     /* v6.2 — 카카오톡 문의 (고객·관리자·시연 미리보기 모두 접근 가능) */
@@ -4126,6 +4234,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(sh.kind === 'quotes') html = sheetQuotes();
     else if(sh.kind === 'eqmerge') html = sheetEqMerge(sh.arg);
     else if(sh.kind === 'pwchg') html = sheetPwChange();
+    else if(sh.kind === 'export') html = sheetExport();
     root.innerHTML = html;
     var sb = root.querySelector('.sheet-body');
     if(sb && keepScroll) sb.scrollTop = keepScroll;
@@ -4563,6 +4672,634 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     }catch(e){
       showToast('CSV 파일을 만들 수 없어요');
     }
+  }
+
+  /* =====================================================================
+     v18 — 장비관리대장 내보내기
+       ① 엑셀(.xlsx) 4시트 — 외부 CDN/라이브러리 없이 ZIP(Store)+OOXML 직접 생성
+       ② A4 PDF / 인쇄용 장비관리대장 — 미리보기(#printRoot) → window.print()
+       ③ CSV — 기존 exportCsv() 그대로
+     ===================================================================== */
+  var XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+  function exportTargetLabel(){
+    return state.company === 'all' ? '전체 통합' : (COMPANIES[state.company] || '고객사 미지정');
+  }
+  function exportTargetFile(){
+    var nm = state.company === 'all' ? '전체통합' : (COMPANIES[state.company] || '고객사');
+    nm = String(nm).replace(/[\s()\[\]{}]/g, '').replace(/[\\/:*?"<>|]/g, '');
+    return nm || '고객사';
+  }
+  function exportStamp(){ return T0.replace(/-/g, ''); }
+
+  function exportEqText(e){
+    if(!e) return '장비 미지정';
+    var s = e.model || '-';
+    if(e.serial && e.serial !== '-') s += ' · ' + e.serial;
+    return s;
+  }
+  function exportVerifyText(v){
+    if(v === 'pending') return '고객 입력 · 미확인';
+    if(v === 'rejected') return '반려됨';
+    return '확인됨';
+  }
+  function exportCalStatus(due){
+    if(!due) return { text:'미확인', cls:'' };
+    var st = calcCal({ dueDate: due });
+    return { text: calStateText(st), cls: st.key === 'expired' ? 'bad' : st.key === 'soon' ? 'warn' : st.key === 'ok' ? 'ok' : '' };
+  }
+  function exportConStatus(c){
+    var st = calcCon(c);
+    return { text: conStateText(st), cls: st.key === 'over' ? 'bad' : st.key === 'due' ? 'warn' : st.key === 'ok' ? 'ok' : '', st: st };
+  }
+  function exportDday(d){
+    if(d === null || d === undefined) return '';
+    return d < 0 ? 'D+' + (-d) : 'D-' + d;
+  }
+
+  /* 정도검사 시트 행 — 실DB: calibration_records 전체 이력(+장비 날짜만 있는 항목), 시연: 현재 기록 + _hist 이력 */
+  function exportCalRows(){
+    var out = [];
+    if(DB.active){
+      var currentUid = {};
+      DB.cals.forEach(function(c){ if(c._src === 'calrec') currentUid[c.uid] = true; });
+      DB.calRecords.forEach(function(r){
+        if(!inCo(r)) return;
+        var eq = r.eqId ? getOne('eq', r.eqId) : null;
+        out.push({
+          company: r.company, eqText: exportEqText(eq), kind: r.kind || '정도검사',
+          issued: r.issuedDate || '', due: r.validUntil || '', agency: (r.agency && r.agency !== '-') ? r.agency : '',
+          note: r.note || '', uid: r.uid, current: !!currentUid[r.uid], _sortDue: r.validUntil || ''
+        });
+      });
+      DB.cals.forEach(function(c){
+        if(c._src !== 'equipment' || !inCo(c)) return;
+        var eq2 = c._eq_id ? getOne('eq', c._eq_id) : null;
+        out.push({
+          company: c.company, eqText: exportEqText(eq2), kind: c.kind || '정도검사',
+          issued: c.lastDate || '', due: c.dueDate || '', agency: (c.agency && c.agency !== '-') ? c.agency : '',
+          note: c.note || '', uid: c.uid, current: true, _sortDue: c.dueDate || ''
+        });
+      });
+    } else {
+      getCals().filter(inCo).forEach(function(c){
+        var eqText = (c.eqModel || '-') + (c.serial && c.serial !== '-' ? ' · ' + c.serial : '');
+        out.push({
+          company: c.company, eqText: eqText, kind: c.kind || '정도검사',
+          issued: c.lastDate || '', due: c.dueDate || '', agency: (c.agency && c.agency !== '-') ? c.agency : '',
+          note: c.note || '', uid: c.uid, current: true, _sortDue: c.dueDate || ''
+        });
+        (c._hist || []).forEach(function(h){
+          out.push({
+            company: c.company, eqText: eqText, kind: h.kind || c.kind || '정도검사',
+            issued: h.lastDate || '', due: h.dueDate || '', agency: (h.agency && h.agency !== '-') ? h.agency : '',
+            note: h.note || '', uid: c.uid + '_hist', current: false, _sortDue: h.dueDate || ''
+          });
+        });
+      });
+    }
+    out.sort(function(a, b){
+      var ac = coShort(a.company), bc = coShort(b.company);
+      if(ac !== bc) return ac < bc ? -1 : 1;
+      if(a.eqText !== b.eqText) return a.eqText < b.eqText ? -1 : 1;
+      if(a._sortDue !== b._sortDue) return a._sortDue < b._sortDue ? 1 : -1;   /* 만료일 최신순 */
+      return a.current === b.current ? 0 : (a.current ? -1 : 1);
+    });
+    return out;
+  }
+
+  /* 현재 화면(선택된 고객사 · 관리자면 전체 통합) 기준 내보내기 데이터 — 화면과 같은 계산(calForEq/calcCal/calcCon) */
+  function exportModel(){
+    var eqs = getEqs().filter(inCo).slice().sort(function(a, b){
+      var ac = coShort(a.company), bc = coShort(b.company);
+      if(ac !== bc) return ac < bc ? -1 : 1;
+      var m = String(a.model || '').localeCompare(String(b.model || ''));
+      return m !== 0 ? m : ((a._o || 0) - (b._o || 0));
+    });
+    var cons = getCons().filter(inCo).slice().sort(function(a, b){
+      var ac = coShort(a.company), bc = coShort(b.company);
+      if(ac !== bc) return ac < bc ? -1 : 1;
+      var m = String(a.eqModel || '').localeCompare(String(b.eqModel || ''));
+      if(m !== 0) return m;
+      var n = String(a.name || '').localeCompare(String(b.name || ''));
+      return n !== 0 ? n : ((a._o || 0) - (b._o || 0));
+    });
+    var cals = exportCalRows();
+    var reps = getRepairs().filter(inCo).slice().sort(function(a, b){
+      var ac = coShort(a.company), bc = coShort(b.company);
+      if(ac !== bc) return ac < bc ? -1 : 1;
+      if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+      var at = String(a.createdAt || ''), bt = String(b.createdAt || '');
+      return at < bt ? 1 : at > bt ? -1 : 0;
+    });
+    return {
+      coLabel: exportTargetLabel(), coKey: exportTargetFile(), date: T0,
+      showCo: state.company === 'all', demo: isDemo(),
+      eqs: eqs, cons: cons, cals: cals, reps: reps,
+      kpi: kpiCounts(state.company)
+    };
+  }
+
+  /* ---- 엑셀 시트 정의 (4시트) ---- */
+  function exportSheets(m){
+    var eqCols = ['고객사','장비명','모델명','제조사','S/N','분류','설치·사용 장소','담당자','구입일','구분','최근 교정일','만료일','상태','확인 상태','메모','관리 UID'];
+    var eqRows = m.eqs.map(function(e){
+      var cal = calForEq(e);
+      var st = cal ? calcCal(cal) : null;
+      var status = cal ? calStateText(st) : '검사 미등록';
+      var issued = cal ? (cal.lastDate || '') : (e.lastCert || '');
+      var due = cal ? (cal.dueDate || '') : (e._nextCert || '');
+      return [ coShort(e.company), e.name || '', e.model || '', e.maker || '', e.serial || '', e.cat || '', e.loc || '', e.owner || '', e.buyDate || '',
+        originText(e.originType), issued, due, status, exportVerifyText(e.verification), e.note || '', e.uid || '' ];
+    });
+    var conCols = ['고객사','대상 장비','소모품명','품번/규격','교체주기','최근 교체일','다음 교체일','D-day','상태','남은 잔량','업체','비고','관리 UID'];
+    var conRows = m.cons.map(function(c){
+      var cs = exportConStatus(c);
+      var qi = conQtyInfo(c);
+      var qty = qi.left === null ? '' : (String(qi.left) + (qi.unit || ''));
+      var cycle = c.cycleDays > 0 ? (c.cycleDays + '일') : '미설정';
+      return [ coShort(c.company), conEqName(c) || '-', c.name || '', (c.partNo && c.partNo !== '-') ? c.partNo : '', cycle, c.lastDate || '', cs.st.next || '',
+        exportDday(cs.st.d), cs.text, qty, c.vendor || '', c.note || '', c.uid || '' ];
+    });
+    var calCols = ['고객사','대상 장비','구분','발급일','만료일','D-day','상태','기관/방식','비고','적용','관리 UID'];
+    var calRows = m.cals.map(function(r){
+      var cs = exportCalStatus(r.due);
+      var d = r.due ? ddayOf(r.due) : null;
+      return [ coShort(r.company), r.eqText, r.kind, r.issued, r.due, exportDday(d), cs.text, r.agency, r.note, r.current ? '현재' : '이력', r.uid ];
+    });
+    var repCols = ['고객사','대상 장비','수리일','증상','조치 결과','수리비(원)','수리업체','상태','다음 점검일','비고','확인 상태','관리 UID'];
+    var repRows = m.reps.map(function(r){
+      var eq = r.eqId ? getOne('eq', r.eqId) : null;
+      var cost = (r.cost === null || r.cost === undefined || r.cost === '') ? '' : Number(r.cost);
+      return [ coShort(r.company), exportEqText(eq), r.date || '', r.symptom || '', r.action || '', cost, r.shop || '', r.status || '접수',
+        r.nextCheck || '', r.note || '', exportVerifyText(r.verification), r.uid || '' ];
+    });
+    return [
+      { name:'장비목록', cols:eqCols, rows:eqRows },
+      { name:'소모품', cols:conCols, rows:conRows },
+      { name:'정도검사', cols:calCols, rows:calRows },
+      { name:'수리이력', cols:repCols, rows:repRows }
+    ];
+  }
+
+  /* ---- 경량 XLSX 작성기: CRC32 + ZIP(Store) + OOXML(스프레드시트 XML) ---- */
+  var XLSX_CRC_TABLE = (function(){
+    var t = new Array(256), c, n, k;
+    for(n = 0; n < 256; n++){
+      c = n;
+      for(k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function xlsxCrc32(u8){
+    var crc = 0xFFFFFFFF;
+    for(var i = 0; i < u8.length; i++) crc = (crc >>> 8) ^ XLSX_CRC_TABLE[(crc ^ u8[i]) & 0xFF];
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function xlsxUtf8(str){
+    if(typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    var s = unescape(encodeURIComponent(str)), out = new Uint8Array(s.length);
+    for(var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+  function xlsxZipStore(files, when){
+    var d = when || new Date();
+    var dosTime = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((Math.floor(d.getSeconds() / 2)) & 31);
+    var dosDate = (((Math.max(1980, d.getFullYear()) - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+    var parts = [], central = [], offset = 0, i;
+    for(i = 0; i < files.length; i++){
+      var f = files[i], nm = xlsxUtf8(f.name), data = f.data, ln = data.length, crc = xlsxCrc32(data);
+      var lh = new Uint8Array(30 + nm.length), dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true);
+      dv.setUint16(4, 20, true);              /* version needed */
+      dv.setUint16(6, 0x0800, true);          /* UTF-8 이름 플래그 */
+      dv.setUint16(8, 0, true);               /* method: store */
+      dv.setUint16(10, dosTime, true);
+      dv.setUint16(12, dosDate, true);
+      dv.setUint32(14, crc, true);
+      dv.setUint32(18, ln, true);
+      dv.setUint32(22, ln, true);
+      dv.setUint16(26, nm.length, true);
+      dv.setUint16(28, 0, true);
+      lh.set(nm, 30);
+      parts.push(lh); parts.push(data);
+      var ch = new Uint8Array(46 + nm.length), cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);              /* version made by */
+      cv.setUint16(6, 20, true);              /* version needed */
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, ln, true);
+      cv.setUint32(24, ln, true);
+      cv.setUint16(28, nm.length, true);
+      cv.setUint16(30, 0, true);              /* extra len */
+      cv.setUint16(32, 0, true);              /* comment len */
+      cv.setUint16(34, 0, true);              /* disk */
+      cv.setUint16(36, 0, true);              /* internal attr */
+      cv.setUint32(38, 0, true);              /* external attr */
+      cv.setUint32(42, offset, true);         /* local header offset */
+      ch.set(nm, 46);
+      central.push(ch);
+      offset += lh.length + ln;
+    }
+    var cdSize = 0;
+    for(i = 0; i < central.length; i++) cdSize += central[i].length;
+    var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+    ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+    var total = offset + cdSize + 22, out = new Uint8Array(total), p = 0;
+    for(i = 0; i < parts.length; i++){ out.set(parts[i], p); p += parts[i].length; }
+    for(i = 0; i < central.length; i++){ out.set(central[i], p); p += central[i].length; }
+    out.set(eocd, p);
+    return out;
+  }
+
+  function xlsxXmlEsc(s){
+    return String(s == null ? '' : s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+  function xlsxColName(n){
+    var s = '';
+    n = n + 1;
+    while(n > 0){ var r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
+    return s;
+  }
+  function xlsxDispWidth(v){
+    var s = String(v == null ? '' : v), w = 0;
+    for(var i = 0; i < s.length; i++){
+      var c = s.charCodeAt(i);
+      w += (c >= 0x1100 && (c <= 0x115F || (c >= 0x2E80 && c <= 0xA4CF) || (c >= 0xAC00 && c <= 0xD7A3) || (c >= 0xF900 && c <= 0xFAFF) || (c >= 0xFF00 && c <= 0xFF60))) ? 2 : 1;
+    }
+    return w;
+  }
+  function xlsxSheetXml(sheet, first){
+    var cols = sheet.cols, rows = sheet.rows, nCols = cols.length;
+    var widths = [], c, r;
+    for(c = 0; c < nCols; c++){
+      var w = xlsxDispWidth(cols[c]);
+      for(r = 0; r < rows.length; r++){ var cw = xlsxDispWidth(rows[r][c]); if(cw > w) w = cw; }
+      widths.push(Math.min(Math.max(w + 2, 9), 42));
+    }
+    var lastCol = xlsxColName(nCols - 1), lastRow = rows.length + 1;
+    var x = [];
+    x.push('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>');
+    x.push('<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">');
+    x.push('<dimension ref="A1:' + lastCol + lastRow + '"/>');
+    x.push('<sheetViews><sheetView workbookViewId="0"' + (first ? ' tabSelected="1"' : '') + '><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>');
+    x.push('<sheetFormatPr defaultRowHeight="16"/>');
+    x.push('<cols>');
+    for(c = 0; c < nCols; c++) x.push('<col min="' + (c + 1) + '" max="' + (c + 1) + '" width="' + widths[c] + '" customWidth="1"/>');
+    x.push('</cols>');
+    x.push('<sheetData>');
+    x.push('<row r="1" ht="22" customHeight="1">');
+    for(c = 0; c < nCols; c++) x.push('<c r="' + xlsxColName(c) + '1" s="1" t="inlineStr"><is><t xml:space="preserve">' + xlsxXmlEsc(cols[c]) + '</t></is></c>');
+    x.push('</row>');
+    for(r = 0; r < rows.length; r++){
+      var rr = r + 2, row = rows[r];
+      x.push('<row r="' + rr + '">');
+      for(c = 0; c < nCols; c++){
+        var v = row[c], ref = xlsxColName(c) + rr;
+        if(v === null || v === undefined || v === ''){
+          x.push('<c r="' + ref + '" s="2"/>');
+        } else if(typeof v === 'number' && isFinite(v)){
+          x.push('<c r="' + ref + '" s="3"><v>' + v + '</v></c>');
+        } else {
+          x.push('<c r="' + ref + '" s="2" t="inlineStr"><is><t xml:space="preserve">' + xlsxXmlEsc(v) + '</t></is></c>');
+        }
+      }
+      x.push('</row>');
+    }
+    x.push('</sheetData>');
+    x.push('<autoFilter ref="A1:' + lastCol + lastRow + '"/>');
+    x.push('</worksheet>');
+    return x.join('');
+  }
+
+  var XLSX_STYLES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2">' +
+    '<font><sz val="10"/><color rgb="FF111111"/><name val="맑은 고딕"/><family val="3"/></font>' +
+    '<font><b/><sz val="10"/><color rgb="FF111111"/><name val="맑은 고딕"/><family val="3"/></font>' +
+    '</fonts>' +
+    '<fills count="3">' +
+    '<fill><patternFill patternType="none"/></fill>' +
+    '<fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFFFF1A8"/><bgColor indexed="64"/></patternFill></fill>' +
+    '</fills>' +
+    '<borders count="2">' +
+    '<border><left/><right/><top/><bottom/><diagonal/></border>' +
+    '<border><left style="thin"><color rgb="FFB8B5AA"/></left><right style="thin"><color rgb="FFB8B5AA"/></right><top style="thin"><color rgb="FFB8B5AA"/></top><bottom style="thin"><color rgb="FFB8B5AA"/></bottom><diagonal/></border>' +
+    '</borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="4">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="top"/></xf>' +
+    '</cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+    '<dxfs count="0"/>' +
+    '<tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/>' +
+    '</styleSheet>';
+
+  function buildXlsxBlob(sheets){
+    var files = [];
+    var ct = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
+      '<Default Extension="xml" ContentType="application/xml"/>',
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'];
+    sheets.forEach(function(s, i){
+      ct.push('<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>');
+    });
+    ct.push('<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>');
+    ct.push('<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>');
+    ct.push('</Types>');
+    files.push({ name:'[Content_Types].xml', data:xlsxUtf8(ct.join('')) });
+
+    files.push({ name:'_rels/.rels', data:xlsxUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+      '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>' +
+      '</Relationships>') });
+
+    var wb = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">',
+      '<bookViews><workbookView xWindow="0" yWindow="0" windowWidth="28800" windowHeight="14400"/></bookViews><sheets>'];
+    sheets.forEach(function(s, i){ wb.push('<sheet name="' + xlsxXmlEsc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'); });
+    wb.push('</sheets></workbook>');
+    files.push({ name:'xl/workbook.xml', data:xlsxUtf8(wb.join('')) });
+
+    var wbr = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'];
+    sheets.forEach(function(s, i){
+      wbr.push('<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>');
+    });
+    wbr.push('<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>');
+    wbr.push('</Relationships>');
+    files.push({ name:'xl/_rels/workbook.xml.rels', data:xlsxUtf8(wbr.join('')) });
+
+    files.push({ name:'xl/styles.xml', data:xlsxUtf8(XLSX_STYLES_XML) });
+    sheets.forEach(function(s, i){ files.push({ name:'xl/worksheets/sheet' + (i + 1) + '.xml', data:xlsxUtf8(xlsxSheetXml(s, i === 0)) }); });
+
+    var nowIso = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    files.push({ name:'docProps/core.xml', data:xlsxUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+      '<dc:title>K-TECK 측정종합관리 장비관리대장</dc:title><dc:creator>K-TECK 측정종합관리</dc:creator><cp:lastModifiedBy>K-TECK 측정종합관리</cp:lastModifiedBy>' +
+      '<dcterms:created xsi:type="dcterms:W3CDTF">' + nowIso + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + nowIso + '</dcterms:modified></cp:coreProperties>') });
+    files.push({ name:'docProps/app.xml', data:xlsxUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>K-TECK 측정종합관리</Application></Properties>') });
+
+    var zip = xlsxZipStore(files, new Date());
+    return new Blob([zip], { type:XLSX_MIME });
+  }
+
+  function saveBlobAs(blob, filename){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
+    document.body.appendChild(a);
+    try{ a.click(); }catch(e){}
+    setTimeout(function(){
+      try{ document.body.removeChild(a); }catch(e){}
+      try{ URL.revokeObjectURL(url); }catch(e){}
+    }, 20000);
+  }
+
+  function doExportXlsx(){
+    try{
+      var m = exportModel();
+      var blob = buildXlsxBlob(exportSheets(m));
+      var fname = 'K-TECK_장비관리대장_' + m.coKey + '_' + exportStamp() + '.xlsx';
+      saveBlobAs(blob, fname);
+      showToast('엑셀 파일을 저장했어요 (장비 ' + m.eqs.length + ' · 소모품 ' + m.cons.length + ' · 정도검사 ' + m.cals.length + ' · 수리 ' + m.reps.length + ')');
+    }catch(e){
+      showToast('엑셀 파일을 만들 수 없어요' + (e && e.message ? ' (' + e.message + ')' : ''));
+    }
+  }
+
+  /* ---- 내보내기 시트 (장비 화면 «내보내기» · 햄버거 «장비관리대장 내보내기») ---- */
+  function sheetExport(){
+    var m = exportModel();
+    var tgt = exportTargetLabel();
+    var h = '<div class="grip"></div>' +
+      '<div class="sheet-head"><h2 class="sheet-title">장비관리대장 내보내기</h2>' +
+      '<button type="button" class="xbtn" data-act="close-sheet" aria-label="닫기">' + IC.x + '</button></div>' +
+      '<div class="sheet-body">' +
+      '<div class="export-lead"><div><small>내보내기 대상</small><b id="exportTarget">' + esc(tgt) + '</b></div>' +
+      '<span id="exportCounts">기준일 ' + esc(dotDate(T0)) + '<br>장비 ' + m.eqs.length + ' · 소모품 ' + m.cons.length + ' · 정도검사 ' + m.cals.length + ' · 수리 ' + m.reps.length + '</span></div>' +
+      '<button type="button" class="export-opt reco" data-act="export-xlsx" id="btnExportXlsx">' +
+        '<span class="export-ic">' + IC.xls + '</span>' +
+        '<span class="export-tx"><b>엑셀 파일 <em>.xlsx</em><span class="export-pill">추천</span></b>' +
+        '<small>장비목록 · 소모품 · 정도검사 · 수리이력 4개 시트로 저장</small></span>' + IC.chev + '</button>' +
+      '<button type="button" class="export-opt" data-act="export-print" id="btnExportPrint">' +
+        '<span class="export-ic">' + IC.printer + '</span>' +
+        '<span class="export-tx"><b>A4 PDF / 인쇄용 대장</b>' +
+        '<small>K-TECK 로고·회사명·기준일·요약 KPI가 담긴 A4 표 보고서 — 미리 보고 인쇄·PDF 저장</small></span>' + IC.chev + '</button>' +
+      '<button type="button" class="export-opt" data-act="export-csv" id="btnExportCsv">' +
+        '<span class="export-ic">' + IC.csv + '</span>' +
+        '<span class="export-tx"><b>CSV 파일 <em>.csv</em></b>' +
+        '<small>기존 장비대장 CSV 그대로 (장비 목록 1개 표)</small></span>' + IC.chev + '</button>' +
+      '<div class="sheet-note">«' + esc(tgt) + '» 기준으로 내보내요. 다른 고객사는 상단 «내 고객사»에서 바꿔 주세요.<br>엑셀·A4 대장은 이 기기 안에서 만들어 인터넷 연결 없이도 저장됩니다.</div>' +
+      '</div>';
+    return sheetShell(h, 'bottom', '장비관리대장 내보내기');
+  }
+
+  /* ---- A4 PDF / 인쇄용 장비관리대장 ---- */
+  var printState = { open:false, prevTitle:'' };
+  function isPrintOpen(){ return printState.open === true; }
+
+  function prTableHtml(cols, rows){
+    var total = 0, i;
+    for(i = 0; i < cols.length; i++) total += cols[i].w;
+    var h = '<table class="pr-table"><colgroup>';
+    for(i = 0; i < cols.length; i++) h += '<col style="width:' + (cols[i].w / total * 100).toFixed(2) + '%">';
+    h += '</colgroup><thead><tr>';
+    for(i = 0; i < cols.length; i++) h += '<th>' + esc(cols[i].label) + '</th>';
+    h += '</tr></thead><tbody>';
+    rows.forEach(function(r){
+      h += '<tr>';
+      for(i = 0; i < cols.length; i++){
+        var cell = r[i], txt = '', cls = '';
+        if(cell && typeof cell === 'object'){ txt = cell.t; cls = cell.cls || ''; } else { txt = cell; }
+        h += '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(txt == null || txt === '' ? '-' : txt) + '</td>';
+      }
+      h += '</tr>';
+    });
+    h += '</tbody></table>';
+    return h;
+  }
+
+  function buildPrintSheetHtml(){
+    var m = exportModel();
+    var k = m.kpi;
+    var nEq = m.eqs.length, nCon = m.cons.length, nCal = m.cals.length, nRep = m.reps.length;
+    var h = '<article id="printSheet" class="print-sheet" aria-label="A4 장비관리대장">';
+    h += '<header class="pr-head">' +
+      '<div class="pr-brand"><div class="pr-logo"><img src="' + BRAND_LOGO_SRC + '" alt="K-TECK"></div>' +
+      '<div class="pr-brand-t"><b>K-TECK</b><small>측정종합관리 · 장비관리대장</small></div></div>' +
+      '<div class="pr-title-wrap"><h1 class="pr-title">측정종합관리 장비관리대장</h1>' +
+      '<p class="pr-sub">대상 고객사 <b>' + esc(m.coLabel) + '</b><span class="pr-dot">·</span>출력 기준일 <b>' + esc(dotDate(m.date)) + '</b>' +
+      (m.demo ? '<span class="pr-dot">·</span>시연 데이터' : '') + '</p></div>' +
+      '</header>';
+    h += '<section class="pr-kpi" aria-label="요약 KPI">' +
+      '<div class="pr-kpi-item"><small>총 장비</small><b>' + nEq + '<em>대</em></b></div>' +
+      '<div class="pr-kpi-item warn"><small>30일 이내 임박</small><b>' + k.soon + '<em>건</em></b></div>' +
+      '<div class="pr-kpi-item bad"><small>기한 지남</small><b>' + k.over + '<em>건</em></b></div>' +
+      '<div class="pr-kpi-item"><small>소모품</small><b>' + nCon + '<em>건</em></b></div>' +
+      '<div class="pr-kpi-item"><small>정도검사</small><b>' + nCal + '<em>건</em></b></div>' +
+      '<div class="pr-kpi-item"><small>수리이력</small><b>' + nRep + '<em>건</em></b></div>' +
+      '</section>';
+    h += '<p class="pr-note">임박 = 기한 지남 + 30일 이내 (소모품·정도검사 기준) · 상태는 출력 기준일 기준으로 계산됩니다.</p>';
+
+    var secNo = 0;
+    function sec(title, cnt, tableHtml){
+      secNo++;
+      return '<section class="pr-sec"><div class="pr-sec-h"><h2>' + secNo + '. ' + esc(title) + '</h2><span>' + esc(cnt) + '</span></div>' + tableHtml + '</section>';
+    }
+
+    /* 1) 장비 목록 */
+    if(m.eqs.length){
+      var eqCols = [];
+      if(m.showCo) eqCols.push({ label:'고객사', w:8 });
+      eqCols.push({ label:'장비명', w:8 }, { label:'모델명', w:10 }, { label:'제조사', w:7 }, { label:'S/N', w:9 }, { label:'분류', w:9 },
+        { label:'설치·사용 장소', w:11 }, { label:'담당자', w:5 }, { label:'구입일', w:7 }, { label:'최근 교정일', w:7 },
+        { label:'만료일', w:7 }, { label:'상태', w:8 }, { label:'메모', w:10 });
+      var eqRows = m.eqs.map(function(e){
+        var cal = calForEq(e), st = cal ? calcCal(cal) : null;
+        var stTxt = cal ? calStateText(st) : '검사 미등록';
+        var cls = cal ? (st.key === 'expired' ? 'pr-bad' : st.key === 'soon' ? 'pr-warn' : st.key === 'ok' ? 'pr-ok' : 'pr-mut') : 'pr-mut';
+        var row = [];
+        if(m.showCo) row.push(coShort(e.company));
+        row.push(e.name || '-', e.model || '-', e.maker || '-', e.serial || '-', e.cat || '-', e.loc || '-', e.owner || '-', e.buyDate || '-',
+          (cal && cal.lastDate) || e.lastCert || '-', (cal && cal.dueDate) || e._nextCert || '-', { t:stTxt, cls:cls }, e.note || '');
+        return row;
+      });
+      h += sec('장비 목록', nEq + '대', prTableHtml(eqCols, eqRows));
+    } else {
+      secNo++;
+      h += '<section class="pr-sec"><div class="pr-sec-h"><h2>' + secNo + '. 장비 목록</h2><span>0대</span></div><div class="pr-empty">등록된 장비가 없습니다.</div></section>';
+    }
+
+    /* 2) 소모품 */
+    if(m.cons.length){
+      var conCols = [];
+      if(m.showCo) conCols.push({ label:'고객사', w:8 });
+      conCols.push({ label:'대상 장비', w:11 }, { label:'소모품명', w:14 }, { label:'품번/규격', w:9 }, { label:'교체주기', w:6 },
+        { label:'최근 교체일', w:8 }, { label:'다음 교체일', w:8 }, { label:'상태', w:9 }, { label:'남은 잔량', w:6 }, { label:'비고', w:11 });
+      var conRows = m.cons.map(function(c){
+        var cs = exportConStatus(c), qi = conQtyInfo(c);
+        var qty = qi.left === null ? '-' : (String(qi.left) + (qi.unit || ''));
+        var row = [];
+        if(m.showCo) row.push(coShort(c.company));
+        row.push(conEqName(c) || '-', c.name || '-', (c.partNo && c.partNo !== '-') ? c.partNo : '-',
+          c.cycleDays > 0 ? (c.cycleDays + '일') : '미설정', c.lastDate || '-', cs.st.next || '-',
+          { t:cs.text, cls:'pr-' + (cs.cls || 'mut') }, qty, c.note || '');
+        return row;
+      });
+      h += sec('소모품', nCon + '건', prTableHtml(conCols, conRows));
+    }
+
+    /* 3) 정도검사 */
+    if(m.cals.length){
+      var calCols = [];
+      if(m.showCo) calCols.push({ label:'고객사', w:8 });
+      calCols.push({ label:'대상 장비', w:13 }, { label:'구분', w:8 }, { label:'발급일', w:8 }, { label:'만료일', w:8 },
+        { label:'상태', w:9 }, { label:'기관/방식', w:13 }, { label:'비고', w:17 }, { label:'적용', w:5 });
+      var calRows = m.cals.map(function(r){
+        var cs = exportCalStatus(r.due);
+        var row = [];
+        if(m.showCo) row.push(coShort(r.company));
+        row.push(r.eqText, r.kind || '-', r.issued || '-', r.due || '-', { t:cs.text, cls:'pr-' + (cs.cls || 'mut') },
+          r.agency || '-', r.note || '', r.current ? '현재' : '이력');
+        return row;
+      });
+      h += sec('정도검사', nCal + '건', prTableHtml(calCols, calRows));
+    }
+
+    /* 4) 수리이력 */
+    if(m.reps.length){
+      var repCols = [];
+      if(m.showCo) repCols.push({ label:'고객사', w:8 });
+      repCols.push({ label:'대상 장비', w:12 }, { label:'수리일', w:8 }, { label:'증상', w:18 }, { label:'조치 결과', w:17 },
+        { label:'수리비', w:8 }, { label:'수리업체', w:9 }, { label:'상태', w:6 }, { label:'비고', w:10 });
+      var repRows = m.reps.map(function(r){
+        var eq = r.eqId ? getOne('eq', r.eqId) : null;
+        var cost = (r.cost === null || r.cost === undefined || r.cost === '') ? '-' : (Number(r.cost).toLocaleString('en-US') + '원');
+        var row = [];
+        if(m.showCo) row.push(coShort(r.company));
+        row.push(exportEqText(eq), r.date || '-', r.symptom || '-', r.action || '-', cost, r.shop || '-',
+          r.status || '접수', r.note || '');
+        return row;
+      });
+      h += sec('수리이력', nRep + '건', prTableHtml(repCols, repRows));
+    }
+
+    h += '<footer class="pr-foot"><div><b>K-TECK</b> 측정종합관리 장비관리대장</div>' +
+      '<div><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div></footer>' +
+      '<p class="pr-foot-sub">출력 기준일 ' + esc(dotDate(m.date)) + ' · 본 대장은 K-TECK 측정종합관리 앱에서 생성되었습니다.</p>';
+    h += '</article>';
+    return h;
+  }
+
+  function openPrintPreview(){
+    state.sheet = null;
+    renderSheet();
+    var root = $('printRoot');
+    if(!root) return;
+    root.innerHTML = '<div class="print-overlay" role="dialog" aria-modal="true" aria-label="A4 인쇄 미리보기">' +
+      '<div class="print-bar">' +
+        '<button type="button" class="btn btn-sm btn-soft" data-act="print-close" id="btnPrintClose">닫기</button>' +
+        '<span class="print-bar-t">A4 장비관리대장 미리보기</span>' +
+        '<button type="button" class="btn btn-sm btn-primary" data-act="print-do" id="btnPrintDo">' + IC.printer + ' PDF 저장 / 인쇄</button>' +
+      '</div>' +
+      '<div class="print-stage">' +
+        '<p class="print-hint">A4 가로 · «PDF 저장 / 인쇄»를 누르면 인쇄 창에서 «PDF로 저장»을 고를 수 있어요.<span class="ph-mob"> · 좁은 화면에서는 표를 좌우로 밀어 볼 수 있어요.</span></p>' +
+        buildPrintSheetHtml() +
+      '</div>' +
+    '</div>';
+    root.classList.add('open');
+    document.body.classList.add('print-open');
+    printState.open = true;
+    printState.prevTitle = document.title;
+  }
+
+  function closePrintPreview(quiet){
+    var root = $('printRoot');
+    if(root){ root.innerHTML = ''; root.classList.remove('open'); }
+    document.body.classList.remove('print-open');
+    if(printState.open){
+      printState.open = false;
+      if(printState.prevTitle){ try{ document.title = printState.prevTitle; }catch(e){} }
+      printState.prevTitle = '';
+      if(!quiet) showToast('인쇄 미리보기를 닫았어요');
+    }
+  }
+
+  function doPrintNow(){
+    if(!isPrintOpen()) return;
+    try{ document.title = 'K-TECK_장비관리대장_' + exportTargetFile() + '_' + exportStamp(); }catch(e){}
+    var restore = function(){
+      if(printState.open && printState.prevTitle){ try{ document.title = printState.prevTitle; }catch(e){} }
+      try{ window.removeEventListener('afterprint', restore); }catch(e){}
+    };
+    try{ window.addEventListener('afterprint', restore); }catch(e){}
+    try{
+      window.print();
+    }catch(e){
+      showToast('이 화면에서는 인쇄를 열 수 없어요 — 브라우저(크롬)에서 열어 «PDF로 저장»을 이용해 주세요');
+    }
+    setTimeout(restore, 60000);
   }
 
   /* v7 — 장비 등록(고객 직접 등록 포함). 필수: 모델명 · 구분 */
@@ -6112,6 +6849,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     refreshState.lastAt = Date.now();
     refreshState.lastAutoAt = 0;
     setRefreshBusy(false);
+    if(typeof closePrintPreview === 'function') closePrintPreview(true);
   }
   function hhmmNow(){
     var d = new Date();
@@ -6148,6 +6886,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(pendingRecovery || authView !== 'login') return true;
     if(state.sheet || state.exitAsk || state.resetAsk) return true;
     if(state.eqEdit) return true;
+    if(typeof isPrintOpen === 'function' && isPrintOpen()) return true;
     if(document.querySelector('#sheetRoot .sheet, #exitRoot .exit-modal')) return true;
     var a = document.activeElement;
     if(a){
@@ -6162,6 +6901,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(state.role === 'guest') return;
     /* 열린 시트·확인 모달은 절대 닫거나 덮어쓰지 않는다 (헤더는 가려지지만 키보드 등 예외 대비) */
     if(state.sheet || state.exitAsk){ showToast('열려 있는 창을 닫은 뒤 새로고침해 주세요'); return; }
+    if(typeof isPrintOpen === 'function' && isPrintOpen()){ showToast('인쇄 미리보기를 닫은 뒤 새로고침해 주세요'); return; }
     if(isDemo()){
       setRefreshBusy(true);
       setTimeout(function(){
@@ -6382,6 +7122,13 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'cert-delete-cancel'){ state.certDelAsk = null; renderSheet(); }
     else if(act === 'cert-delete-confirm'){ certDelete(t.getAttribute('data-id')); }
     else if(act === 'csv'){ exportCsv(); }
+    /* v18 — 내보내기: 엑셀 · A4 PDF/인쇄 미리보기 · CSV */
+    else if(act === 'export-open'){ openSheet('export'); }
+    else if(act === 'export-xlsx'){ doExportXlsx(); }
+    else if(act === 'export-print'){ openPrintPreview(); }
+    else if(act === 'export-csv'){ exportCsv(); }
+    else if(act === 'print-do'){ doPrintNow(); }
+    else if(act === 'print-close'){ closePrintPreview(); }
   }
 
   function updateConNextPreview(){
@@ -6447,6 +7194,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function onKeydown(e){
     if(e.key === 'Enter' && e.target && e.target.getAttribute && e.target.getAttribute('data-act') === 'kpi-eq'){ e.preventDefault(); var keq2 = e.target.getAttribute('data-eq') || e.target.getAttribute('data-uid'); if(keq2 && getOne('eq', keq2)) openSheet('eq', keq2); return; }
     if(e.key === 'Escape' && state.exitAsk){ closeExitAsk(); return; }
+    if(e.key === 'Escape' && typeof isPrintOpen === 'function' && isPrintOpen()){ closePrintPreview(); return; }
     if(e.key === 'Escape' && state.sheet) closeSheet();
     if(e.key === 'Enter' && e.target && e.target.id){
       var tid = e.target.id;
@@ -6541,6 +7289,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     exitGuard.armed = false;                 /* 가드 엔트리가 소비됨 */
     if(exitGuard.allowExit) return;           /* «종료» 뒤의 뒤로가기는 그대로 통과 */
     if(state.exitAsk){ closeExitAsk(); rearmExitGuard(); return; }   /* 확인 모달에서 뒤로가기 = 계속 쓰기 */
+    if(typeof isPrintOpen === 'function' && isPrintOpen()){ closePrintPreview(); rearmExitGuard(); return; }
     if(state.sheet){ closeSheet(); rearmExitGuard(); return; }       /* 열린 시트·드로어만 먼저 닫기 */
     if(state.role === 'guest' && authView === 'forgot'){ authView = 'login'; renderLogin('form'); rearmExitGuard(); return; }
     openExitAsk();
