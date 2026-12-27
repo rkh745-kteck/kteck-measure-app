@@ -1075,7 +1075,7 @@
   .pr-empty{background:#F5F4EF;border-radius:8px;padding:12px;font-size:10.5px;font-weight:600;color:#5F5D55;text-align:center}
   .pr-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:9px;border-top:1.5px solid #111;font-size:10px;font-weight:600;color:#45433C}
   .pr-foot b{color:#111;font-weight:900}
-  .pr-foot-sub{margin:4px 0 0;font-size:9px;color:#6B6860;text-align:right}
+  .pr-foot-sub{margin:2px 0 0;font-size:8.5px;line-height:1.3;color:#6B6860;text-align:right}
 
   @page{size:A4 landscape;margin:9mm 8mm 10mm}
   @media print{
@@ -1100,16 +1100,17 @@
     #printRoot .pr-kpi-item b{font-size:13pt}
     #printRoot .pr-kpi-item b em{font-size:7.4pt}
     #printRoot .pr-note{font-size:7.2pt;margin-top:1.2mm}
-    #printRoot .pr-sec{margin-top:2.9mm}
+    #printRoot .pr-sec{margin-top:2.3mm}
     #printRoot .pr-sec-h{margin-bottom:1.4mm;padding-bottom:1mm;border-bottom-width:0.4mm;break-after:avoid;page-break-after:avoid}
     #printRoot .pr-sec-h h2{font-size:10pt}
     #printRoot .pr-sec-h span{font-size:7.4pt}
     #printRoot .pr-table thead{display:table-header-group}
     #printRoot .pr-table tr{break-inside:avoid;page-break-inside:avoid}
     #printRoot .pr-table th{font-size:7pt;padding:1.1mm 1.2mm;border-width:0.25mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    #printRoot .pr-table td{font-size:7.2pt;padding:0.85mm 1.2mm;border-width:0.25mm;line-height:1.35}
+    #printRoot .pr-table td{font-size:7.2pt;padding:0.7mm 1.2mm;border-width:0.25mm;line-height:1.35}
     #printRoot .pr-table tbody tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     #printRoot .pr-foot{break-inside:avoid;page-break-inside:avoid;margin-top:2.4mm;padding-top:1.6mm;border-top-width:0.4mm;font-size:7.4pt}
+    #printRoot .pr-end{break-inside:avoid;page-break-inside:avoid}
     #printRoot .pr-foot-sub{font-size:6.8pt}
   }
 
@@ -5245,9 +5246,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       h += sec('수리이력', nRep + '건', prTableHtml(repCols, repRows));
     }
 
-    h += '<footer class="pr-foot"><div><b>K-TECK</b> 측정종합관리 장비관리대장</div>' +
+    h += '<div class="pr-end"><footer class="pr-foot"><div><b>K-TECK</b> 측정종합관리 장비관리대장</div>' +
       '<div><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div></footer>' +
-      '<p class="pr-foot-sub">출력 기준일 ' + esc(dotDate(m.date)) + ' · 본 대장은 K-TECK 측정종합관리 앱에서 생성되었습니다.</p>';
+      '<p class="pr-foot-sub">출력 기준일 ' + esc(dotDate(m.date)) + ' · 본 대장은 K-TECK 측정종합관리 앱에서 생성되었습니다.</p></div>';
     h += '</article>';
     return h;
   }
