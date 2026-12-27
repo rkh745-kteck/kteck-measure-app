@@ -947,6 +947,42 @@
   .eq-search + .chips{margin-top:6px}
   .sheet .eq-search{margin:2px 0 10px}
 
+  /* ---------- v15: 성적서함 파일 업로드 · 실시간 검색 · 미리보기 ---------- */
+  .cert-upload-btn{margin-bottom:2px}
+  .cert-sec{margin-top:14px}
+  .cert-sec-cap{font-size:12.5px;font-weight:800;color:var(--text-2);margin:0 2px 8px;letter-spacing:-0.01em}
+  .cert-sec-cap b{color:var(--text)}
+  .cert-file-main{display:block;width:100%;border:0;background:transparent;padding:0;text-align:left;color:var(--text);font-family:inherit}
+  .cert-file-main:active{opacity:.72}
+  .cert-file-actions{display:flex;gap:8px;margin-top:12px}
+  .cert-file-actions .btn{flex:1 1 0;min-width:0}
+  .cert-view-actions{margin-top:14px}
+  .cert-pick-btns{display:grid;gap:8px}
+  .cert-pick-btn{width:100%;min-height:52px;height:auto;padding:10px 12px;flex-direction:column;gap:3px;white-space:normal;line-height:1.25;font-size:13px;text-align:center}
+  .cert-pick-btn svg{width:22px;height:22px}
+  .cert-file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cert-picked{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px}
+  .cert-thumb{width:54px;height:54px;border-radius:12px;object-fit:cover;background:var(--bg);flex:none;display:block;overflow:hidden}
+  .cert-thumb.cert-thumb-ic{display:grid;place-items:center;color:var(--text-2)}
+  .cert-thumb.cert-thumb-ic svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .cert-picked-t{flex:1;min-width:0}
+  .cert-picked-t b{display:block;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cert-picked-t small{display:block;font-size:11.5px;color:var(--text-2);font-weight:600;margin-top:1px}
+  .cert-picked .btn{flex:none}
+  #certFileErr,#certAddErr{margin-top:8px}
+  .cert-preview-box{background:var(--card);border-radius:18px;padding:8px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+  .cert-preview-img{display:block;width:100%;max-height:64dvh;object-fit:contain;border-radius:12px;background:var(--bg)}
+  .cert-preview-pdf{display:block;width:100%;height:min(60dvh,480px);border:0;border-radius:12px;background:var(--bg)}
+  .cert-pdf-bar{display:flex;justify-content:flex-end;padding:2px 2px 0}
+  .cert-preview-msg{padding:34px 12px;text-align:center;font-size:13px;font-weight:600;color:var(--text-2);line-height:1.5}
+  .cert-del-box{margin-top:12px;background:var(--bad-bg);border-radius:14px;padding:13px 14px;font-size:12.5px;color:var(--bad);line-height:1.55;font-weight:600}
+  .cert-del-box .btn-soft{background:var(--bg)}
+  .cert-empty-line{background:var(--card);border-radius:14px;padding:14px;font-size:12.5px;color:var(--text-2);font-weight:500;line-height:1.5;text-align:center}
+  .eq-cert-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:10px 12px;min-height:56px;color:var(--text);font-family:inherit}
+  .eq-cert-row + .eq-cert-row{margin-top:8px}
+  .eq-cert-row:active{background:var(--card-2)}
+  .eq-cert-row .chev{width:18px;height:18px;flex:none;color:var(--text-3)}
+
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -1174,7 +1210,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function supabaseEnabled(){
     return !!(SB_CFG && String(SB_CFG.url || '').trim() && String(SB_CFG.anonKey || '').trim());
   }
-  var DB = { active:false, eqs:[], cons:[], cals:[], logs:[], quoteRequests:[], repairs:[], conLogs:[], calRecords:[], photoUrls:{} };
+  var DB = { active:false, eqs:[], cons:[], cals:[], logs:[], quoteRequests:[], repairs:[], conLogs:[], calRecords:[], certFiles:[], photoUrls:{} };
   var SB = { lib:null, client:null, user:null, profile:null };
 
   /* =====================================================================
@@ -1190,7 +1226,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   };
   var DEMO_CUSTOMER = 'daehan';   /* 고객 모드 미리보기의 고정 고객사 */
   var CATS = ['대기·실내공기질', '가스분석', '미세먼지', '수질·기타'];
-  var P = { eq: 'kmf_eq_', con: 'kmf_con_', cal: 'kmf_cal_', log: 'kmf_log_', pick: 'kmf_pick_', rep: 'kmf_rep_', conlog: 'kmf_conl_' };
+  var P = { eq: 'kmf_eq_', con: 'kmf_con_', cal: 'kmf_cal_', log: 'kmf_log_', pick: 'kmf_pick_', rep: 'kmf_rep_', conlog: 'kmf_conl_', cert: 'kmf_cert_' };
   /* v7: 구분 · 확인 상태 · 견적 상태 라벨 */
   var ORIGIN_LABEL = { kteck: '케이텍 납품', third_party: '타사 구매' };
   var QSTATUS = { new: '접수', reviewing: '담당자 확인 중', quoted: '견적발송', closed: '완료' };
@@ -1327,6 +1363,15 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function getLogs(){ return DB.active ? DB.logs.slice() : getAll(P.log); }
   function getRepairs(){ return DB.active ? DB.repairs.slice() : getAll(P.rep); }
   function getConLogs(){ return DB.active ? DB.conLogs.slice() : getAll(P.conlog); }
+  /* v15 — 업로드 성적서 파일(certificate_files). 시연 모드는 localStorage + 용량 초과분 메모리 폴백 */
+  function getCertFiles(){
+    if(DB.active) return DB.certFiles.slice();
+    var out = getAll(P.cert);
+    var seen = {};
+    out.forEach(function(c){ seen[c.uid] = true; });
+    Object.keys(DEMO_CERT_MEM).forEach(function(k){ if(!seen[k]) out.push(DEMO_CERT_MEM[k]); });
+    return out;
+  }
   function getQuotes(){
     if(DB.active) return DB.quoteRequests.slice();
     var out = [];
@@ -1378,6 +1423,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     quoteQuery: ssGet('kmf_quotq') || '',
     repQuery: ssGet('kmf_repq') || '',
     logQuery: ssGet('kmf_logq') || '',
+    certQuery: ssGet('kmf_certq') || '',
+    certDelAsk: null,
     role: supabaseEnabled() ? 'guest' : 'admin',
     previewRole: 'admin',
     demoPreview: false,
@@ -2073,7 +2120,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     cal:     { ph:'장비명·시리얼·기관·성적서·비고 검색',   stateKey:'calQuery',   ss:'kmf_calq' },
     quote:   { ph:'항목명·장비명·상태·메모 검색',          stateKey:'quoteQuery', ss:'kmf_quotq' },
     repairs: { ph:'장비명·증상·조치·업체·날짜 검색',       stateKey:'repQuery',   ss:'kmf_repq' },
-    logs:    { ph:'항목명·장비명·구분·메모·날짜 검색',     stateKey:'logQuery',   ss:'kmf_logq' }
+    logs:    { ph:'항목명·장비명·구분·메모·날짜 검색',     stateKey:'logQuery',   ss:'kmf_logq' },
+    certs:   { ph:'장비명·성적서명·번호·기관·파일명 검색', stateKey:'certQuery',  ss:'kmf_certq' }
   };
   function searchNorm(v){ return String(v === null || v === undefined ? '' : v).toLowerCase(); }
   function searchMatch(hay, q){
@@ -2106,6 +2154,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(kind === 'quote') applyQuoteSearch();
     else if(kind === 'repairs') applyRepairSearch();
     else if(kind === 'logs') applyLogSearch();
+    else if(kind === 'certs') applyCertSearch();
   }
 
   /* v13 — 장비 검색: 모델명·장비명·시리얼·제조사·구분·분류·설치위치·담당자·메모 (대소문자 무시 · 여러 단어는 모두 포함) */
@@ -2915,30 +2964,474 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     return sheetShell(h, 'full', '교체·갱신 기록');
   }
 
-  function sheetCerts(){
-    var cals = getCals().filter(inCo).sort(byOrd);
-    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
-      '<h2>성적서함</h2><span class="full-count">' + cals.length + '건</span></div>';
-    h += '<div class="sheet-body"><p class="sheet-desc">' + (isDemo() ? '정도검사·교정 성적서를 장비별로 모아 봅니다. 표시된 성적서는 모두 <b>(샘플)</b>입니다.' : '정도검사·교정 성적서를 장비별로 모아 봅니다. 최신 검사 기록 기준으로 표시합니다.') + '</p>';
-    if(!cals.length){
-      h += emptyBox('성적서가 없어요', '정도검사·교정 항목이 등록되면 성적서가 여기에 표시됩니다.');
-    } else {
-      h += '<div class="cert-list">';
-      cals.forEach(function(c){
-        var st = calcCal(c);
-        h += '<div class="cert-card" data-uid="' + esc(c.uid) + '">' +
-          '<div class="cert-head"><span class="cert-ic">' + IC.file + '</span>' +
-          '<span class="cert-t"><b>' + esc(c.eqModel) + '</b><small>' + esc(c.kind) + ' 성적서' + (isDemo() ? ' (샘플)' : '') + ' · ' + esc(c.serial) + '</small></span>' + calBadge(st) + '</div>' +
-          '<div class="cert-meta"><span>성적서번호</span><b>' + esc(certNo(c)) + '</b></div>' +
-          '<div class="cert-meta"><span>발급일</span><b>' + esc(c.lastDate) + '</b></div>' +
-          '<div class="cert-meta"><span>유효기간</span><b>' + esc(c.dueDate) + '</b></div>' +
-          '<div class="card-actions"><button type="button" class="btn btn-sm btn-soft" data-act="cert-detail" data-id="' + esc(c.uid) + '">성적서' + (isDemo() ? ' (샘플)' : '') + ' 보기</button>' +
-          pickBtnHtml(c.uid, 'btn-sm') + '</div></div>';
-      });
-      h += '</div>';
+  /* =====================================================================
+     12-D. v15 — 성적서함: 스캔 성적서 파일 업로드(Storage certificates) + 실시간 검색
+     ===================================================================== */
+  var CERT_MAX_BYTES = 10 * 1024 * 1024;
+  var CERT_AGENCIES = ['KTL', '한국환경공단', 'KOLAS', '케이텍 대행', '제조사'];
+  var DEMO_CERT_MEM = {};   /* 시연 모드: 용량이 커서 localStorage 에 못 담은 파일(이번 화면에서만) */
+  var certUpload = { file:null, name:'', mime:'', size:0, dataUrl:'', err:'' };
+  var certPreview = { uid:'', url:'', loading:false, error:'' };
+
+  function certExtOf(name, mime){
+    var m = String(name || '').toLowerCase().match(/\.([a-z0-9]+)$/);
+    var e = m ? m[1] : '';
+    if(e === 'jpeg') e = 'jpg';
+    if(['pdf', 'jpg', 'png', 'webp'].indexOf(e) >= 0) return e;
+    var mm = String(mime || '').toLowerCase();
+    if(mm === 'application/pdf') return 'pdf';
+    if(mm === 'image/jpeg') return 'jpg';
+    if(mm === 'image/png') return 'png';
+    if(mm === 'image/webp') return 'webp';
+    return '';
+  }
+  function certMimeOfExt(ext){
+    if(ext === 'pdf') return 'application/pdf';
+    if(ext === 'jpg') return 'image/jpeg';
+    if(ext === 'png') return 'image/png';
+    if(ext === 'webp') return 'image/webp';
+    return '';
+  }
+  function certIsImage(c){
+    var t = String((c && c.mimeType) || '').toLowerCase();
+    if(t.indexOf('image/') === 0) return true;
+    var e = certExtOf(c && c.fileName, '');
+    return e === 'jpg' || e === 'png' || e === 'webp';
+  }
+  function certTypeLabel(c){ return certIsImage(c) ? '이미지' : (certExtOf(c && c.fileName, c && c.mimeType) === 'pdf' ? 'PDF' : '파일'); }
+  function fmtFileSize(n){
+    var v = Number(n || 0);
+    if(!v) return '';
+    if(v >= 1048576) return (Math.round(v / 104857.6) / 10) + ' MB';
+    return Math.max(1, Math.round(v / 1024)) + ' KB';
+  }
+  function normCert(c){
+    if(!c) return c;
+    if(c.certNo === undefined || c.certNo === null) c.certNo = '';
+    if(c.agency === undefined || c.agency === null) c.agency = '';
+    if(c.note === undefined || c.note === null) c.note = '';
+    if(c.fileName === undefined || c.fileName === null) c.fileName = '';
+    if(c.mimeType === undefined || c.mimeType === null) c.mimeType = '';
+    if(c.eqName === undefined || c.eqName === null) c.eqName = '';
+    if(c.issuedDate === undefined || c.issuedDate === null) c.issuedDate = '';
+    if(c.fileUrl === undefined) c.fileUrl = '';
+    return c;
+  }
+  function getCertFileByUid(uid){
+    var arr = getCertFiles();
+    for(var i = 0; i < arr.length; i++){
+      if(arr[i].uid === uid){ var c = normCert(arr[i]); return inCo(c) ? c : null; }
     }
+    return null;
+  }
+  function certFilesSorted(){
+    return getCertFiles().map(normCert).filter(inCo).sort(function(a, b){
+      var ac = String(a.createdAt || ''), bc = String(b.createdAt || '');
+      if(ac !== bc) return ac < bc ? 1 : -1;
+      return (b._o || 0) - (a._o || 0);
+    });
+  }
+  function certRecsSorted(){ return getCals().filter(inCo).sort(byOrd); }
+
+  /* 검색 대상 — 업로드 성적서: 성적서명·장비명·모델명·시리얼·성적서 번호·발급기관·파일명·발급일·메모 */
+  function certFileHay(c){
+    return [c.title, c.eqModel, c.eqName, c.serial, c.certNo, c.agency, c.fileName, c.issuedDate, dotDate(c.issuedDate), c.note, coShort(c.company)].join(' ');
+  }
+  /* 검색 대상 — 장비별 정도검사·교정 발급 기록: 장비명·시리얼·성적서명(종류)·성적서 번호·기관·발급일·만료일·메모 */
+  function certRecHay(c){
+    return [c.eqModel, c.serial, c.kind, c.kind + ' 성적서', certNo(c), c.lastDate, dotDate(c.lastDate), c.dueDate, dotDate(c.dueDate), c.agency, c.note, coShort(c.company)].join(' ');
+  }
+  function certSearchState(){
+    var q = (state.certQuery || '').trim();
+    var filesAll = certFilesSorted();
+    var recsAll = certRecsSorted();
+    var files = q ? filesAll.filter(function(c){ return searchMatch(certFileHay(c), q); }) : filesAll;
+    var recs = q ? recsAll.filter(function(c){ return searchMatch(certRecHay(c), q); }) : recsAll;
+    return { q:q, filesAll:filesAll, recsAll:recsAll, files:files, recs:recs, total:filesAll.length + recsAll.length, shown:files.length + recs.length };
+  }
+
+  function certFileCardHtml(c){
+    var img = certIsImage(c);
+    var size = fmtFileSize(c.fileSize);
+    return '<div class="cert-card cert-file-card" data-uid="' + esc(c.uid) + '" data-cert-file="1">' +
+      '<button type="button" class="cert-file-main" data-act="cert-file-view" data-id="' + esc(c.uid) + '">' +
+        '<div class="cert-head"><span class="cert-ic">' + (img ? IC.qCert : IC.file) + '</span>' +
+        '<span class="cert-t"><b>' + esc(c.title) + '</b><small>' + esc(c.eqModel || '-') + (c.eqName ? ' · ' + esc(c.eqName) : '') + (c.serial && c.serial !== '-' ? ' · ' + esc(c.serial) : '') + '</small></span>' +
+        '<span class="badge info">' + esc(certTypeLabel(c)) + '</span></div>' +
+        (c.certNo ? '<div class="cert-meta"><span>성적서 번호</span><b>' + esc(c.certNo) + '</b></div>' : '') +
+        (c.agency ? '<div class="cert-meta"><span>발급기관</span><b>' + esc(c.agency) + '</b></div>' : '') +
+        '<div class="cert-meta"><span>발급일</span><b>' + esc(c.issuedDate || '-') + '</b></div>' +
+        '<div class="cert-meta"><span>파일</span><b>' + esc(c.fileName || '-') + (size ? ' · ' + esc(size) : '') + '</b></div>' +
+      '</button>' +
+      '<div class="card-actions cert-file-actions">' +
+        '<button type="button" class="btn btn-sm btn-soft" data-act="cert-file-view" data-id="' + esc(c.uid) + '">미리보기</button>' +
+        '<button type="button" class="btn btn-sm btn-soft" data-act="cert-download" data-id="' + esc(c.uid) + '">다운로드</button>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-act="cert-delete-ask" data-id="' + esc(c.uid) + '">삭제</button>' +
+      '</div></div>';
+  }
+  function certRecCardHtml(c){
+    var st = calcCal(c);
+    return '<div class="cert-card" data-uid="' + esc(c.uid) + '">' +
+      '<div class="cert-head"><span class="cert-ic">' + IC.file + '</span>' +
+      '<span class="cert-t"><b>' + esc(c.eqModel) + '</b><small>' + esc(c.kind) + ' 성적서' + (isDemo() ? ' (샘플)' : '') + ' · ' + esc(c.serial) + '</small></span>' + calBadge(st) + '</div>' +
+      '<div class="cert-meta"><span>성적서번호</span><b>' + esc(certNo(c)) + '</b></div>' +
+      '<div class="cert-meta"><span>발급일</span><b>' + esc(c.lastDate) + '</b></div>' +
+      '<div class="cert-meta"><span>유효기간</span><b>' + esc(c.dueDate) + '</b></div>' +
+      '<div class="card-actions"><button type="button" class="btn btn-sm btn-soft" data-act="cert-detail" data-id="' + esc(c.uid) + '">성적서' + (isDemo() ? ' (샘플)' : '') + ' 보기</button>' +
+      pickBtnHtml(c.uid, 'btn-sm') + '</div></div>';
+  }
+  function certListWrapHtml(s){
+    if(!s.files.length && !s.recs.length){
+      if(s.q){
+        return '<div id="certSearchEmpty">' + emptyBox('일치하는 성적서가 없어요', '다른 검색어를 입력하거나 «검색 초기화»를 눌러 보세요.') + searchResetBtnHtml('certs', 'btnCertSearchReset') + '</div>';
+      }
+      return emptyBox('성적서가 없어요', '«+ 성적서 올리기»로 스캔한 성적서를 올려 보세요. 정도검사·교정 항목이 등록되면 발급 기록도 여기에 표시됩니다.');
+    }
+    var h = '';
+    if(s.files.length){
+      h += '<div class="cert-sec" id="certFileSec"><div class="cert-sec-cap">업로드한 성적서 <b>' + s.files.length + '건</b></div><div class="cert-list" id="certFileList">';
+      s.files.forEach(function(c){ h += certFileCardHtml(c); });
+      h += '</div></div>';
+    }
+    if(s.recs.length){
+      h += '<div class="cert-sec" id="certRecSec"><div class="cert-sec-cap">장비별 정도검사·교정 발급 기록 <b>' + s.recs.length + '건</b></div><div class="cert-list" id="certRecList">';
+      s.recs.forEach(function(c){ h += certRecCardHtml(c); });
+      h += '</div></div>';
+    }
+    return h;
+  }
+  function certSearchSumText(s){ return s.q ? ('검색 결과 ' + s.shown + ' / 전체 ' + s.total + '건') : ''; }
+  function applyCertSearch(){
+    var s = certSearchState();
+    var sum = $('certSearchSum');
+    if(sum){ sum.hidden = !s.q; sum.textContent = certSearchSumText(s); }
+    var wrap = $('certListWrap'); if(wrap) wrap.innerHTML = certListWrapHtml(s);
+    var clr = $('btnSearchClear_certs'); if(clr) clr.hidden = !s.q;
+  }
+
+  function sheetCerts(){
+    var s = certSearchState();
+    var q = s.q;
+    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
+      '<h2>성적서함</h2><span class="full-count" id="certCount">' + s.total + '건</span></div>';
+    h += '<div class="sheet-body"><p class="sheet-desc">' +
+      (isDemo()
+        ? '정도검사·교정 성적서를 장비별로 모아 봅니다. 스캔한 성적서를 올려 보관할 수 있어요. 표시된 기존 성적서는 모두 <b>(샘플)</b>입니다.'
+        : '정도검사·교정 성적서를 장비별로 모아 봅니다. 스캔한 성적서(PDF·사진)를 장비별로 올려 보관하고 검색할 수 있어요.') + '</p>' +
+      '<button type="button" class="btn btn-lg btn-primary cert-upload-btn" id="btnCertUpload" data-act="cert-add-open">' + IC.qCert + '<span>+ 성적서 올리기</span></button>' +
+      searchBarHtml('certs', q) +
+      '<p class="search-sum" id="certSearchSum"' + (q ? '' : ' hidden') + '>' + esc(certSearchSumText(s)) + '</p>' +
+      '<div id="certListWrap">' + certListWrapHtml(s) + '</div>';
     h += '</div>';
     return sheetShell(h, 'full', '성적서함');
+  }
+
+  /* ---------- 업로드 시트 ---------- */
+  function certFileBoxHtml(){
+    if(certUpload.file){
+      var img = String(certUpload.mime || '').indexOf('image/') === 0;
+      var size = fmtFileSize(certUpload.size);
+      return '<div class="cert-picked" id="certPicked">' +
+        (img && certUpload.dataUrl ? '<img class="cert-thumb" src="' + esc(certUpload.dataUrl) + '" alt="선택한 성적서 미리보기">' : '<span class="cert-thumb cert-thumb-ic">' + (img ? IC.qCert : IC.file) + '</span>') +
+        '<span class="cert-picked-t"><b>' + esc(certUpload.name || '선택한 파일') + '</b><small>' + esc((img ? '이미지' : 'PDF') + (size ? ' · ' + size : '')) + ' · 선택됨</small></span>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-act="cert-file-clear" id="btnCertFileClear">다른 파일</button>' +
+        '</div>';
+    }
+    return '<div class="cert-pick-btns">' +
+      '<label class="btn btn-md btn-soft cert-pick-btn" for="certFileCamera" id="lblCertCamera">' + IC.qCert + '<span>사진 찍어 올리기</span></label>' +
+      '<label class="btn btn-md btn-soft cert-pick-btn" for="certFilePick" id="lblCertPick">' + IC.file + '<span>파일 선택 (PDF·이미지)</span></label>' +
+      '</div>' +
+      '<input id="certFileCamera" class="cert-file-input" type="file" accept="image/*" capture="environment" aria-label="카메라로 성적서 사진 찍기">' +
+      '<input id="certFilePick" class="cert-file-input" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp" aria-label="성적서 파일 선택 (PDF·이미지)">' +
+      '<div class="field-note">PDF · JPG · PNG · WEBP 파일, 10MB 이하까지 올릴 수 있어요. ' +
+      (isDemo() ? '시연 미리보기에서는 이 브라우저에만 저장돼요.' : '올린 파일은 내 고객사 전용 폴더에 안전하게 보관됩니다.') + '</div>';
+  }
+  function renderCertFileBox(){
+    var box = $('certFileBox'); if(!box) return;
+    box.innerHTML = certFileBoxHtml();
+    var er = $('certFileErr'); if(er){ er.hidden = !certUpload.err; er.textContent = certUpload.err || ''; }
+  }
+  function resetCertUpload(){
+    certUpload = { file:null, name:'', mime:'', size:0, dataUrl:'', err:'' };
+  }
+
+  function sheetCertAdd(preEqUid){
+    var eqs = getEqs().filter(inCo);
+    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="certs-open" aria-label="성적서함으로">' + IC.back + '</button>' +
+      '<h2>성적서 올리기</h2><span class="full-count">' + (isDemo() ? '시연' : '업로드') + '</span></div>';
+    if(!eqs.length){
+      h += '<div class="sheet-body"><div class="empty"><div class="empty-ic">' + IC.emptyOk + '</div><b>먼저 장비를 등록해 주세요</b>' +
+        '<small>성적서는 대상 장비를 골라 보관합니다. 장비를 먼저 등록하면 바로 올릴 수 있어요.</small>' +
+        '<button type="button" class="btn btn-md btn-primary" style="margin-top:14px" data-act="quick" data-q="add" id="btnCertGoAddEq">장비 등록하러 가기</button></div></div>';
+      return sheetShell(h, 'full', '성적서 올리기');
+    }
+    h += '<div class="sheet-body"><p class="sheet-desc">' +
+      (isCustomer()
+        ? '스캔한 성적서를 대상 장비에 연결해 보관합니다. 올린 파일은 내 고객사만 볼 수 있고, 언제든 미리보기·다운로드·삭제할 수 있어요.'
+        : '스캔한 성적서를 대상 장비에 연결해 보관합니다. 대상 장비의 고객사 폴더에 저장됩니다.') +
+      (isDemo() ? ' <b>(시연 · 이 브라우저에만 저장)</b>' : '') + '</p>' +
+      '<form class="form" id="certAddForm" autocomplete="off">' +
+      '<div class="field"><span>성적서 파일 *</span><div id="certFileBox">' + certFileBoxHtml() + '</div>' +
+        '<p class="login-err" id="certFileErr" role="alert"' + (certUpload.err ? '' : ' hidden') + '>' + esc(certUpload.err || '') + '</p></div>' +
+      eqPickFieldHtml('certEq', preEqUid || '') +
+      '<label class="field"><span>성적서명(제목) *</span><input id="certTitle" type="text" placeholder="예: AMOS-100 정도검사 성적서 (2026)" autocomplete="off"></label>' +
+      '<label class="field"><span>성적서 번호</span><input id="certNo" type="text" placeholder="예: 20260117-5014" autocomplete="off"></label>' +
+      '<label class="field"><span>발급기관</span><input id="certAgency" type="text" list="certAgencyList" placeholder="예: KTL, 한국환경공단, 제조사" autocomplete="off">' +
+        '<datalist id="certAgencyList">' + CERT_AGENCIES.map(function(a){ return '<option value="' + esc(a) + '"></option>'; }).join('') + '</datalist></label>' +
+      '<label class="field"><span>발급일</span><input id="certIssued" type="date" value="' + T0 + '"></label>' +
+      '<label class="field"><span>메모</span><textarea id="certNote" placeholder="예: 2026년 정기 정도검사 스캔본"></textarea></label>' +
+      '<p class="login-err" id="certAddErr" role="alert" hidden></p>' +
+      '<button type="button" class="btn btn-lg btn-primary" id="btnCertSubmit" style="margin-top:6px" data-act="cert-add-submit">성적서 올리기</button>' +
+      '</form></div>';
+    return sheetShell(h, 'full', '성적서 올리기');
+  }
+
+  function onCertFilePicked(file){
+    certUpload.err = '';
+    if(!file){ certUpload.file = null; renderCertFileBox(); return; }
+    var ext = certExtOf(file.name, file.type);
+    if(!ext){
+      certUpload.file = null; certUpload.name = ''; certUpload.mime = ''; certUpload.size = 0; certUpload.dataUrl = '';
+      certUpload.err = 'PDF · JPG · PNG · WEBP 파일만 올릴 수 있어요.';
+      renderCertFileBox();
+      return;
+    }
+    if(file.size > CERT_MAX_BYTES){
+      certUpload.file = null; certUpload.name = ''; certUpload.mime = ''; certUpload.size = 0; certUpload.dataUrl = '';
+      certUpload.err = '파일이 너무 커요. 10MB 이하 파일만 올릴 수 있어요. (현재 ' + fmtFileSize(file.size) + ')';
+      renderCertFileBox();
+      return;
+    }
+    certUpload.file = file;
+    certUpload.name = file.name || ('성적서.' + ext);
+    certUpload.mime = file.type || certMimeOfExt(ext);
+    certUpload.size = file.size || 0;
+    certUpload.dataUrl = '';
+    renderCertFileBox();
+    /* 이미지 미리보기용 썸네일(3MB 이하만) */
+    if(certUpload.mime.indexOf('image/') === 0 && file.size <= 3 * 1024 * 1024){
+      var fr = new FileReader();
+      fr.onload = function(){ certUpload.dataUrl = String(fr.result || ''); renderCertFileBox(); };
+      fr.readAsDataURL(file);
+    }
+  }
+
+  function submitCertUpload(){
+    var eqSel = $('certEq');
+    var eqUid = eqSel ? (eqSel.value || '') : '';
+    if(!eqUid){ showToast('대상 장비를 선택해 주세요'); if(eqSel) try{ eqSel.focus(); }catch(e){} return; }
+    var e = getOne('eq', eqUid);
+    if(!e){ showToast('대상 장비를 찾을 수 없어요'); return; }
+    if(isCustomer() && e.company !== state.company){ showToast('내 고객사 장비만 선택할 수 있어요'); return; }
+    var title = String(val('certTitle') || '').trim();
+    if(!title){ showToast('성적서명(제목)을 꼭 입력해 주세요'); var te = $('certTitle'); if(te) try{ te.focus(); }catch(ex){} return; }
+    var f = certUpload.file;
+    if(!f){ certUpload.err = '성적서 파일을 고르거나 사진을 찍어 주세요.'; renderCertFileBox(); showToast('성적서 파일을 올려 주세요'); return; }
+    var meta = {
+      company: e.company, eqId: e.uid, eqModel: e.model, eqName: e.name || '', serial: e.serial || '-',
+      title: title, certNo: String(val('certNo') || '').trim(), agency: String(val('certAgency') || '').trim(),
+      issuedDate: val('certIssued') || T0, note: String(val('certNote') || '').trim(),
+      fileName: certUpload.name || f.name || '성적서', mimeType: certUpload.mime, fileSize: f.size || 0
+    };
+    var errEl = $('certAddErr'); if(errEl){ errEl.hidden = true; errEl.textContent = ''; }
+    if(DB.active){ cloudCertUpload(meta, f); return; }
+    demoCertUpload(meta, f);
+  }
+
+  async function cloudCertUpload(meta, file){
+    var btn = $('btnCertSubmit');
+    if(btn){ btn.disabled = true; btn.textContent = '올리는 중…'; }
+    showToast('성적서를 올리는 중…');
+    try{
+      await Cloud.certUpload(meta, file);
+      await cloudReload();
+      setSearchQuery('certs', '');
+      state.certDelAsk = null;
+      state.sheet = { kind:'certs' };
+      renderSheet();
+      showToast('성적서를 올렸어요 — 「' + meta.title + '」');
+    }catch(err){
+      if(btn){ btn.disabled = false; btn.textContent = '성적서 올리기'; }
+      var msg = (err && err.message) ? err.message : '연결을 확인해 주세요';
+      var el = $('certAddErr'); if(el){ el.hidden = false; el.textContent = '성적서를 올리지 못했어요: ' + msg; }
+      showToast('성적서를 올리지 못했어요: ' + msg);
+    }
+  }
+
+  function demoCertUpload(meta, file){
+    var btn = $('btnCertSubmit');
+    if(btn){ btn.disabled = true; btn.textContent = '올리는 중…'; }
+    function finish(dataUrl){
+      var rec = {
+        uid: 'cert_' + Date.now() + '_' + Math.floor(Math.random() * 900 + 100), _o: Date.now(),
+        company: meta.company, eqId: meta.eqId, eqModel: meta.eqModel, eqName: meta.eqName, serial: meta.serial,
+        title: meta.title, certNo: meta.certNo, agency: meta.agency, issuedDate: meta.issuedDate, note: meta.note,
+        fileName: meta.fileName, mimeType: meta.mimeType, fileSize: meta.fileSize, fileUrl: dataUrl || '',
+        verification: isAdmin() ? 'verified' : 'pending', createdAt: T0 + 'T' + nowTime() + ':00'
+      };
+      var saved = false;
+      if(String(dataUrl || '').length <= 2200000) saved = lsSet(P.cert + rec.uid, JSON.stringify(rec));
+      if(!saved) DEMO_CERT_MEM[rec.uid] = rec;
+      setSearchQuery('certs', '');
+      state.certDelAsk = null;
+      state.sheet = { kind:'certs' };
+      renderSheet();
+      if(saved) showToast('성적서를 올렸어요 (시연) — 「' + meta.title + '」');
+      else showToast('성적서를 올렸어요 — 파일이 커서 이번 화면에서만 보여요 (시연 · 새로고침 시 사라짐)');
+    }
+    if(file.size <= 3.5 * 1024 * 1024 && certUpload.dataUrl && certUpload.name === meta.fileName){ finish(certUpload.dataUrl); return; }
+    var fr = new FileReader();
+    fr.onload = function(){ finish(String(fr.result || '')); };
+    fr.onerror = function(){ finish(''); };
+    fr.readAsDataURL(file);
+  }
+
+  /* ---------- 미리보기 · 다운로드 · 삭제 ---------- */
+  function certPreviewBoxHtml(c){
+    if(!certPreview || certPreview.uid !== c.uid || certPreview.loading) return '<div class="cert-preview-msg">미리보기를 불러오는 중…</div>';
+    if(certPreview.error) return '<div class="cert-preview-msg">미리보기를 불러오지 못했어요: ' + esc(certPreview.error) + '</div>';
+    var u = certPreview.url;
+    if(!u) return '<div class="cert-preview-msg">미리보기를 불러오지 못했어요.</div>';
+    if(certIsImage(c)){
+      return '<img class="cert-preview-img" id="certPreviewImg" src="' + esc(u) + '" alt="' + esc(c.title) + ' 미리보기">';
+    }
+    return '<iframe class="cert-preview-pdf" id="certPreviewPdf" src="' + esc(u) + '" title="' + esc(c.title) + ' PDF 미리보기"></iframe>' +
+      '<div class="cert-pdf-bar"><button type="button" class="btn btn-sm btn-soft" data-act="cert-open-tab" id="btnCertOpenTab">PDF 새 창에서 열기</button></div>' +
+      '<div class="field-note">PDF가 보이지 않으면 «PDF 새 창에서 열기» 또는 «다운로드»를 눌러 주세요.</div>';
+  }
+  function renderCertPreviewBox(){
+    var sh = state.sheet && state.sheet.kind === 'certFile' ? state.sheet : null;
+    var box = $('certPreviewBox');
+    if(!sh || !box) return;
+    var c = getCertFileByUid(sh.arg);
+    if(!c) return;
+    box.innerHTML = certPreviewBoxHtml(c);
+  }
+  async function loadCertPreview(c){
+    if(String(c.fileUrl || '').indexOf('data:') === 0){
+      certPreview = { uid: c.uid, url: c.fileUrl, loading: false, error: '' };
+      renderCertPreviewBox();
+      return;
+    }
+    certPreview = { uid: c.uid, url: '', loading: true, error: '' };
+    renderCertPreviewBox();
+    if(!DB.active){
+      certPreview = { uid: c.uid, url: '', loading: false, error: '시연 파일을 찾을 수 없어요.' };
+      renderCertPreviewBox();
+      return;
+    }
+    try{
+      var u = await Cloud.certSignedUrl(c, false);
+      if(!u) throw new Error('Signed URL을 만들지 못했어요.');
+      if(state.sheet && state.sheet.kind === 'certFile' && state.sheet.arg === c.uid){
+        certPreview = { uid: c.uid, url: u, loading: false, error: '' };
+      }
+    }catch(err){
+      if(state.sheet && state.sheet.kind === 'certFile' && state.sheet.arg === c.uid){
+        certPreview = { uid: c.uid, url: '', loading: false, error: (err && err.message) ? err.message : '연결을 확인해 주세요' };
+      }
+    }
+    renderCertPreviewBox();
+  }
+
+  function sheetCertFile(uid){
+    var c = getCertFileByUid(uid);
+    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="certs-open" aria-label="성적서함으로">' + IC.back + '</button>' +
+      '<h2>성적서 미리보기</h2><span class="full-count">' + (c ? esc(certTypeLabel(c)) : '') + '</span></div>';
+    if(!c){
+      h += '<div class="sheet-body">' + emptyBox('성적서를 찾을 수 없어요', '목록에서 다시 선택해 주세요.') + '</div>';
+      return sheetShell(h, 'full', '성적서 미리보기');
+    }
+    var size = fmtFileSize(c.fileSize);
+    var delPending = state.certDelAsk === uid;
+    h += '<div class="sheet-body">' +
+      '<div class="cert-preview-box" id="certPreviewBox">' + (delPending ? '<div class="cert-preview-msg">삭제를 취소하면 미리보기가 다시 표시됩니다.</div>' : certPreviewBoxHtml(c)) + '</div>' +
+      '<div class="detail-card" style="margin-top:12px">' +
+        '<div class="kv"><span>성적서명</span><b>' + esc(c.title) + '</b></div>' +
+        '<div class="kv"><span>대상 장비</span><b>' + esc(c.eqModel || '-') + (c.eqName ? ' · ' + esc(c.eqName) : '') + '</b></div>' +
+        '<div class="kv"><span>시리얼번호</span><b>' + esc(c.serial || '-') + '</b></div>' +
+        '<div class="kv"><span>성적서 번호</span><b>' + esc(c.certNo || '-') + '</b></div>' +
+        '<div class="kv"><span>발급기관</span><b>' + esc(c.agency || '-') + '</b></div>' +
+        '<div class="kv"><span>발급일</span><b>' + esc(c.issuedDate || '-') + '</b></div>' +
+        '<div class="kv"><span>파일</span><b>' + esc(c.fileName || '-') + (size ? ' · ' + esc(size) : '') + '</b></div>' +
+        (c.note ? '<div class="kv"><span>메모</span><b>' + esc(c.note) + '</b></div>' : '') +
+        '<div class="kv"><span>고객사</span><b>' + esc(coShort(c.company)) + '</b></div>' +
+        '<div class="kv"><span>올린 시각</span><b>' + esc(String(c.createdAt || '').replace('T', ' ').slice(0, 16)) + '</b></div>' +
+      '</div>';
+    if(state.certDelAsk === uid){
+      h += '<div class="cert-del-box" id="certDelBox"><b>이 성적서를 삭제할까요?</b><br>올린 파일과 기록이 함께 삭제되며 되돌릴 수 없어요.' +
+        '<div class="rb-btns"><button type="button" class="btn btn-md btn-soft" data-act="cert-delete-cancel" id="btnCertDelCancel">취소</button>' +
+        '<button type="button" class="btn btn-md btn-primary" data-act="cert-delete-confirm" data-id="' + esc(uid) + '" id="btnCertDelConfirm">삭제</button></div></div>';
+    } else {
+      h += '<div class="cert-file-actions cert-view-actions">' +
+        '<button type="button" class="btn btn-md btn-primary" data-act="cert-download" data-id="' + esc(uid) + '" id="btnCertDownload">' + IC.csv + ' 다운로드</button>' +
+        '<button type="button" class="btn btn-md btn-ghost" data-act="cert-delete-ask" data-id="' + esc(uid) + '" id="btnCertDelete">삭제</button>' +
+      '</div>';
+    }
+    h += '</div>';
+    return sheetShell(h, 'full', '성적서 미리보기');
+  }
+
+  function triggerBlobDownload(url, name){
+    try{
+      var a = document.createElement('a');
+      a.href = url; a.download = name || '성적서';
+      a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try{ a.remove(); }catch(e){} }, 800);
+    }catch(e){}
+  }
+  async function certDownload(uid){
+    var c = getCertFileByUid(uid); if(!c) return;
+    var ext = certExtOf(c.fileName, c.mimeType) || (certIsImage(c) ? 'jpg' : 'pdf');
+    var base = c.fileName || (c.title + '.' + ext);
+    if(String(c.fileUrl || '').indexOf('data:') === 0){
+      triggerBlobDownload(c.fileUrl, base);
+      showToast('성적서 파일을 내려받아요 — 「' + c.title + '」');
+      return;
+    }
+    if(!DB.active){ showToast('파일을 내려받을 수 없어요'); return; }
+    showToast('다운로드 준비 중…');
+    try{
+      var u = await Cloud.certSignedUrl(c, false);
+      if(!u) throw new Error('Signed URL을 만들지 못했어요.');
+      var res = await fetch(u);
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      var blob = await res.blob();
+      var objUrl = URL.createObjectURL(blob);
+      triggerBlobDownload(objUrl, base);
+      setTimeout(function(){ try{ URL.revokeObjectURL(objUrl); }catch(e){} }, 60000);
+      showToast('성적서 파일을 내려받아요 — 「' + c.title + '」');
+    }catch(err){
+      try{
+        var u2 = await Cloud.certSignedUrl(c, true);
+        if(u2){ window.open(u2, '_blank', 'noopener'); showToast('새 창에서 성적서를 열었어요'); return; }
+      }catch(e2){}
+      showToast('다운로드하지 못했어요: ' + ((err && err.message) ? err.message : '연결을 확인해 주세요'));
+    }
+  }
+  async function certDelete(uid){
+    var c = getCertFileByUid(uid); if(!c) return;
+    if(DB.active){
+      try{
+        await Cloud.certDelete(c);
+        await cloudReload();
+        state.certDelAsk = null;
+        state.sheet = { kind:'certs' };
+        renderSheet();
+        showToast('성적서를 삭제했어요 — 「' + c.title + '」');
+      }catch(err){
+        showToast('성적서를 삭제하지 못했어요: ' + ((err && err.message) ? err.message : '연결을 확인해 주세요'));
+      }
+      return;
+    }
+    lsDel(P.cert + c.uid);
+    delete DEMO_CERT_MEM[c.uid];
+    state.certDelAsk = null;
+    state.sheet = { kind:'certs' };
+    renderSheet();
+    showToast('성적서를 삭제했어요 — 「' + c.title + '」');
   }
 
   function sheetCertDetail(uid){
@@ -3052,6 +3545,26 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
           '<span class="tl-sub">' + esc(r.agency || '-') + (r.note ? ' · ' + esc(r.note) : '') + '</span></div></div></li>';
       });
       h += '</ul>';
+    }
+    /* v15 — 이 장비에 올린 성적서 파일 + «+ 성적서 올리기» 진입점 */
+    var eqCerts = getCertFiles().map(normCert).filter(function(c){ return c.eqId === e.uid; }).sort(function(a, b){
+      var ac = String(a.createdAt || ''), bc = String(b.createdAt || '');
+      if(ac !== bc) return ac < bc ? 1 : -1;
+      return (b._o || 0) - (a._o || 0);
+    });
+    h += '<div class="sub-head" style="margin-top:16px"><h3>성적서 파일 <small style="font-weight:700;color:var(--text-2)">' + eqCerts.length + '건</small></h3>' +
+      '<button type="button" class="btn btn-sm btn-soft" data-act="cert-add-open" data-eq="' + esc(e.uid) + '" id="btnEqCertAdd">+ 성적서 올리기</button></div>';
+    if(eqCerts.length){
+      h += '<div id="eqCertList">';
+      eqCerts.forEach(function(c){
+        var cimg = certIsImage(c);
+        h += '<button type="button" class="eq-cert-row" data-act="cert-file-view" data-id="' + esc(c.uid) + '">' +
+          '<span class="cert-ic">' + (cimg ? IC.qCert : IC.file) + '</span>' +
+          '<span class="cert-t"><b>' + esc(c.title) + '</b><small>' + esc(certTypeLabel(c)) + ' · ' + esc(c.issuedDate || '-') + (c.certNo ? ' · ' + esc(c.certNo) : '') + '</small></span>' + IC.chev + '</button>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="cert-empty-line">올린 성적서 파일이 없어요. «+ 성적서 올리기»로 스캔본을 올려 보세요.</div>';
     }
     h += '<p class="sheet-note" style="margin-top:16px">' + (isDemo() ? '시연 데이터 · 이 브라우저에만 저장(시연)' : 'Supabase 실데이터') + '</p>';
     return h;
@@ -3570,6 +4083,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(sh.kind === 'logs') html = sheetLogs();
     else if(sh.kind === 'certs') html = sheetCerts();
     else if(sh.kind === 'cert') html = sheetCertDetail(sh.arg);
+    else if(sh.kind === 'certAdd') html = sheetCertAdd(sh.arg);
+    else if(sh.kind === 'certFile') html = sheetCertFile(sh.arg);
     else if(sh.kind === 'eq') html = sheetEq(sh.arg);
     else if(sh.kind === 'add') html = sheetAdd();
     else if(sh.kind === 'repairAdd') html = sheetRepairAdd(sh.arg);
@@ -3582,6 +4097,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     root.innerHTML = html;
     var sb = root.querySelector('.sheet-body');
     if(sb && keepScroll) sb.scrollTop = keepScroll;
+    if(sh.kind === 'certFile'){
+      var cf0 = getCertFileByUid(sh.arg);
+      if(cf0 && state.certDelAsk !== cf0.uid && (!certPreview || certPreview.uid !== cf0.uid || (!certPreview.url && !certPreview.loading && !certPreview.error))) loadCertPreview(cf0);
+    }
   }
 
   /* =====================================================================
@@ -3702,6 +4221,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function openSheet(kind, arg){
     if(isCustomer() && kind === 'company') return;
     if(kind === 'eq') state.eqTab = 'info';
+    if(kind !== 'certFile') state.certDelAsk = null;
     state.sheet = { kind:kind, arg:arg || null };
     state.resetAsk = false;
     renderSheet();
@@ -3711,6 +4231,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function closeSheet(){
     state.sheet = null;
     state.resetAsk = false;
+    state.certDelAsk = null;
     renderSheet();
   }
 
@@ -4200,6 +4721,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   function resetDemo(){
     lsKeys('kmf_').forEach(lsDel);
+    Object.keys(DEMO_CERT_MEM).forEach(function(k){ delete DEMO_CERT_MEM[k]; });
+    resetCertUpload();
+    certPreview = { uid:'', url:'', loading:false, error:'' };
     try{ sessionStorage.removeItem('kmf_tab'); sessionStorage.removeItem('kmf_company'); }catch(e){}
     state.tab = 'home';
     state.company = isCustomer() ? DEMO_CUSTOMER : 'all';
@@ -4397,7 +4921,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(rQuo.error) throw rQuo.error;
       var rLog = await SB.client.from('activity_logs').select('*').order('created_at', { ascending: false });
       if(rLog.error) throw rLog.error;
-      Cloud.apply(rCo.data || [], rEq.data || [], rCon.data || [], rCal.data || [], rRep.data || [], rConl.data || [], rQuo.data || [], rLog.data || []);
+      var rCf = await SB.client.from('certificate_files').select('*').order('created_at', { ascending: false });
+      if(rCf.error) throw rCf.error;
+      Cloud.apply(rCo.data || [], rEq.data || [], rCon.data || [], rCal.data || [], rRep.data || [], rConl.data || [], rQuo.data || [], rLog.data || [], rCf.data || []);
       await Cloud.loadPhotoUrls(rEq.data || []);
     },
     loadPhotoUrls: async function(equipment){
@@ -4410,7 +4936,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         }catch(e){}
       }
     },
-    apply: function(companies, equipment, consumables, calRecords, repairs, conLogs, quotes, logs){
+    apply: function(companies, equipment, consumables, calRecords, repairs, conLogs, quotes, logs, certFiles){
       CO_INFO = {}; COMPANIES = {};
       companies.forEach(function(c){
         var nm = c.name || '고객사';
@@ -4521,6 +5047,18 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
           uid: row.id, _o: i, ts: ts.slice(0, 16), date: ts.slice(0, 10),
           type: row.type || 'con', action: row.action || '', company: row.company_id || '',
           eqModel: row.eq_model || '', title: row.title || '', note: row.note || ''
+        };
+      });
+      /* v15 — 업로드 성적서 파일(certificate_files) */
+      DB.certFiles = (certFiles || []).map(function(row, i){
+        var eq = row.equipment_id ? eqByUid[row.equipment_id] : null;
+        return {
+          uid: row.id, _o: i, company: row.company_id, eqId: row.equipment_id || null,
+          eqModel: eq ? eq.model : '-', eqName: eq ? (eq.name || '') : '', serial: eq ? eq.serial : '-',
+          title: row.title || '', certNo: row.cert_no || '', agency: row.agency || '',
+          issuedDate: row.issued_date || '', note: row.note || '',
+          filePath: row.file_path || '', fileName: row.file_name || '', mimeType: row.mime_type || '',
+          fileSize: row.file_size || null, createdBy: row.created_by || null, createdAt: row.created_at || ''
         };
       });
     },
@@ -4686,6 +5224,37 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       var r = await SB.client.from('quote_requests').update({ status: status }).eq('id', id).select().single();
       if(r.error) throw r.error;
       return r.data;
+    },
+    /* v15 — 성적서함: 비공개 버킷 certificates 의 «{company_id}/» 폴더에 업로드 → certificate_files 행 저장 */
+    certUpload: async function(meta, file){
+      var ext = certExtOf(file.name, file.type) || 'pdf';
+      var mime = file.type || certMimeOfExt(ext) || 'application/pdf';
+      var path = meta.company + '/cert-' + Date.now() + '-' + Math.floor(Math.random() * 900000 + 100000) + '.' + ext;
+      var up = await SB.client.storage.from('certificates').upload(path, file, { contentType: mime, upsert: false, cacheControl: '3600' });
+      if(up.error) throw up.error;
+      var row = {
+        company_id: meta.company, equipment_id: meta.eqId, title: meta.title,
+        cert_no: meta.certNo || null, agency: meta.agency || null, issued_date: meta.issuedDate || T0,
+        note: meta.note || null, file_path: path, file_name: meta.fileName || ('성적서.' + ext),
+        mime_type: mime, file_size: file.size || null, created_by: SB.user ? SB.user.id : null
+      };
+      var r = await SB.client.from('certificate_files').insert(row).select().single();
+      if(r.error){
+        try{ await SB.client.storage.from('certificates').remove([path]); }catch(e){}
+        throw r.error;
+      }
+      return r.data;
+    },
+    certSignedUrl: async function(c, download){
+      var res = await SB.client.storage.from('certificates').createSignedUrl(c.filePath, 3600, download ? { download: c.fileName || '성적서' } : undefined);
+      if(res && res.error) throw res.error;
+      return (res && res.data && res.data.signedUrl) ? res.data.signedUrl : '';
+    },
+    certDelete: async function(c){
+      var rm = await SB.client.storage.from('certificates').remove([c.filePath]);
+      if(rm.error) throw rm.error;
+      var r = await SB.client.from('certificate_files').delete().eq('id', c.uid);
+      if(r.error) throw r.error;
     }
   };
 
@@ -5407,6 +5976,42 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(si){ si.value = ''; try{ si.focus({ preventScroll:true }); }catch(e){} }
       applySearch(skd);
     }
+    else if(act === 'cert-add-open'){
+      resetCertUpload();
+      state.certDelAsk = null;
+      state.sheet = { kind:'certAdd', arg: t.getAttribute('data-eq') || null };
+      renderSheet();
+    }
+    else if(act === 'certs-open'){ state.certDelAsk = null; state.sheet = { kind:'certs' }; renderSheet(); }
+    else if(act === 'cert-file-view'){
+      var cfv = t.getAttribute('data-id') || '';
+      if(!getCertFileByUid(cfv)){ showToast('성적서를 찾을 수 없어요'); return; }
+      certPreview = { uid:'', url:'', loading:false, error:'' };
+      state.certDelAsk = null;
+      state.sheet = { kind:'certFile', arg: cfv };
+      renderSheet();
+    }
+    else if(act === 'cert-file-clear'){ resetCertUpload(); renderCertFileBox(); }
+    else if(act === 'cert-add-submit'){ submitCertUpload(); }
+    else if(act === 'cert-download'){ certDownload(t.getAttribute('data-id')); }
+    else if(act === 'cert-open-tab'){
+      if(certPreview && certPreview.url){
+        try{ window.open(certPreview.url, '_blank', 'noopener'); }catch(e){}
+        showToast('새 창에서 성적서를 열어요');
+      } else showToast('미리보기를 불러오는 중이에요');
+    }
+    else if(act === 'cert-delete-ask'){
+      var cda = t.getAttribute('data-id') || '';
+      if(!getCertFileByUid(cda)){ showToast('성적서를 찾을 수 없어요'); return; }
+      state.certDelAsk = cda;
+      if(!(state.sheet && state.sheet.kind === 'certFile' && state.sheet.arg === cda)){
+        certPreview = { uid:'', url:'', loading:false, error:'' };
+        state.sheet = { kind:'certFile', arg: cda };
+      }
+      renderSheet();
+    }
+    else if(act === 'cert-delete-cancel'){ state.certDelAsk = null; renderSheet(); }
+    else if(act === 'cert-delete-confirm'){ certDelete(t.getAttribute('data-id')); }
     else if(act === 'csv'){ exportCsv(); }
   }
 
@@ -5446,6 +6051,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   function onChange(e){
     var t = e.target;
+    if(t && (t.id === 'certFileCamera' || t.id === 'certFilePick')){
+      var cf = (t.files && t.files.length) ? t.files[0] : null;
+      try{ t.value = ''; }catch(ex){}
+      onCertFilePicked(cf);
+      return;
+    }
     if(t && t.classList && t.classList.contains('stock-input')){
       if(t.value === ''){ render(); return; }
       var sv = parseInt(t.value, 10);
