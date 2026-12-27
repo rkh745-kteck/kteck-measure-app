@@ -151,6 +151,25 @@
   .hamb{width:44px;height:44px;margin-right:-10px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;flex:none}
   .hamb:active{background:var(--card)}
   .hamb svg{width:26px;height:26px;stroke:var(--text);stroke-width:2.2;fill:none;stroke-linecap:round}
+  /* ---------- v17: 상단 새로고침 버튼 (햄버거 바로 옆) ---------- */
+  .refresh-btn{width:44px;height:44px;margin-right:-4px;padding:0;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--text)}
+  .refresh-btn:active{background:var(--card)}
+  .refresh-btn:disabled{opacity:.5;cursor:default}
+  .refresh-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .refresh-btn.loading svg{animation:kmfSpin .8s linear infinite}
+  @keyframes kmfSpin{to{transform:rotate(360deg)}}
+  /* v17: 좁은 폰(390px 내외)에서도 브랜드명·테마 전환·새로고침·메뉴가 한 줄에 겹치지 않도록 간격을 줄인다 */
+  @media (max-width:430px){
+    .topbar{padding-left:14px;padding-right:14px}
+    .top-row{gap:4px}
+    .brand{font-size:20px;letter-spacing:-0.04em}
+    .theme-switch{gap:1px;padding:2px;height:36px}
+    .ts-btn{padding:0 7px;height:32px;font-size:10.5px;gap:3px}
+    .ts-btn .dot{width:7px;height:7px}
+    .refresh-btn{width:42px;height:44px;margin-right:-4px}
+    .hamb{width:42px;margin-right:-8px}
+    .hamb svg{width:25px;height:25px}
+  }
 
   .top-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
   .co-pill{
@@ -832,6 +851,12 @@
   .tl-badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;flex:none}
   .eq-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .eq-actions .btn{flex:1 1 140px}
+  /* ---------- v17: 장비 상세 정보 수정 폼 ---------- */
+  .eq-edit-card{padding-bottom:14px}
+  .eq-edit-form .field input,.eq-edit-form .field select{background:var(--bg)}
+  .eq-edit-form .detail-cap{margin:10px 2px 2px}
+  .eq-edit-form .kv{padding:9px 0}
+  .eq-edit-card .eq-actions{margin:2px 0 6px}
   .eq-photo{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:10px;background:var(--card)}
   .next-preview{margin:2px 0;background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.45}
   .next-preview.muted{background:var(--mut-bg);color:var(--mut)}
@@ -1017,6 +1042,9 @@
         <button type="button" class="ts-btn" data-act="theme" data-theme="mint" aria-pressed="false"><span class="dot"></span>민트</button>
         <button type="button" class="ts-btn" data-act="theme" data-theme="ktech" aria-pressed="true"><span class="dot"></span>노랑·검정</button>
       </div>
+      <button type="button" class="refresh-btn" id="btnRefresh" data-act="refresh" aria-label="새로고침" title="새로고침">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
+      </button>
       <button type="button" class="hamb" data-act="menu" aria-label="전체 메뉴">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -1411,6 +1439,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     filterCal: 'all',
     sheet: null,
     eqTab: 'info',
+    eqEdit: false,
     resetAsk: false,
     exitAsk: false,
     repairFilterEq: 'all',
@@ -3490,6 +3519,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function eqInfoTabHtml(e, cal, st){
+    /* v17 — 편집 모드: 이 장비 상세가 열려 있고 state.eqEdit 가 켜져 있으면 수정 폼을 그린다 */
+    if(state.eqEdit && state.sheet && state.sheet.kind === 'eq' && state.sheet.arg === e.uid) return eqEditFormHtml(e, cal, st);
     var h = '<div class="detail-card"><div class="detail-top"><div><b class="detail-model">' + esc(e.model) + '</b>' +
       '<span class="detail-sub">' + esc(e.maker) + ' · ' + esc(e.serial) + '</span></div>' +
       '<div class="card-badges">' + (cal ? calBadge(st) : '<span class="badge mut">검사 미등록</span>') + verBadge(e.verification) + delReqBadge(e) + '</div></div>';
@@ -3508,8 +3539,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       '<div class="kv"><span>메모</span><b>' + esc(e.note || '-') + '</b></div>' +
       '<div class="kv"><span>관리 UID</span><b>' + esc(e.uid) + '</b></div></div>';
 
-    /* 확인·삭제 요청 액션 */
-    h += '<div class="eq-actions">';
+    /* 확인·삭제 요청 액션 · v17 정보 수정 */
+    h += '<div class="eq-actions">' +
+      '<button type="button" class="btn btn-md btn-primary" data-act="eq-edit-open" data-id="' + esc(e.uid) + '" id="btnEqEdit">수정</button>';
     if(isAdmin()){
       if(e.verification === 'pending'){
         h += '<button type="button" class="btn btn-md btn-primary" data-act="eq-verify" data-id="' + esc(e.uid) + '">확인·승인</button>' +
@@ -4201,6 +4233,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     state.tab = tab;
     ssSet('kmf_tab', tab);
     state.sheet = null;
+    state.eqEdit = false;
     state.resetAsk = false;
     render();
     window.scrollTo(0, 0);
@@ -4212,6 +4245,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     state.company = code;
     ssSet('kmf_company', code);
     state.sheet = null;
+    state.eqEdit = false;
     state.resetAsk = false;
     invalidateBudgetAck();
     render();
@@ -4223,6 +4257,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(kind === 'eq') state.eqTab = 'info';
     if(kind !== 'certFile') state.certDelAsk = null;
     state.sheet = { kind:kind, arg:arg || null };
+    state.eqEdit = false;
     state.resetAsk = false;
     renderSheet();
     var xb = $('sheetRoot').querySelector('.xbtn');
@@ -4230,6 +4265,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
   function closeSheet(){
     state.sheet = null;
+    state.eqEdit = false;
     state.resetAsk = false;
     state.certDelAsk = null;
     renderSheet();
@@ -5258,7 +5294,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     }
   };
 
-  async function cloudReload(){
+  /* v17 — Cloud.loadAll 성공 시에만 DB 반영. 실패하면 기존 DB(화면 데이터)를 그대로 둔다. */
+  async function reloadCloudData(){
     await Cloud.loadAll();
     DB.active = true;
     if(isCustomer()){
@@ -5266,6 +5303,11 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     } else if(state.company !== 'all' && !COMPANIES[state.company]){
       state.company = 'all';
     }
+    refreshState.lastAt = Date.now();
+  }
+
+  async function cloudReload(){
+    await reloadCloudData();
     render();
   }
 
@@ -5379,6 +5421,184 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var it = getOne('eq', uid); if(!it) return;
     it.deleteRequestedAt = demoNowIso(); saveItem('eq', it); render();
     showToast('삭제 요청을 보냈어요 — 관리자 확인 후 처리됩니다 (시연)');
+  }
+
+  /* =====================================================================
+     v17 — 장비 상세 정보 수정 ([수정] → 편집 모드 → [저장]/[취소])
+     · 고객: 자사 장비의 기본 정보만 (장비명·모델명·제조사·S/N·분류·설치장소·담당자·구입일·메모)
+     · 관리자: 위 기본 정보 + 구분·확인 상태·최근 교정일·정도검사 만료일
+     · company_id · id · 관리 UID · 삭제 요청 필드 · 만들어/확인한 사람 등은 두 역할 모두 잠금
+     ===================================================================== */
+  function eqEditFieldVal(v){ return (v === null || v === undefined || v === '-') ? '' : String(v); }
+  function eqVerifText(v){ return v === 'pending' ? '고객 입력 · 미확인' : (v === 'rejected' ? '반려됨' : '확인됨'); }
+
+  function eqEditFormHtml(e, cal, st){
+    var catVal = (e.cat && e.cat !== '-') ? e.cat : '';
+    var cats = CATS.slice();
+    if(catVal && cats.indexOf(catVal) < 0) cats.push(catVal);
+    var adm = isAdmin();
+    var h = '<div class="detail-card eq-edit-card" id="eqEditCard">' +
+      '<div class="detail-top"><div><b class="detail-model">장비 정보 수정</b>' +
+      '<span class="detail-sub">' + esc(e.model) + ' · ' + esc(e.serial) + '</span></div>' +
+      '<div class="card-badges">' + (cal ? calBadge(st) : '<span class="badge mut">검사 미등록</span>') + verBadge(e.verification) + '</div></div>' +
+      '<div class="detail-cap">기본 정보 <span style="font-weight:600;color:var(--text-3)">( * 필수 )</span></div>' +
+      '<form class="form eq-edit-form" id="eqEditForm" autocomplete="off">' +
+      '<label class="field"><span>장비명</span><input id="eName" type="text" maxlength="80" placeholder="예: 1호기 실내공기질 측정기" value="' + esc(eqEditFieldVal(e.name)) + '"></label>' +
+      '<label class="field"><span>모델명 *</span><input id="eModel" type="text" maxlength="80" placeholder="예: AMOS-100" value="' + esc(eqEditFieldVal(e.model)) + '"></label>' +
+      '<label class="field"><span>제조사</span><input id="eMaker" type="text" maxlength="80" placeholder="예: 케이텍" value="' + esc(eqEditFieldVal(e.maker)) + '"></label>' +
+      '<label class="field"><span>S/N</span><input id="eSerial" type="text" maxlength="80" placeholder="예: AM100-26-001" value="' + esc(eqEditFieldVal(e.serial)) + '"></label>' +
+      '<label class="field"><span>분류</span><select id="eCat"><option value="">선택 안 함</option>' +
+      cats.map(function(c){ return '<option value="' + esc(c) + '"' + (c === catVal ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>설치·사용 장소</span><input id="eLoc" type="text" maxlength="120" placeholder="예: 본사 1층 측정실" value="' + esc(eqEditFieldVal(e.loc)) + '"></label>' +
+      '<label class="field"><span>담당자</span><input id="eOwner" type="text" maxlength="60" placeholder="예: 김민수" value="' + esc(eqEditFieldVal(e.owner)) + '"></label>' +
+      '<label class="field"><span>구입일</span><input id="eBuy" type="date" value="' + esc(e.buyDate || '') + '"></label>' +
+      '<label class="field"><span>메모</span><input id="eNote" type="text" maxlength="200" placeholder="예: 환경부 형식승인 모델" value="' + esc(e.note || '') + '"></label>';
+    if(adm){
+      h += '<div class="detail-cap">관리자 항목</div>' +
+        '<label class="field"><span>구분</span><select id="eOrigin">' +
+        '<option value="kteck"' + (e.originType === 'kteck' ? ' selected' : '') + '>케이텍 납품</option>' +
+        '<option value="third_party"' + (e.originType === 'third_party' ? ' selected' : '') + '>타사 구매</option></select></label>' +
+        '<label class="field"><span>확인 상태</span><select id="eVerif">' +
+        '<option value="verified"' + (e.verification === 'verified' ? ' selected' : '') + '>확인됨</option>' +
+        '<option value="pending"' + (e.verification === 'pending' ? ' selected' : '') + '>고객 입력 · 미확인</option>' +
+        '<option value="rejected"' + (e.verification === 'rejected' ? ' selected' : '') + '>반려됨</option></select></label>' +
+        '<label class="field"><span>최근 교정일</span><input id="eCertDate" type="date" value="' + esc(e.lastCert || '') + '"></label>' +
+        '<label class="field"><span>정도검사 만료일</span><input id="eNextCert" type="date" value="' + esc(e._nextCert || '') + '"></label>' +
+        '<p class="field-note">정도검사·교정 기록이 있는 장비는 «정도검사» 탭의 최신 기록이 기준이에요. 여기 날짜는 장비 기본 정보(cert_date · next_cert_date)에 저장됩니다.</p>';
+    } else {
+      h += '<div class="detail-cap">잠긴 항목 · 관리자만 수정</div>' +
+        '<div class="kv"><span>고객사</span><b>' + esc(coShort(e.company)) + '</b></div>' +
+        '<div class="kv"><span>구분</span><b>' + esc(originText(e.originType)) + '</b></div>' +
+        '<div class="kv"><span>정도검사 만료일</span><b>' + esc(cal && cal.dueDate ? cal.dueDate : '-') + '</b></div>' +
+        '<div class="kv"><span>확인 상태</span><b>' + esc(eqVerifText(e.verification)) + '</b></div>' +
+        '<div class="kv"><span>관리 UID</span><b>' + esc(e.uid) + '</b></div>' +
+        '<p class="field-note">고객사 소속·구분·정도검사 일정·확인 상태는 관리자만 수정할 수 있어요.</p>';
+    }
+    h += '<p class="login-err" id="eqEditErr" role="alert" hidden></p>' +
+      '<div class="eq-actions">' +
+      '<button type="button" class="btn btn-md btn-primary" id="btnEqEditSave" data-act="eq-edit-save" data-id="' + esc(e.uid) + '">저장</button>' +
+      '<button type="button" class="btn btn-md btn-soft" id="btnEqEditCancel" data-act="eq-edit-cancel" data-id="' + esc(e.uid) + '">취소</button>' +
+      '</div>' +
+      '</form></div>' +
+      '<p class="sheet-note" style="margin-top:14px">저장하면 장비 목록과 상세 화면에 바로 반영돼요.</p>';
+    return h;
+  }
+
+  function doEqEditStart(uid){
+    var e = getOne('eq', uid);
+    if(!e) return;
+    state.sheet = { kind:'eq', arg: uid };
+    state.eqTab = 'info';
+    state.eqEdit = true;
+    renderSheet();
+    var sb = document.querySelector('#sheetRoot .sheet-body');
+    if(sb) sb.scrollTop = 0;
+  }
+
+  function doEqEditCancel(uid){
+    state.eqEdit = false;
+    renderSheet();
+    var sb = document.querySelector('#sheetRoot .sheet-body');
+    if(sb) sb.scrollTop = 0;
+  }
+
+  function eqEditErrMsg(err){
+    var code = (err && err.code) ? String(err.code) : '';
+    var m = (err && err.message) ? String(err.message) : (typeof err === 'string' ? err : '');
+    var s = (m + ' ' + code).trim();
+    if(/customer_can_only_edit_equipment_basic|customer_can_only_request_delete|42501|row-level security|permission denied|admin_only/i.test(s))
+      return '수정할 수 없는 항목이 포함되어 있어요. 관리자에게 문의해 주세요.';
+    if(/model_required|23514|23502|null value/i.test(s)) return '모델명은 비워 둘 수 없어요.';
+    if(/failed to fetch|network|load failed|인터넷/i.test(s)) return '인터넷 연결을 확인해 주세요.';
+    if(/[가-힣]/.test(m)) return m;
+    return '잠시 후 다시 시도해 주세요.';
+  }
+
+  function eqEditFail(msg){
+    var el = $('eqEditErr');
+    if(el){ el.hidden = false; el.textContent = msg; }
+    showToast(msg);
+  }
+
+  function doEqEditSave(uid){
+    if(!state.eqEdit) return;
+    var e = getOne('eq', uid);
+    if(!e) return;
+    var model = (val('eModel') || '').trim();
+    if(!model){ eqEditFail('모델명은 꼭 입력해 주세요.'); var em = $('eModel'); if(em) em.focus(); return; }
+    var base = {
+      name: (val('eName') || '').trim(), model: model,
+      maker: (val('eMaker') || '').trim(), serial: (val('eSerial') || '').trim(),
+      cat: val('eCat') || '', loc: (val('eLoc') || '').trim(), owner: (val('eOwner') || '').trim(),
+      buyDate: val('eBuy') || '', note: (val('eNote') || '').trim()
+    };
+    var patch = {
+      model: base.model, name: base.name || null, maker: base.maker || null,
+      serial_no: base.serial || null, category: base.cat || null, location: base.loc || null,
+      owner: base.owner || null, purchased_at: base.buyDate || null, spec_note: base.note || null
+    };
+    var demo = {
+      model: base.model, name: base.name, maker: base.maker || '-', serial: base.serial || '-',
+      cat: base.cat || '-', loc: base.loc || '미지정', owner: base.owner || '-',
+      buyDate: base.buyDate, note: base.note
+    };
+    var certD = null, nextD = null;
+    if(isAdmin()){
+      var origin = val('eOrigin');
+      if(origin === 'kteck' || origin === 'third_party'){ patch.origin_type = origin; demo.originType = origin; }
+      var verif = val('eVerif');
+      if(verif === 'verified' || verif === 'pending' || verif === 'rejected'){
+        patch.verification_status = verif;
+        if(verif === 'verified'){ var ap = adminPatch(); patch.verified_by = ap.verified_by; patch.verified_at = ap.verified_at; }
+        demo.verification = verif;
+      }
+      certD = val('eCertDate') || null;
+      nextD = val('eNextCert') || null;
+      if(certD && nextD && nextD < certD){ eqEditFail('정도검사 만료일은 최근 교정일보다 빠를 수 없어요.'); return; }
+      patch.cert_date = certD;
+      patch.next_cert_date = nextD;
+      demo.lastCert = certD || '';
+    }
+    if(DB.active){ cloudEqUpdate(e, patch); return; }
+    /* 시연 미리보기: 이 브라우저의 시연 장비 데이터에 저장 */
+    var cur = getOne('eq', uid);
+    if(!cur) return;
+    var oldCal = isAdmin() ? calForEq(cur) : null;
+    for(var k in demo){ if(Object.prototype.hasOwnProperty.call(demo, k)) cur[k] = demo[k]; }
+    saveItem('eq', cur);
+    if(isAdmin() && oldCal){
+      /* 시연: 관리자가 교정일·만료일을 바꾸면 이 장비의 시연 정도검사 기록에도 반영 */
+      var ch = false;
+      if(certD && oldCal.lastDate !== certD){ oldCal.lastDate = certD; ch = true; }
+      if(nextD && oldCal.dueDate !== nextD){ oldCal.dueDate = nextD; ch = true; }
+      if(ch) saveItem('cal', oldCal);
+    }
+    state.eqEdit = false;
+    render();
+    var sb = document.querySelector('#sheetRoot .sheet-body'); if(sb) sb.scrollTop = 0;
+    showToast('장비 정보를 저장했어요.');
+  }
+
+  async function cloudEqUpdate(e, patch){
+    showToast('장비 정보 저장 중…');
+    var btn = $('btnEqEditSave'); if(btn) btn.disabled = true;
+    try{
+      await Cloud.updateEquipment(e.uid, patch);
+    }catch(err){
+      if(btn) btn.disabled = false;
+      eqEditFail('장비 정보를 저장하지 못했어요: ' + eqEditErrMsg(err));
+      return;
+    }
+    state.eqEdit = false;
+    refreshState.lastAt = Date.now();
+    try{
+      await cloudReload();
+    }catch(err2){
+      showToast('저장했지만 최신 목록을 불러오지 못했어요. 새로고침을 눌러 주세요.');
+      return;
+    }
+    var sb = document.querySelector('#sheetRoot .sheet-body'); if(sb) sb.scrollTop = 0;
+    showToast('장비 정보를 저장했어요.');
   }
 
   async function doEqMerge(src, dst){
@@ -5721,6 +5941,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     try{ if(SB.client) await SB.client.auth.signOut({ scope: 'local' }); }catch(e){}
     SB.user = null; SB.profile = null;
     pendingRecovery = false;
+    resetRefreshState();
     authView = 'login';
     try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
     document.body.classList.add('sb-login');
@@ -5766,7 +5987,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     try{ if(SB.client) await SB.client.auth.signOut({ scope: 'local' }); }catch(e){}
     SB.user = null; SB.profile = null;
     DB.active = false; DB.eqs = []; DB.cons = []; DB.cals = []; DB.logs = []; DB.repairs = []; DB.conLogs = []; DB.calRecords = []; DB.quoteRequests = []; DB.photoUrls = {};
-    state.role = 'guest'; state.sheet = null; state.resetAsk = false; state.demoPreview = false;
+    state.role = 'guest'; state.sheet = null; state.eqEdit = false; state.resetAsk = false; state.demoPreview = false;
+    resetRefreshState();
     authView = 'login';
     document.body.classList.add('sb-login');
     renderLogin('form');
@@ -5777,7 +5999,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(!supabaseEnabled()) return;
     authView = 'login';
     state.demoPreview = true;
-    state.sheet = null; state.resetAsk = false;
+    state.sheet = null; state.eqEdit = false; state.resetAsk = false;
+    resetRefreshState();
     /* 시연 데이터는 두 회사 코드로 저장되어 있고, 화면에는 시연용 상호(업체상호명 A·B)를 쓴다. */
     COMPANIES = { daehan: '업체상호명 A', ecomac: '업체상호명 B' };
     CO_INFO = {
@@ -5798,7 +6021,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function backToLogin(){
     state.demoPreview = false;
     state.role = 'guest';
-    state.sheet = null; state.resetAsk = false;
+    state.sheet = null; state.eqEdit = false; state.resetAsk = false;
+    resetRefreshState();
     authView = 'login';
     document.body.classList.add('sb-login');
     renderLogin('form');
@@ -5866,6 +6090,144 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   /* =====================================================================
+     15-B. v17 — 새로고침(보던 화면·검색어·스크롤 유지) · 돌아올 때 자동 갱신
+     · 수동: 상단 헤더 새로고침 버튼 → 실 DB(또는 시연 데이터)만 다시 불러와 현재 화면 리렌더
+     · 자동: 다른 앱·탭을 다녀와 다시 보일 때(visibilitychange · focus) —
+             마지막 갱신 후 15초 이상 지났고, 열린 시트/모달·입력 중 포커스가 없을 때만 조용히 1회
+     ===================================================================== */
+  var REFRESH_MIN_GAP_MS = 15000;   /* 자동 갱신 과호출 방지 간격 */
+  var REFRESH_TIMEOUT_MS = 15000;   /* 실 DB 재조회 타임아웃 — 지나면 실패 처리하고 버튼 해제 */
+  var refreshState = { busy:false, lastAt:Date.now(), lastAutoAt:0, seq:0 };
+
+  function setRefreshBusy(on){
+    refreshState.busy = !!on;
+    var b = $('btnRefresh');
+    if(!b) return;
+    b.disabled = !!on;
+    if(on) b.classList.add('loading'); else b.classList.remove('loading');
+    b.setAttribute('aria-busy', on ? 'true' : 'false');
+  }
+  function resetRefreshState(){
+    refreshState.seq++;
+    refreshState.lastAt = Date.now();
+    refreshState.lastAutoAt = 0;
+    setRefreshBusy(false);
+  }
+  function hhmmNow(){
+    var d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function withTimeout(promise, ms){
+    return new Promise(function(resolve, reject){
+      var done = false;
+      var timer = setTimeout(function(){
+        if(done) return;
+        done = true;
+        reject(new Error('시간 초과'));
+      }, ms);
+      Promise.resolve(promise).then(function(v){
+        if(done) return;
+        done = true; clearTimeout(timer); resolve(v);
+      }, function(e){
+        if(done) return;
+        done = true; clearTimeout(timer); reject(e);
+      });
+    });
+  }
+  /* 현재 스크롤 위치를 잡아 두고 화면만 다시 그린다
+     (탭·검색어·고객사 필터·선택 상태는 state 에 그대로 남아 있다) */
+  function renderKeepPosition(){
+    var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+    render();
+    window.scrollTo(0, sy);
+  }
+  /* 입력·확인 모달이 열려 있거나 입력칸에 포커스가 있으면 자동 갱신을 건너뛴다 */
+  function autoRefreshBlocked(){
+    if(state.role === 'guest') return true;
+    if(document.body.classList.contains('sb-login')) return true;
+    if(pendingRecovery || authView !== 'login') return true;
+    if(state.sheet || state.exitAsk || state.resetAsk) return true;
+    if(state.eqEdit) return true;
+    if(document.querySelector('#sheetRoot .sheet, #exitRoot .exit-modal')) return true;
+    var a = document.activeElement;
+    if(a){
+      var tag = (a.tagName || '').toUpperCase();
+      if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || a.isContentEditable) return true;
+    }
+    return false;
+  }
+
+  function doRefreshManual(){
+    if(refreshState.busy) return;
+    if(state.role === 'guest') return;
+    /* 열린 시트·확인 모달은 절대 닫거나 덮어쓰지 않는다 (헤더는 가려지지만 키보드 등 예외 대비) */
+    if(state.sheet || state.exitAsk){ showToast('열려 있는 창을 닫은 뒤 새로고침해 주세요'); return; }
+    if(isDemo()){
+      setRefreshBusy(true);
+      setTimeout(function(){
+        renderKeepPosition();
+        refreshState.lastAt = Date.now();
+        setRefreshBusy(false);
+        showToast('시연 화면을 새로고침했어요 (' + hhmmNow() + ')');
+      }, 450);
+      return;
+    }
+    if(!SB.client || !SB.user) return;
+    setRefreshBusy(true);
+    var token = ++refreshState.seq;
+    var minSpin = new Promise(function(r){ setTimeout(r, 450); });
+    Promise.all([withTimeout(reloadCloudData(), REFRESH_TIMEOUT_MS), minSpin]).then(function(){
+      if(token !== refreshState.seq) return;
+      if(state.role === 'guest' || !SB.user){ setRefreshBusy(false); return; }
+      renderKeepPosition();
+      refreshState.lastAt = Date.now();
+      setRefreshBusy(false);
+      showToast('방금 최신으로 불러왔어요 (' + hhmmNow() + ')');
+    }, function(err){
+      if(token !== refreshState.seq) return;
+      if(state.role === 'guest' || !SB.user){ setRefreshBusy(false); return; }
+      setRefreshBusy(false);
+      var emsg = (err && err.message) ? String(err.message) : '';
+      if(/시간 초과/.test(emsg)) emsg = '응답이 없어요';
+      showToast('새로고침에 실패했어요. 잠시 후 다시 시도해 주세요.' + (emsg ? ' (' + emsg + ')' : ''));
+    });
+  }
+
+  function tryAutoRefresh(){
+    if(refreshState.busy) return;
+    if(document.visibilityState && document.visibilityState !== 'visible') return;
+    if(autoRefreshBlocked()) return;
+    var now = Date.now();
+    if(now - refreshState.lastAt < REFRESH_MIN_GAP_MS) return;
+    if(now - refreshState.lastAutoAt < 1200) return;   /* visibilitychange + focus 중복 호출 방지 */
+    refreshState.lastAutoAt = now;
+    if(isDemo()){
+      refreshState.lastAt = now;
+      renderKeepPosition();
+      return;
+    }
+    if(!SB.client || !SB.user) return;
+    var token = ++refreshState.seq;
+    setRefreshBusy(true);
+    withTimeout(reloadCloudData(), REFRESH_TIMEOUT_MS).then(function(){
+      if(token !== refreshState.seq) return;
+      if(state.role === 'guest' || !SB.user){ setRefreshBusy(false); return; }
+      refreshState.lastAt = Date.now();
+      renderKeepPosition();
+      setRefreshBusy(false);
+    }, function(){
+      if(token !== refreshState.seq) return;
+      if(state.role === 'guest' || !SB.user){ setRefreshBusy(false); return; }
+      setRefreshBusy(false);   /* 실패는 조용히 — 기존 데이터 유지, 토스트 없음 */
+    });
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible') tryAutoRefresh();
+  });
+  window.addEventListener('focus', function(){ tryAutoRefresh(); });
+
+  /* =====================================================================
      16. 이벤트 위임
      ===================================================================== */
   function onClick(e){
@@ -5874,6 +6236,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var act = t.getAttribute('data-act');
 
     if(act === 'tab'){ switchTab(t.getAttribute('data-tab')); }
+    else if(act === 'refresh'){ doRefreshManual(); }
+    else if(act === 'eq-edit-open'){ doEqEditStart(t.getAttribute('data-id')); }
+    else if(act === 'eq-edit-cancel'){ doEqEditCancel(); }
+    else if(act === 'eq-edit-save'){ doEqEditSave(t.getAttribute('data-id')); }
     else if(act === 'role'){ setPreviewRole(t.getAttribute('data-role')); }
     else if(act === 'submit-quote'){ submitQuoteRequest(); }
     else if(act === 'login-submit'){ doLogin(); }
@@ -5932,8 +6298,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'filter-con'){ state.filterCon = t.getAttribute('data-v'); render(); }
     else if(act === 'filter-cal'){ state.filterCal = t.getAttribute('data-v'); render(); }
     else if(act === 'add-eq-submit'){ submitAddEq(); }
-    else if(act === 'eq-tab'){ state.eqTab = t.getAttribute('data-v') || 'info'; renderSheet(); }
-    else if(act === 'eq-back'){ state.eqTab = 'info'; state.sheet = { kind:'eq', arg:t.getAttribute('data-eq') }; renderSheet(); }
+    else if(act === 'eq-tab'){ state.eqEdit = false; state.eqTab = t.getAttribute('data-v') || 'info'; renderSheet(); }
+    else if(act === 'eq-back'){ state.eqEdit = false; state.eqTab = 'info'; state.sheet = { kind:'eq', arg:t.getAttribute('data-eq') }; renderSheet(); }
     else if(act === 'open-repair-add'){ state.sheet = { kind:'repairAdd', arg:t.getAttribute('data-id') || null }; renderSheet(); }
     else if(act === 'open-con-add'){
       var noEqCon = t.getAttribute('data-noeq') === '1';
