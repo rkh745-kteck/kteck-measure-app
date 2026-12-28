@@ -1147,6 +1147,118 @@
   .sg-sub{margin:16px 0 8px;font-size:12.5px;font-weight:800;color:var(--text-2);letter-spacing:-0.01em}
   .sg-note{margin:6px 0 14px;font-size:12px;font-weight:600;color:var(--text-3);line-height:1.55}
 
+  /* ---------- v20: 엑셀 일괄 등록 (파일 업로드 · 붙여넣기 · 자동 컬럼 매칭 · 미리보기) ---------- */
+  .bulk-open-btn{grid-column:1/-1}
+  .bulk-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+  .bulk-set-row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border-radius:14px;padding:11px 14px;font-size:13px;color:var(--text-2);font-weight:600}
+  .bulk-set-row b{color:var(--text);font-weight:800}
+  .bulk-set-field{display:block;min-width:0}
+  .bulk-set-field > span{display:block;font-size:11.5px;font-weight:700;color:var(--text-2);margin:0 2px 5px}
+  .bulk-set-field select,.bulk-sel{
+    width:100%;height:44px;border:0;border-radius:12px;background-color:var(--card);color:var(--text);
+    padding:0 34px 0 12px;font-size:13.5px;font-weight:600;appearance:none;-webkit-appearance:none;
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238B95A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>');
+    background-repeat:no-repeat;background-position:right 12px center;background-size:16px;
+  }
+  @media (max-width:520px){ .bulk-set{grid-template-columns:1fr} }
+  .bulk-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:2px 0 10px}
+  .bulk-tab{height:48px;border:0;border-radius:12px;background:var(--card);color:var(--text-2);font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:0 6px}
+  .bulk-tab svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .bulk-tab.on{background:var(--text);color:var(--bg)}
+  .bulk-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .bulk-tools .btn{flex:1 1 auto;min-width:150px}
+  .bulk-drop{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:12px 12px 12px 14px;margin-bottom:8px}
+  .bulk-drop-ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--text)}
+  .bulk-drop-ic svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .bulk-drop-tx{flex:1;min-width:0}
+  .bulk-drop-tx b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bulk-drop-tx small{display:block;font-size:11px;font-weight:600;color:var(--text-2);margin-top:1px;line-height:1.4}
+  .bulk-pick-btn{flex:none;height:44px;padding:0 14px;border-radius:12px;font-size:13px;cursor:pointer}
+  .bulk-file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .bulk-paste{display:block;width:100%;min-height:132px;border:0;border-radius:14px;background:var(--card);padding:12px 12px;font-size:12.5px;line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans KR',monospace;color:var(--text);resize:vertical;white-space:pre;overflow:auto}
+  .bulk-paste::placeholder{color:var(--text-3);white-space:pre-wrap}
+  .bulk-paste-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+  .bulk-hint{font-size:11.5px;font-weight:600;color:var(--text-3);line-height:1.4}
+  .bulk-err{margin:8px 2px 0;font-size:12.5px;font-weight:700;color:var(--bad);line-height:1.5}
+  .bulk-note{margin:8px 0 0;border-radius:12px;padding:10px 12px;background:var(--mut-bg);color:var(--mut);font-size:12px;font-weight:700;line-height:1.5}
+  .bulk-note.warn{background:var(--warn-bg);color:var(--warn)}
+  .bulk-note.bad{background:var(--bad-bg);color:var(--bad)}
+  .bulk-loading{padding:16px;text-align:center;font-size:13px;font-weight:700;color:var(--text-2)}
+  .bulk-sheet-sel{display:block;margin-top:8px}
+  .bulk-sheet-sel > span{display:block;font-size:11.5px;font-weight:700;color:var(--text-2);margin:0 2px 5px}
+  .bulk-sec{margin-top:6px}
+  .bulk-sec-cap{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--text);letter-spacing:-.01em;margin:16px 2px 7px}
+  .bulk-sec-cap small{font-size:11px;font-weight:600;color:var(--text-3)}
+  .bulk-head-row{margin:0}
+  .bulk-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bulk-map-item{display:block;min-width:0}
+  .bulk-map-item > span{display:block;font-size:11.5px;font-weight:700;color:var(--text-2);margin:0 2px 4px}
+  .bulk-map-item select{
+    width:100%;height:42px;border:0;border-radius:12px;background-color:var(--card);color:var(--text);
+    padding:0 30px 0 10px;font-size:12.5px;font-weight:600;appearance:none;-webkit-appearance:none;
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238B95A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>');
+    background-repeat:no-repeat;background-position:right 9px center;background-size:15px;
+  }
+  .bulk-map-item.miss select{box-shadow:inset 0 0 0 1.5px var(--bad)}
+  .bulk-map-item.miss > span{color:var(--bad)}
+  .bulk-sum-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+  .bulk-sum{font-size:12.5px;font-weight:600;color:var(--text-2);line-height:1.5}
+  .bulk-sum b{color:var(--text);font-weight:800}
+  .txt-mut{color:var(--text-2);font-weight:700}
+  .bulk-sum-btns{display:flex;gap:6px}
+  .bulk-sum-btns .btn{height:36px;padding:0 10px;font-size:12px}
+  .bulk-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;background:var(--card);border:1px solid var(--line-2)}
+  .bulk-table{width:100%;border-collapse:collapse;min-width:940px;font-size:12px}
+  .bulk-table th{background:var(--card-2);color:var(--text-2);font-size:11px;font-weight:800;text-align:left;padding:8px 8px;white-space:nowrap;border-bottom:1px solid var(--line-2)}
+  .bulk-table td{padding:7px 8px;border-bottom:1px solid var(--line-2);vertical-align:top;white-space:nowrap;color:var(--text)}
+  .bulk-table tr:last-child td{border-bottom:0}
+  .bulk-table .b-num{color:var(--text-3);font-weight:700;text-align:right}
+  .bulk-table .b-strong{font-weight:800}
+  .bulk-table .b-long{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+  .bulk-table small.b-auto{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:99px;background:var(--ok-bg);color:var(--ok);font-size:9.5px;font-weight:800}
+  .bulk-table th.bulk-chk-cell{padding:0}
+  .bulk-chk-cell{width:44px;min-width:44px;text-align:center;padding:0}
+  .bulk-chk{width:22px;height:22px;margin:8px auto;display:block;accent-color:var(--text);cursor:pointer}
+  .bulk-chk:disabled{cursor:not-allowed;opacity:.4}
+  .bulk-row.off td{opacity:.5}
+  .bulk-row.off td.bulk-chk-cell{opacity:1}
+  .bulk-row.fatal td{background:var(--bad-bg)}
+  .bulk-table td.b-status{white-space:normal;min-width:170px;max-width:240px}
+  .bulk-wline{display:flex;align-items:flex-start;gap:5px;line-height:1.35;margin-top:3px}
+  .bulk-wline:first-child{margin-top:0}
+  .bulk-wtxt{font-size:11px;font-weight:600;color:var(--text-2);white-space:normal;word-break:keep-all}
+  .bulk-badge{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:99px;font-size:10px;font-weight:800;white-space:nowrap;flex:none}
+  .bulk-badge.ok{background:var(--ok-bg);color:var(--ok)}
+  .bulk-badge.warn{background:var(--warn-bg);color:var(--warn)}
+  .bulk-badge.bad{background:var(--bad-bg);color:var(--bad)}
+  .bulk-badge.mut{background:var(--mut-bg);color:var(--mut)}
+  .bulk-legend{margin:8px 2px 0;font-size:11px;font-weight:600;color:var(--text-3);line-height:1.5}
+  .bulk-foot{flex:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+  .bulk-foot .btn[disabled]{opacity:.45}
+  .bulk-foot-note{font-size:11.5px;font-weight:700;color:var(--text-2);text-align:center;margin:0 0 6px;line-height:1.4}
+  .bulk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .bulk-prog{margin-bottom:8px}
+  .bulk-result{border-radius:18px;padding:18px 16px 16px;text-align:center;margin:4px 0 12px;background:var(--ok-bg);color:var(--ok)}
+  .bulk-result.part{background:var(--warn-bg);color:var(--warn)}
+  .bulk-result.fail{background:var(--bad-bg);color:var(--bad)}
+  .bulk-res-ic{width:48px;height:48px;margin:0 auto 8px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+  .bulk-res-ic svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .bulk-res-ic .alert-ic{width:26px;height:26px;color:currentColor}
+  .bulk-result b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .bulk-result small{display:block;margin-top:4px;font-size:12px;font-weight:600;opacity:.85}
+  .bulk-fail-list,.bulk-ok-list{margin-top:10px;background:var(--card);border-radius:16px;padding:12px 14px}
+  .bulk-fail-list .bulk-sec-cap,.bulk-ok-list .bulk-sec-cap{margin:0 0 6px}
+  .bulk-fail-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}
+  .bulk-fail-row:first-of-type{border-top:0}
+  .bulk-fail-row b{color:var(--text-2);font-weight:800;flex:none}
+  .bulk-fail-row span{font-weight:700;min-width:0;overflow-wrap:anywhere}
+  .bulk-fail-row small{flex-basis:100%;font-size:11.5px;font-weight:600;color:var(--bad)}
+  .bulk-ok-row{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:12.5px}
+  .bulk-ok-row:first-of-type{border-top:0}
+  .bulk-ok-row span{color:var(--text-3);font-weight:700;flex:none;width:38px}
+  .bulk-ok-row b{font-weight:800;min-width:0;overflow-wrap:anywhere}
+  .bulk-res-btns{display:grid;gap:8px;margin-top:14px}
+
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -2393,6 +2505,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       '<div class="head-actions">' +
       '<button type="button" class="btn btn-md btn-soft" data-act="export-open" id="btnExport">' + IC.csv + ' 내보내기</button>' +
       '<button type="button" class="btn btn-md btn-primary" data-act="quick" data-q="add" id="btnAddEq">' + (isCustomer() ? '+ 내 장비 등록' : '+ 장비등록') + '</button>' +
+      '<button type="button" class="btn btn-md btn-ghost bulk-open-btn" data-act="bulk-open" id="btnBulkOpen">' + IC.xls + ' 엑셀 일괄 등록</button>' +
       '</div>';
     if(!all.length){
       return h + emptyBox('등록된 장비가 없어요', isCustomer() ? '“+ 내 장비 등록”으로 첫 장비를 등록해 보세요.' : '“+ 장비등록”으로 첫 장비를 등록해 보세요.');
@@ -2912,6 +3025,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     });
     h += '</nav><div class="drawer-sep"></div><div class="drawer-cap">바로가기</div><div class="drawer-list">';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="add" id="menuAddEq">' + IC.qAdd + '<span>' + (isCustomer() ? '내 장비 등록' : '장비등록') + '</span></button>';
+    h += '<button type="button" class="drawer-item" data-act="bulk-open" id="menuBulk">' + IC.xls + '<span>엑셀 일괄 등록</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="conadd" id="menuConAdd">' + IC.qConAdd + '<span>소모품 추가</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="repairadd" id="menuRepairAdd">' + IC.qRepair + '<span>수리 추가</span></button>';
     h += '<button type="button" class="drawer-item" data-act="repairs-open" id="menuRepairList">' + IC.clip + '<span>수리이력</span>' + (getRepairs().filter(inCo).length ? '<span class="dcount">' + getRepairs().filter(inCo).length + '건</span>' : '') + '</button>';
@@ -4323,6 +4437,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(sh.kind === 'pwchg') html = sheetPwChange();
     else if(sh.kind === 'export') html = sheetExport();
     else if(sh.kind === 'signups') html = sheetSignups();
+    else if(sh.kind === 'bulk') html = sheetBulk();
     root.innerHTML = html;
     var sb = root.querySelector('.sheet-body');
     if(sb && keepScroll) sb.scrollTop = keepScroll;
@@ -4331,6 +4446,772 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(cf0 && state.certDelAsk !== cf0.uid && (!certPreview || certPreview.uid !== cf0.uid || (!certPreview.url && !certPreview.loading && !certPreview.error))) loadCertPreview(cf0);
     }
   }
+
+  /* =====================================================================
+     v20 — 엑셀 일괄 등록 (파일 업로드 · 엑셀 붙여넣기 · 자동 컬럼 매칭 · 표준 양식)
+     ===================================================================== */
+  var BULK_XLSX_LOCAL = './lib/xlsx.full.min.js';
+  var BULK_XLSX_CDN = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+  var BULK_FIELDS = [
+    { key:'name', label:'장비명', short:'장비명', aliases:['장비명','기기명','품명','장비','장비이름','기기이름','장비명칭','기기명칭','자산명','명칭','name','equipmentname','equipname','device','devicename'] },
+    { key:'model', label:'모델명 *', short:'모델명', aliases:['모델명','모델','형식','기종','기종명','형식명','형명','모델번호','장비모델','기기모델','model','modelname','modelno','type'] },
+    { key:'maker', label:'제조사', short:'제조사', aliases:['제조사','제조사명','제조회사','제조업체','제조원','메이커','제작사','제작회사','maker','manufacturer','brand'] },
+    { key:'serial', label:'시리얼 (S/N)', short:'시리얼', aliases:['시리얼','시리얼번호','시리얼넘버','시리얼no','sn','serial','serialno','serialnumber','제조번호','제조넘버','기번','기기번호','장비번호','관리번호','자산번호'] },
+    { key:'category', label:'분류 (분야)', short:'분류', aliases:['분야','구분','카테고리','분류','분류명','장비분류','분야명','종류','구분명','category','cat','field','class'] },
+    { key:'loc', label:'설치위치', short:'설치위치', aliases:['설치위치','설치장소','설치사용장소','위치','사용처','현장','장소','설치지','보관장소','현장명','location','loc','site','place'] },
+    { key:'lastCert', label:'최근 교정일', short:'최근교정일', aliases:['최근교정일','최근검사일','최근정도검사일','최근교정일자','최근검사일자','교정일','교정일자','검사일','검사일자','정도검사일','정도검사일자','검교정일','최근교정','정기검사일','교정일시','lastcal','lastcert','caldate','certdate','lastcaldate','lastcertdate'] },
+    { key:'nextCert', label:'차기 교정일', short:'차기교정일', aliases:['차기교정일','차기검사일','차기정도검사일','차기검사예정일','차기교정예정일','다음교정일','다음검사일','만료일','만료일자','교정만료일','검사만료일','정도검사만료일','유효기간만료일','유효기간','예정일','교정예정일','검사예정일','차기교정','차기검사','nextcal','nextcert','nextdue','duedate','validuntil','expiry','expiration','nextcaldate','nextcertdate'] },
+    { key:'cycle', label:'교정주기', short:'교정주기', aliases:['주기','교정주기','검사주기','정도검사주기','교정검사주기','주기개월','주기월수','교정기간','cycle','period','cyclemonth','calcycle','interval'] },
+    { key:'note', label:'비고', short:'비고', aliases:['비고','메모','참고','참고사항','비고란','특이사항','기타','note','memo','remark','remarks','comment'] }
+  ];
+  var BULK_TEMPLATE_COLS = ['장비명','모델명','제조사','시리얼','분류','설치위치','최근교정일','차기교정일','교정주기','비고'];
+  var BULK_TEMPLATE_EXAMPLE = ['예시) 1호기 실내공기질 측정기','AMOS-100','케이텍','AM100-26-001','대기·실내공기질','본사 1층 측정실','2026-03-15','2027-03-15','12개월','예시 행 — 삭제 후 사용하세요'];
+  var BULK_LIB = { state:'idle', promise:null };
+  var BULK_SEQ = 0;
+  var BULK = {};
+  function resetBulk(){
+    BULK = {
+      tab:'file', company:bulkDefaultCompany(), origin:'kteck', pasteText:'', fileName:'', fileSize:0, fileErr:'', loading:false,
+      sheets:[], sheetIdx:0, raw:null, sourceKind:'', headerCands:[], headerIdx:-1, headerFallback:false,
+      colCount:0, map:null, items:[], checked:{}, busy:false, progress:null, result:null
+    };
+  }
+  function bulkCompanyOptions(){
+    var out = [];
+    Object.keys(COMPANIES).forEach(function(c){ if(c !== 'all') out.push(c); });
+    return out;
+  }
+  function bulkDefaultCompany(){
+    if(isCustomer()) return state.company;
+    if(state.company !== 'all' && COMPANIES[state.company]) return state.company;
+    var opts = bulkCompanyOptions();
+    return opts.length ? opts[0] : '';
+  }
+  function bulkNormHeader(s){
+    return String(s == null ? '' : s)
+      .replace(/\([^)]*\)/g, '').replace(/\[[^\]]*\]/g, '')
+      .replace(/\s+/g, '')
+      .replace(/[.,:;※*#"'`~/\\|_\-+·•()[\]{}<>《》]/g, '')
+      .toLowerCase();
+  }
+  function bulkScoreAlias(h, a){
+    if(!h || !a) return 0;
+    if(h === a) return 1000;
+    if(a.length >= 2 && h.indexOf(a) >= 0) return 100 + a.length * 4;
+    if(h.length >= 2 && a.indexOf(h) >= 0) return 60 + h.length * 2;
+    return 0;
+  }
+  function bulkMatchHeader(hRaw){
+    var h = bulkNormHeader(hRaw);
+    if(!h) return null;
+    var bestKey = null, bestScore = 0;
+    for(var i = 0; i < BULK_FIELDS.length; i++){
+      var f = BULK_FIELDS[i];
+      if(!f._a) f._a = f.aliases.map(bulkNormHeader);
+      var sc = 0;
+      for(var j = 0; j < f._a.length; j++){
+        var s = bulkScoreAlias(h, f._a[j]);
+        if(s > sc) sc = s;
+      }
+      if(sc && sc < 1000){
+        if(/(차기|다음|만료|예정|유효|next|due|expir|valid)/i.test(h)){
+          if(f.key === 'nextCert') sc += 300;
+          else if(f.key === 'lastCert') sc = Math.max(0, sc - 200);
+        }
+        if(/(최근|현재|last|latest)/i.test(h) && f.key === 'lastCert') sc += 150;
+      }
+      if(sc > bestScore){ bestScore = sc; bestKey = f.key; }
+    }
+    return bestScore >= 60 ? { key:bestKey, score:bestScore } : null;
+  }
+  function bulkCellText(v){
+    if(v === null || v === undefined) return '';
+    if(typeof v === 'string') return v.trim();
+    if(typeof v === 'number') return isFinite(v) ? String(v) : '';
+    if(typeof v === 'boolean') return v ? 'TRUE' : 'FALSE';
+    return String(v).trim();
+  }
+  function bulkPad2(n){ return (n < 10 ? '0' : '') + n; }
+  function bulkValidYmd(y, m, d){
+    if(!(y >= 1900 && y <= 2200) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return '';
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    if(dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return '';
+    return y + '-' + bulkPad2(m) + '-' + bulkPad2(d);
+  }
+  function bulkExcelSerialToIso(n){
+    if(typeof n !== 'number' || !isFinite(n)) return '';
+    if(n < 20000 || n > 80000) return '';
+    var whole = Math.floor(n);
+    var dt = new Date(Date.UTC(1899, 11, 30) + whole * 86400000);
+    return bulkValidYmd(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  }
+  function bulkDateRes(y, m, d, raw){
+    var iso = bulkValidYmd(parseInt(y, 10), parseInt(m, 10), parseInt(d, 10));
+    return iso ? { iso:iso, raw:raw, err:'' } : { iso:'', raw:raw, err:raw };
+  }
+  function bulkParseDate(v){
+    if(v === null || v === undefined) return { iso:'', raw:'', err:'' };
+    if(typeof v === 'number'){
+      var isoN = bulkExcelSerialToIso(v);
+      return isoN ? { iso:isoN, raw:String(v), err:'' } : { iso:'', raw:String(v), err:String(v) };
+    }
+    var raw = String(v).trim();
+    if(!raw) return { iso:'', raw:'', err:'' };
+    var s = raw.replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+               .replace(/[．。]/g, '.').replace(/[／]/g, '/').replace(/[－]/g, '-')
+               .replace(/\s+/g, ' ').trim();
+    var m = s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?:[T ].*)?$/);
+    if(m) return bulkDateRes(m[1], m[2], m[3], raw);
+    m = s.match(/^(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일?$/);
+    if(m) return bulkDateRes(m[1], m[2], m[3], raw);
+    m = s.match(/^(\d{2})[-./](\d{1,2})[-./](\d{1,2})$/);
+    if(m){
+      var yy = parseInt(m[1], 10), y4 = yy >= 70 ? 1900 + yy : 2000 + yy;
+      return bulkDateRes(y4, m[2], m[3], raw);
+    }
+    m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+    if(m) return bulkDateRes(m[1], m[2], m[3], raw);
+    m = s.match(/^(\d{1,2})[-./](\d{1,2})[-./](\d{4})$/);
+    if(m) return bulkDateRes(m[3], m[1], m[2], raw);
+    if(/^\d{5}(\.\d+)?$/.test(s)){
+      var iso = bulkExcelSerialToIso(parseFloat(s));
+      if(iso) return { iso:iso, raw:raw, err:'' };
+    }
+    return { iso:'', raw:raw, err:raw };
+  }
+  function bulkNumText(n){ return String(Math.round(n * 100) / 100); }
+  function bulkParseCycle(v){
+    if(v === null || v === undefined) return { ok:false, months:0, days:0, text:'' };
+    if(typeof v === 'number'){
+      if(!(v > 0)) return { ok:false, months:0, days:0, text:'' };
+      return v >= 100 ? { ok:true, months:0, days:Math.round(v), text:Math.round(v) + '일' }
+                      : { ok:true, months:Math.round(v), days:0, text:Math.round(v) + '개월' };
+    }
+    var raw = String(v).trim();
+    if(!raw) return { ok:false, months:0, days:0, text:'' };
+    var s = raw.replace(/\s+/g, '').replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).toLowerCase();
+    var m = s.match(/^(\d+(?:\.\d+)?)(년|개월|월|일|years?|yrs?|y|months?|mos?|m|days?|d)?(마다|간격|주기)?$/);
+    if(!m) return { ok:false, months:0, days:0, text:'' };
+    var n = parseFloat(m[1]), u = m[2] || '';
+    if(!(n > 0)) return { ok:false, months:0, days:0, text:'' };
+    if(/^(년|year|years|yr|yrs|y)$/.test(u)) return { ok:true, months:n * 12, days:0, text:bulkNumText(n) + '년 (' + bulkNumText(n * 12) + '개월)' };
+    if(/^(개월|월|month|months|mo|mos|m)$/.test(u)) return { ok:true, months:n, days:0, text:bulkNumText(n) + '개월' };
+    if(/^(일|day|days|d)$/.test(u)) return { ok:true, months:0, days:n, text:bulkNumText(n) + '일' };
+    if(n >= 100) return { ok:true, months:0, days:n, text:bulkNumText(n) + '일' };
+    return { ok:true, months:n, days:0, text:bulkNumText(n) + '개월' };
+  }
+  function bulkSerialKey(s){
+    var k = String(s == null ? '' : s).trim().toUpperCase().replace(/\s+/g, '');
+    if(!k || k === '-' || k === 'N/A' || k === 'NA' || k === '없음') return '';
+    return k;
+  }
+  function bulkDetectDelim(text){
+    var lines = String(text || '').split(/\r?\n/).slice(0, 8);
+    var counts = { '\t':0, ',':0, ';':0 };
+    lines.forEach(function(ln){
+      var inQ = false;
+      for(var i = 0; i < ln.length; i++){
+        var ch = ln.charAt(i);
+        if(ch === '"') inQ = !inQ;
+        else if(!inQ && counts.hasOwnProperty(ch)) counts[ch]++;
+      }
+    });
+    var best = '\t', bestN = -1;
+    ['\t', ',', ';'].forEach(function(d){ if(counts[d] > bestN){ bestN = counts[d]; best = d; } });
+    return bestN > 0 ? best : '\t';
+  }
+  function bulkParseDelimited(text, delim){
+    var s = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    if(!delim) delim = bulkDetectDelim(s);
+    var rows = [], row = [], field = '', inQ = false, i = 0, n = s.length;
+    for(i = 0; i < n; i++){
+      var ch = s.charAt(i);
+      if(inQ){
+        if(ch === '"'){
+          if(s.charAt(i + 1) === '"'){ field += '"'; i++; }
+          else inQ = false;
+        } else field += ch;
+      } else if(ch === '"' && field === ''){ inQ = true; }
+      else if(ch === delim){ row.push(field); field = ''; }
+      else if(ch === '\r'){ /* skip */ }
+      else if(ch === '\n'){ row.push(field); field = ''; rows.push(row); row = []; }
+      else field += ch;
+    }
+    if(field !== '' || row.length){ row.push(field); rows.push(row); }
+    while(rows.length){
+      var last = rows[rows.length - 1];
+      var hasAny = last.some(function(c){ return String(c == null ? '' : c).trim() !== ''; });
+      if(hasAny) break;
+      rows.pop();
+    }
+    return rows;
+  }
+  function bulkRowHasContent(row){
+    if(!row) return false;
+    for(var i = 0; i < row.length; i++){ if(bulkCellText(row[i]) !== '') return true; }
+    return false;
+  }
+  function bulkDecodeText(buf){
+    var u8 = new Uint8Array(buf);
+    try{ return new TextDecoder('utf-8', { fatal:true }).decode(u8).replace(/^\uFEFF/, ''); }
+    catch(e){
+      try{ return new TextDecoder('euc-kr').decode(u8); }
+      catch(e2){ return new TextDecoder('utf-8').decode(u8); }
+    }
+  }
+  function bulkLoadXlsx(){
+    if(window.XLSX && window.XLSX.read) return Promise.resolve(window.XLSX);
+    if(BULK_LIB.promise) return BULK_LIB.promise;
+    BULK_LIB.promise = new Promise(function(resolve, reject){
+      function trySrc(src, isLast){
+        var sc = document.createElement('script');
+        sc.src = src; sc.async = true;
+        sc.onload = function(){
+          if(window.XLSX && window.XLSX.read){ BULK_LIB.state = 'ready'; resolve(window.XLSX); }
+          else { BULK_LIB.promise = null; BULK_LIB.state = 'error'; reject(new Error('엑셀 파일을 읽는 기능을 불러오지 못했어요. CSV·붙여넣기를 이용해 주세요.')); }
+        };
+        sc.onerror = function(){
+          try{ if(sc.parentNode) sc.parentNode.removeChild(sc); }catch(e){}
+          if(!isLast) trySrc(BULK_XLSX_CDN, true);
+          else { BULK_LIB.promise = null; BULK_LIB.state = 'error'; reject(new Error('엑셀 파일을 읽는 기능을 불러오지 못했어요. 인터넷 연결을 확인하거나 CSV·붙여넣기를 이용해 주세요.')); }
+        };
+        document.head.appendChild(sc);
+      }
+      trySrc(BULK_XLSX_LOCAL, false);
+    });
+    return BULK_LIB.promise;
+  }
+  function bulkReadWorkbook(wb){
+    var X = window.XLSX;
+    var sheets = [];
+    (wb.SheetNames || []).forEach(function(nm){
+      var ws = wb.Sheets[nm];
+      if(!ws || !X) return;
+      var aoa = [];
+      try{ aoa = X.utils.sheet_to_json(ws, { header:1, raw:true, defval:'', blankrows:true }); }catch(e){ aoa = []; }
+      while(aoa.length && !bulkRowHasContent(aoa[aoa.length - 1])) aoa.pop();
+      if(aoa.length) sheets.push({ name: nm, rows: aoa });
+    });
+    return sheets;
+  }
+  function bulkDetectHeader(rows, cands){
+    var bestIdx = -1, bestScore = 0;
+    cands.forEach(function(idx){
+      var row = rows[idx] || [];
+      var used = {}, score = 0;
+      for(var c = 0; c < Math.min(row.length, 60); c++){
+        var m = bulkMatchHeader(row[c]);
+        if(m && !used[m.key]){ used[m.key] = true; score += Math.min(m.score, 120); }
+      }
+      if(score > bestScore){ bestScore = score; bestIdx = idx; }
+    });
+    return { idx: bestScore >= 120 ? bestIdx : -1, score: bestScore };
+  }
+  function bulkHeaderText(idx){
+    var row = BULK.raw[idx] || [];
+    var parts = [];
+    for(var c = 0; c < Math.min(row.length, 8); c++){ var t = bulkCellText(row[c]); if(t) parts.push(t); }
+    return parts.join(' · ').slice(0, 80);
+  }
+  function bulkColLabel(c){
+    var h = (BULK.raw[BULK.headerIdx] || [])[c];
+    var t = bulkCellText(h);
+    return xlsxColName(c) + '열 · ' + (t || '(제목 없음)');
+  }
+  function bulkAutoMap(){
+    var map = {};
+    BULK_FIELDS.forEach(function(f){ map[f.key] = -1; });
+    var header = BULK.raw[BULK.headerIdx] || [];
+    var cands = [];
+    for(var c = 0; c < BULK.colCount; c++){
+      var m = bulkMatchHeader(header[c]);
+      if(m) cands.push({ c:c, key:m.key, score:m.score });
+    }
+    cands.sort(function(a, b){ return (b.score - a.score) || (a.c - b.c); });
+    var usedF = {}, usedC = {};
+    cands.forEach(function(x){
+      if(usedF[x.key] || usedC[x.c]) return;
+      map[x.key] = x.c; usedF[x.key] = true; usedC[x.c] = true;
+    });
+    BULK.map = map;
+  }
+  function bulkApplyTable(rows, sourceKind){
+    BULK.raw = rows || []; BULK.sourceKind = sourceKind || ''; BULK.result = null; BULK.progress = null;
+    BULK.colCount = 0;
+    BULK.raw.forEach(function(r){ if(r && r.length > BULK.colCount) BULK.colCount = Math.min(r.length, 60); });
+    BULK.headerCands = [];
+    for(var i = 0; i < BULK.raw.length && BULK.headerCands.length < 5; i++){
+      if(bulkRowHasContent(BULK.raw[i])) BULK.headerCands.push(i);
+    }
+    var det = bulkDetectHeader(BULK.raw, BULK.headerCands);
+    if(det.idx >= 0){ BULK.headerIdx = det.idx; BULK.headerFallback = false; }
+    else if(BULK.headerCands.length){ BULK.headerIdx = BULK.headerCands[0]; BULK.headerFallback = true; }
+    else { BULK.headerIdx = -1; BULK.headerFallback = false; }
+    if(BULK.headerIdx >= 0) bulkAutoMap();
+    bulkRebuild();
+  }
+  function bulkRebuild(){
+    BULK.items = []; BULK.checked = {};
+    if(!BULK.raw || BULK.headerIdx < 0 || !BULK.map) return;
+    var map = BULK.map;
+    var maxC = BULK.colCount;
+    var existing = DB.active ? DB.eqs : getEqs();
+    var serialMap = {};
+    existing.forEach(function(e){
+      if(e.company !== BULK.company) return;
+      var k = bulkSerialKey(e.serial); if(k && !serialMap[k]) serialMap[k] = e;
+    });
+    var seen = {}, items = [], checked = {};
+    for(var r = BULK.headerIdx + 1; r < BULK.raw.length; r++){
+      var row = BULK.raw[r];
+      if(!bulkRowHasContent(row)) continue;
+      var getc = function(key){
+        var c = map[key];
+        if(c === undefined || c === null || c < 0 || c >= maxC) return '';
+        return bulkCellText(row[c]);
+      };
+      var name = getc('name'), model = getc('model'), maker = getc('maker'), serial = getc('serial');
+      var cat = getc('category'), loc = getc('loc'), note = getc('note');
+      var lastRaw = getc('lastCert'), nextRaw = getc('nextCert'), cycleRaw = getc('cycle');
+      var lastP = bulkParseDate(lastRaw), nextP = bulkParseDate(nextRaw), cycP = bulkParseCycle(cycleRaw);
+      var lastCert = lastP.iso, nextCert = nextP.iso, autoNext = false;
+      if(!nextCert && lastCert && cycP.ok){
+        nextCert = cycP.months ? addMonths(lastCert, cycP.months) : (cycP.days ? addDays(lastCert, cycP.days) : '');
+        autoNext = !!nextCert;
+      }
+      var warnings = [], fatal = false;
+      if(!model){ fatal = true; warnings.push({ kind:'bad', text:'모델명 없음 — 등록 불가' }); }
+      var isExample = /^예시/.test(name) || /예시\s*행/.test(note);
+      if(isExample) warnings.push({ kind:'mut', text:'양식 예시 행' });
+      if(lastP.err) warnings.push({ kind:'warn', text:'최근교정일 해석 불가 «' + lastP.raw + '» — 빈 값으로 저장' });
+      if(nextP.err) warnings.push({ kind:'warn', text:'차기교정일 해석 불가 «' + nextP.raw + '» — 빈 값으로 저장' });
+      if(cycleRaw && !cycP.ok) warnings.push({ kind:'warn', text:'교정주기 해석 불가 «' + cycleRaw + '»' });
+      if(lastCert && nextCert && nextCert < lastCert) warnings.push({ kind:'warn', text:'차기교정일이 최근교정일보다 빠름' });
+      if(cycP.ok && !lastCert && !nextCert) warnings.push({ kind:'mut', text:'교정주기만 입력 — 날짜가 없어 계산 안 함' });
+      var sk = bulkSerialKey(serial);
+      var dupEx = (sk && serialMap[sk]) ? serialMap[sk] : null;
+      var dupFile = (sk && seen[sk]) ? seen[sk] : null;
+      if(sk && !seen[sk]) seen[sk] = { rowNo:r + 1, model:model };
+      if(dupEx) warnings.push({ kind:'warn', text:'시리얼 중복 — 기존 장비 «' + dupEx.model + '»' + (dupEx.serial && dupEx.serial !== '-' ? ' (' + dupEx.serial + ')' : '') });
+      if(dupFile) warnings.push({ kind:'warn', text:'시리얼 중복 — ' + dupFile.rowNo + '행 «' + dupFile.model + '»와 같음' });
+      var hasWarn = warnings.some(function(w){ return w.kind === 'warn'; });
+      var it = {
+        rowIndex:r, rowNo:r + 1, name:name, model:model, maker:maker, serial:serial, cat:cat, loc:loc, note:note,
+        lastCert:lastCert, nextCert:nextCert, autoNext:autoNext, cycleText:cycP.ok ? cycP.text : '',
+        lastRaw:lastRaw, nextRaw:nextRaw, cycleRaw:cycleRaw, warnings:warnings, fatal:fatal, isExample:isExample,
+        hasWarn:hasWarn, selectable:!fatal
+      };
+      items.push(it);
+      if(!fatal && !isExample && !dupEx && !dupFile) checked[String(r)] = true;
+    }
+    BULK.items = items;
+    BULK.checked = checked;
+  }
+  function bulkSummary(){
+    var total = BULK.items.length, sel = 0, warn = 0, bad = 0, ex = 0;
+    BULK.items.forEach(function(it){
+      var on = !!BULK.checked[String(it.rowIndex)];
+      if(it.fatal) bad++; else if(it.isExample) ex++;
+      if(it.hasWarn) warn++;
+      if(on) sel++;
+    });
+    return { total:total, sel:sel, warn:warn, bad:bad, ex:ex, off:total - sel };
+  }
+  function bulkSummaryHtml(sm){
+    return '인식 <b>' + sm.total + '행</b> · 선택 <b>' + sm.sel + '대</b>' +
+      (sm.warn ? ' · <span class="txt-warn">주의 ' + sm.warn + '</span>' : '') +
+      (sm.off ? ' · <span class="txt-mut">제외 ' + sm.off + '</span>' : '');
+  }
+  function bulkToggleAll(on){
+    if(BULK.busy) return;
+    BULK.items.forEach(function(it){ if(it.selectable) BULK.checked[String(it.rowIndex)] = !!on; });
+    renderSheet();
+  }
+  function bulkStatusHtml(it){
+    if(!it.warnings.length) return '<span class="bulk-badge ok">정상</span>';
+    var h = '';
+    it.warnings.forEach(function(w){
+      var lb = w.kind === 'bad' ? '등록 불가' : w.kind === 'warn' ? '주의' : w.kind === 'mut' ? '예시' : '안내';
+      h += '<span class="bulk-wline"><span class="bulk-badge ' + w.kind + '">' + lb + '</span><span class="bulk-wtxt">' + esc(w.text) + '</span></span>';
+    });
+    return h;
+  }
+  function bulkFileSizeText(n){
+    if(!n) return '';
+    if(n < 1024) return n + 'B';
+    if(n < 1024 * 1024) return Math.round(n / 1024) + 'KB';
+    return (Math.round(n / 1024 / 1024 * 10) / 10) + 'MB';
+  }
+  function bulkSourceHtml(){
+    var h = '';
+    if(BULK.tab === 'file'){
+      h += '<div class="bulk-drop">' +
+        '<div class="bulk-drop-ic">' + IC.xls + '</div>' +
+        '<div class="bulk-drop-tx"><b>' + (BULK.fileName ? esc(BULK.fileName) : '엑셀이나 CSV 파일을 올려 주세요') + '</b>' +
+        '<small>' + (BULK.fileName ? (bulkFileSizeText(BULK.fileSize) + ' · ' + (BULK.loading ? '읽는 중…' : '읽음')) : '.xlsx · .xls · .csv — 헤더가 1~5행 중 어디에 있어도 찾아요') + '</small></div>' +
+        '<label class="btn btn-md btn-soft bulk-pick-btn" for="bulkFile" id="btnBulkPick">' + (BULK.fileName ? '다른 파일' : '파일 선택') + '</label>' +
+        '<input id="bulkFile" class="bulk-file-input" type="file" accept=".xlsx,.xls,.csv,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" aria-label="엑셀 또는 CSV 파일 선택">' +
+        '</div>';
+    } else {
+      h += '<textarea id="bulkPaste" class="bulk-paste" rows="7" spellcheck="false" aria-label="엑셀에서 복사한 표 붙여넣기" placeholder="엑셀에서 표(헤더 포함)를 복사(Ctrl+C)해 여기에 그대로 붙여넣으세요 (Ctrl+V).&#10;&#10;장비명&#9;모델명&#9;제조사&#9;시리얼&#9;…&#10;1호기 실내공기질 측정기&#9;AMOS-100&#9;케이텍&#9;AM100-26-001&#9;…">' + esc(BULK.pasteText) + '</textarea>' +
+        '<div class="bulk-paste-foot"><span class="bulk-hint">붙여넣으면 바로 읽어요. (탭·쉼표 구분 모두 인식)</span>' +
+        '<button type="button" class="btn btn-sm btn-soft" data-act="bulk-parse" id="btnBulkParse">표 읽기</button></div>';
+    }
+    if(BULK.fileErr) h += '<p class="bulk-err" id="bulkErr" role="alert">' + esc(BULK.fileErr) + '</p>';
+    if(BULK.sheets.length > 1){
+      h += '<label class="field bulk-sheet-sel"><span>시트</span><select id="bulkSheetSel">' +
+        BULK.sheets.map(function(s, i){ return '<option value="' + i + '"' + (i === BULK.sheetIdx ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.rows.length + '행)</option>'; }).join('') +
+        '</select></label>';
+    }
+    return h;
+  }
+  function bulkMappingHtml(){
+    var h = '<div class="bulk-sec">';
+    h += '<div class="bulk-sec-cap">1 · 헤더 행 <small>제목 줄이 위에 있어도 자동으로 찾아요</small></div>';
+    if(BULK.headerFallback) h += '<div class="bulk-note warn">헤더 행을 자동으로 찾지 못했어요 — 헤더 행과 컬럼 매칭을 직접 맞춰 주세요.</div>';
+    h += '<div class="bulk-head-row">' +
+      '<select id="bulkHeaderSel" class="bulk-sel" aria-label="헤더 행 선택">' +
+      BULK.headerCands.map(function(idx){
+        return '<option value="' + idx + '"' + (idx === BULK.headerIdx ? ' selected' : '') + '>' + (idx + 1) + '행 — ' + esc(bulkHeaderText(idx) || '(빈 행)') + '</option>';
+      }).join('') +
+      '</select></div>';
+    h += '<div class="bulk-sec-cap">2 · 컬럼 자동 매칭 <small>틀리면 바꿀 수 있어요</small></div>';
+    h += '<div class="bulk-map">';
+    BULK_FIELDS.forEach(function(f){
+      var cur = BULK.map[f.key];
+      var opts = '<option value="-1"' + (cur < 0 ? ' selected' : '') + '>— 연결 안 함 —</option>';
+      for(var c = 0; c < BULK.colCount; c++){
+        opts += '<option value="' + c + '"' + (cur === c ? ' selected' : '') + '>' + esc(bulkColLabel(c)) + '</option>';
+      }
+      h += '<label class="field bulk-map-item' + (cur < 0 && f.key === 'model' ? ' miss' : '') + '"><span>' + esc(f.label) + '</span>' +
+        '<select data-bulk-map="' + f.key + '" id="bulkMap_' + f.key + '" aria-label="' + esc(f.short) + ' 컬럼 선택">' + opts + '</select></label>';
+    });
+    h += '</div>';
+    if(BULK.map.model < 0) h += '<div class="bulk-note bad">«모델명» 컬럼을 꼭 골라 주세요. (모델명이 있어야 등록돼요)</div>';
+    h += '</div>';
+    return h;
+  }
+  function bulkPreviewHtml(){
+    var sm = bulkSummary();
+    var h = '<div class="bulk-sec">';
+    h += '<div class="bulk-sec-cap">3 · 미리보기 <small>체크한 행만 등록돼요</small></div>';
+    h += '<div class="bulk-sum-row"><div class="bulk-sum" id="bulkSum">' + bulkSummaryHtml(sm) + '</div>' +
+      '<div class="bulk-sum-btns"><button type="button" class="btn btn-xs btn-soft" data-act="bulk-all" id="btnBulkAll">모두 선택</button>' +
+      '<button type="button" class="btn btn-xs btn-ghost" data-act="bulk-none" id="btnBulkNone">모두 해제</button></div></div>';
+    if(!BULK.items.length){
+      h += '<div class="bulk-note">헤더 아래에 데이터 행이 없어요. 내용을 확인해 주세요.</div></div>';
+      return h;
+    }
+    h += '<div class="bulk-table-wrap" id="bulkTableWrap"><table class="bulk-table" id="bulkTable"><thead><tr>' +
+      '<th class="bulk-chk-cell" scope="col"><span class="bulk-sr">선택</span></th>' +
+      '<th scope="col">행</th><th scope="col">모델명 *</th><th scope="col">장비명</th><th scope="col">제조사</th><th scope="col">시리얼</th>' +
+      '<th scope="col">분류</th><th scope="col">설치위치</th><th scope="col">최근교정일</th><th scope="col">차기교정일</th><th scope="col">비고</th><th scope="col">상태</th>' +
+      '</tr></thead><tbody>';
+    BULK.items.forEach(function(it, idx){
+      var on = !!BULK.checked[String(it.rowIndex)];
+      var cls = 'bulk-row' + (on ? '' : ' off') + (it.fatal ? ' fatal' : '');
+      h += '<tr class="' + cls + '" data-row="' + it.rowIndex + '">' +
+        '<td class="bulk-chk-cell"><input type="checkbox" class="bulk-chk" id="bulkChk_' + idx + '" data-i="' + idx + '" aria-label="' + it.rowNo + '행 ' + esc(it.model || '모델명 없음') + ' 선택"' + (on ? ' checked' : '') + (it.selectable ? '' : ' disabled') + '></td>' +
+        '<td class="b-num">' + it.rowNo + '</td>' +
+        '<td class="b-strong">' + (it.model ? esc(it.model) : '<span class="txt-bad">(없음)</span>') + '</td>' +
+        '<td class="b-long" title="' + esc(it.name) + '">' + esc(it.name || '-') + '</td>' +
+        '<td class="b-long" title="' + esc(it.maker) + '">' + esc(it.maker || '-') + '</td>' +
+        '<td class="b-long" title="' + esc(it.serial) + '">' + esc(it.serial || '-') + '</td>' +
+        '<td class="b-long" title="' + esc(it.cat) + '">' + esc(it.cat || '-') + '</td>' +
+        '<td class="b-long" title="' + esc(it.loc) + '">' + esc(it.loc || '-') + '</td>' +
+        '<td>' + (it.lastCert ? esc(it.lastCert) : (it.lastRaw ? '<span class="txt-warn">' + esc(it.lastRaw) + '</span>' : '-')) + '</td>' +
+        '<td>' + (it.nextCert ? esc(it.nextCert) + (it.autoNext ? '<small class="b-auto">자동계산</small>' : '') : (it.nextRaw ? '<span class="txt-warn">' + esc(it.nextRaw) + '</span>' : '-')) + '</td>' +
+        '<td class="b-long" title="' + esc(it.note) + '">' + esc(it.note || '-') + '</td>' +
+        '<td class="b-status">' + bulkStatusHtml(it) + '</td>' +
+      '</tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<p class="bulk-legend">«시리얼 중복»·«양식 예시» 행은 기본으로 체크를 풀어 두었어요. 그래도 등록하려면 체크해 주세요.</p>';
+    h += '</div>';
+    return h;
+  }
+  function bulkFootNoteText(sm){
+    var co = COMPANIES[BULK.company] || '';
+    return '«' + co + '»에 ' + sm.sel + '대 등록' + (isDemo() ? ' · 시연' : '');
+  }
+  function bulkResultHtml(){
+    var r = BULK.result;
+    var okN = r.ok.length, failN = r.fail.length;
+    var cls = failN ? (okN ? 'part' : 'fail') : 'ok';
+    var h = '<div class="bulk-result ' + cls + '" id="bulkResult">' +
+      '<div class="bulk-res-ic">' + (failN ? IC.alert : IC.emptyOk) + '</div>' +
+      '<b>' + (failN ? (okN ? (okN + '대 등록 완료 · ' + failN + '대 실패') : ('등록하지 못했어요 · ' + failN + '대 실패')) : (okN + '대를 한 번에 등록했어요')) + '</b>' +
+      '<small>' + esc(COMPANIES[BULK.company] || '') + (BULK.company ? ' · ' : '') + (isDemo() ? '시연 화면(이 브라우저에만 저장)' : '실데이터 저장') + (r.at ? ' · ' + esc(r.at) : '') + '</small>' +
+      '</div>';
+    if(failN){
+      h += '<div class="bulk-fail-list"><div class="bulk-sec-cap">실패한 행</div>';
+      r.fail.forEach(function(f){
+        h += '<div class="bulk-fail-row"><b>' + f.rowNo + '행</b><span>' + esc(f.model || '(모델명 없음)') + '</span><small>' + esc(f.err || '알 수 없는 오류') + '</small></div>';
+      });
+      h += '</div>';
+    }
+    if(okN){
+      h += '<div class="bulk-ok-list"><div class="bulk-sec-cap">등록된 장비 ' + okN + '대</div>';
+      r.ok.forEach(function(o){ h += '<div class="bulk-ok-row"><span>' + o.rowNo + '행</span><b>' + esc(o.model) + '</b></div>'; });
+      h += '</div>';
+    }
+    h += '<div class="bulk-res-btns">' +
+      '<button type="button" class="btn btn-lg btn-primary" data-act="bulk-go-equip" id="btnBulkGoEquip">장비 목록 보기</button>' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="bulk-again" id="btnBulkAgain">다른 장비 또 등록하기</button>' +
+      '</div>';
+    return h;
+  }
+  function sheetBulk(){
+    var cos = isCustomer() ? [] : bulkCompanyOptions();
+    if(isCustomer()) BULK.company = state.company;
+    else if(!BULK.company || !COMPANIES[BULK.company]) BULK.company = bulkDefaultCompany();
+    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
+      '<h2>엑셀 일괄 등록</h2><span class="full-count" id="bulkCount">' + (BULK.result ? '완료' : (BULK.items.length ? BULK.items.length + '행' : '')) + '</span></div>';
+    var body = '';
+    if(BULK.result){
+      body += bulkResultHtml();
+      return sheetShell(h + '<div class="sheet-body" id="bulkBody">' + body + '</div>', 'full', '엑셀 일괄 등록');
+    }
+    body += '<p class="sheet-desc">쓰던 장비관리대장(<b>.xlsx · .xls · .csv</b>)을 <b>그대로</b> 올려도 헤더 행과 컬럼을 자동으로 찾아 맞춰 줍니다. 미리보기에서 확인·수정한 뒤 한 번에 등록하세요.</p>';
+    body += '<div class="bulk-set">';
+    if(isCustomer()){
+      body += '<div class="bulk-set-row"><span>고객사</span><b>' + esc(COMPANIES[BULK.company] || '내 고객사') + '</b></div>';
+    } else if(!cos.length){
+      body += '<div class="bulk-note bad">등록할 고객사가 없어요. 고객사가 만들어진 뒤 이용할 수 있어요.</div>';
+    } else {
+      body += '<label class="bulk-set-field"><span>등록할 고객사</span><select id="bulkCompany">' +
+        cos.map(function(c){ return '<option value="' + esc(c) + '"' + (c === BULK.company ? ' selected' : '') + '>' + esc(COMPANIES[c]) + '</option>'; }).join('') +
+        '</select></label>';
+    }
+    body += '<label class="bulk-set-field"><span>납품 구분 (모든 행)</span><select id="bulkOrigin">' +
+      '<option value="kteck"' + (BULK.origin === 'kteck' ? ' selected' : '') + '>케이텍 납품</option>' +
+      '<option value="third_party"' + (BULK.origin === 'third_party' ? ' selected' : '') + '>타사 구매</option></select></label>';
+    body += '</div>';
+    body += '<div class="bulk-tabs" role="tablist">' +
+      '<button type="button" class="bulk-tab' + (BULK.tab === 'file' ? ' on' : '') + '" role="tab" aria-selected="' + (BULK.tab === 'file') + '" data-act="bulk-tab" data-tab="file" id="bulkTabFile">' + IC.file + ' 파일 업로드</button>' +
+      '<button type="button" class="bulk-tab' + (BULK.tab === 'paste' ? ' on' : '') + '" role="tab" aria-selected="' + (BULK.tab === 'paste') + '" data-act="bulk-tab" data-tab="paste" id="bulkTabPaste">' + IC.doc + ' 엑셀 붙여넣기</button>' +
+      '</div>';
+    body += '<div class="bulk-tools">' +
+      '<button type="button" class="btn btn-sm btn-soft" data-act="bulk-template" id="btnBulkTemplate">' + IC.xls + ' 표준 양식 받기 (.xlsx)</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-act="bulk-copy-header" id="btnBulkCopyHeader">' + IC.copy + ' 양식 헤더 복사</button>' +
+      '</div>';
+    body += bulkSourceHtml();
+    if(BULK.loading) body += '<div class="bulk-loading">파일을 읽는 중이에요…</div>';
+    if(BULK.raw && BULK.headerIdx >= 0){
+      body += bulkMappingHtml();
+      body += bulkPreviewHtml();
+    } else if(BULK.raw && BULK.headerIdx < 0){
+      body += '<div class="bulk-note">읽을 수 있는 행이 없어요. 내용을 확인해 주세요.</div>';
+    }
+    var sm = bulkSummary();
+    var foot = '';
+    if(BULK.raw && BULK.headerIdx >= 0){
+      foot = '<div class="bulk-foot">' +
+        (BULK.busy
+          ? '<div class="bulk-prog" id="bulkProg"><div class="prog-top"><span id="bulkProgText">등록 중…</span><span id="bulkProgPct"></span></div><div class="prog-bar"><span class="prog-fill ok" id="bulkProgFill" style="width:0%"></span></div></div>'
+          : '<div class="bulk-foot-note" id="bulkFootNote">' + esc(bulkFootNoteText(sm)) + '</div>') +
+        '<button type="button" class="btn btn-lg btn-primary" id="btnBulkSubmit" data-act="bulk-submit"' +
+          ((BULK.busy || !sm.sel || !BULK.company) ? ' disabled' : '') + '>' +
+          (BULK.busy ? ('등록 중 ' + (BULK.progress ? BULK.progress.done : 0) + ' / ' + (BULK.progress ? BULK.progress.total : 0)) : ('선택한 ' + sm.sel + '대 한 번에 등록')) + '</button>' +
+        '</div>';
+    }
+    return sheetShell(h + '<div class="sheet-body" id="bulkBody">' + body + '</div>' + foot, 'full', '엑셀 일괄 등록');
+  }
+  function bulkUpdateSummaryDom(){
+    var sm = bulkSummary();
+    var sum = $('bulkSum'); if(sum) sum.innerHTML = bulkSummaryHtml(sm);
+    var btn = $('btnBulkSubmit'); if(btn && !BULK.busy){ btn.disabled = !sm.sel || !BULK.company; btn.textContent = '선택한 ' + sm.sel + '대 한 번에 등록'; }
+    var cnt = $('bulkCount'); if(cnt) cnt.textContent = BULK.items.length ? BULK.items.length + '행' : '';
+    var note = $('bulkFootNote'); if(note && !BULK.busy) note.textContent = bulkFootNoteText(sm);
+    var cbs = document.querySelectorAll('.bulk-chk');
+    for(var i = 0; i < cbs.length; i++){
+      var cb = cbs[i];
+      var idx = parseInt(cb.getAttribute('data-i'), 10);
+      var it = BULK.items[idx];
+      if(it && it.selectable) BULK.checked[String(it.rowIndex)] = !!cb.checked;
+      var tr = cb.closest ? cb.closest('tr') : null;
+      if(tr) tr.classList.toggle('off', !cb.checked);
+    }
+  }
+  function onBulkFilePicked(file){
+    if(!file || BULK.busy) return;
+    BULK.fileErr = '';
+    BULK.fileName = file.name || '선택한 파일';
+    BULK.fileSize = file.size || 0;
+    BULK.loading = true; BULK.raw = null; BULK.sheets = []; BULK.items = []; BULK.checked = {}; BULK.result = null; BULK.progress = null;
+    renderSheet();
+    (async function(){
+      try{
+        var ext = (BULK.fileName.split('.').pop() || '').toLowerCase();
+        if(ext === 'csv' || ext === 'tsv' || ext === 'txt'){
+          var buf = await file.arrayBuffer();
+          var text = bulkDecodeText(buf);
+          var rows = bulkParseDelimited(text);
+          BULK.loading = false;
+          if(!rows.length){ BULK.fileErr = '파일에서 읽을 수 있는 내용을 찾지 못했어요.'; BULK.raw = null; }
+          else { BULK.sheets = [{ name: BULK.fileName, rows: rows }]; BULK.sheetIdx = 0; bulkApplyTable(rows, 'file'); }
+        } else {
+          var lib = await bulkLoadXlsx();
+          var buf2 = await file.arrayBuffer();
+          var wb = lib.read(new Uint8Array(buf2), { type:'array', cellDates:false, raw:true });
+          var sheets = bulkReadWorkbook(wb);
+          BULK.loading = false;
+          if(!sheets.length){ BULK.fileErr = '엑셀 파일에 읽을 수 있는 시트가 없어요.'; BULK.raw = null; }
+          else { BULK.sheets = sheets; BULK.sheetIdx = 0; bulkApplyTable(sheets[0].rows, 'file'); }
+        }
+      }catch(err){
+        BULK.loading = false;
+        BULK.raw = null; BULK.sheets = []; BULK.items = []; BULK.checked = {};
+        var msg = (err && err.message) ? String(err.message) : String(err || '');
+        if(/엑셀|CSV|인터넷/.test(msg)) BULK.fileErr = msg;
+        else BULK.fileErr = '파일을 읽지 못했어요 — 엑셀(.xlsx/.xls) 또는 CSV 파일인지 확인해 주세요.' + (msg ? ' (' + msg + ')' : '');
+      }
+      renderSheet();
+    })();
+  }
+  function bulkParsePaste(){
+    if(BULK.busy) return;
+    var el = $('bulkPaste');
+    if(el) BULK.pasteText = el.value;
+    var text = BULK.pasteText || '';
+    BULK.fileErr = ''; BULK.result = null; BULK.progress = null;
+    if(!text.trim()){
+      BULK.fileErr = '붙여넣은 내용이 없어요. 엑셀에서 표를 복사해 붙여넣어 주세요.';
+      BULK.raw = null; BULK.sheets = []; BULK.items = []; BULK.checked = {};
+      renderSheet(); return;
+    }
+    var rows = bulkParseDelimited(text);
+    if(!rows.length){
+      BULK.fileErr = '붙여넣은 내용에서 표를 읽지 못했어요.';
+      BULK.raw = null; BULK.sheets = []; BULK.items = []; BULK.checked = {};
+      renderSheet(); return;
+    }
+    BULK.sheets = [{ name:'붙여넣은 표', rows:rows }];
+    BULK.sheetIdx = 0;
+    bulkApplyTable(rows, 'paste');
+    renderSheet();
+  }
+  function downloadBulkTemplate(){
+    try{
+      var sheets = [
+        { name:'장비목록', cols:BULK_TEMPLATE_COLS, rows:[BULK_TEMPLATE_EXAMPLE] },
+        { name:'작성안내', cols:['항목','안내'], rows:[
+          ['헤더 행','1행(헤더)은 그대로 두고 2행부터 장비를 한 줄씩 적어 주세요. 제목이 위에 있어도 헤더 행은 자동으로 찾습니다.'],
+          ['필수 항목','«모델명»만 있으면 등록됩니다. 나머지는 비워도 돼요.'],
+          ['분류','대기·실내공기질 / 가스분석 / 미세먼지 / 수질·기타 중 하나 (또는 직접 입력)'],
+          ['날짜','2026-03-15 · 2026.03.15 · 2026/03/15 · 26/03/15 · 2026년 3월 15일 모두 인식합니다. 엑셀 날짜 셀도 그대로 읽어요.'],
+          ['교정주기','예: 12개월 · 1년 · 365일. «차기교정일»이 비어 있으면 «최근교정일 + 교정주기»로 자동 계산합니다.'],
+          ['시리얼 중복','이미 등록된 장비와 시리얼이 같거나 파일 안에서 겹치면 미리보기에서 경고합니다.'],
+          ['예시 행','2행의 예시는 양식 예시로 표시되어 기본으로 체크가 풀려 있어요. 실제 데이터로 바꾸거나 지우고 쓰세요.']
+        ] }
+      ];
+      var blob = buildXlsxBlob(sheets);
+      saveBlobAs(blob, 'K-TECK_장비일괄등록_표준양식.xlsx');
+      showToast('표준 양식(.xlsx)을 내려받았어요 — 2행 예시를 지우고 장비를 적어 주세요');
+    }catch(e){
+      showToast('표준 양식을 만들지 못했어요' + (e && e.message ? ' (' + e.message + ')' : ''));
+    }
+  }
+  function bulkCopyHeader(){
+    var text = BULK_TEMPLATE_COLS.join('\t');
+    function done(){ showToast('양식 헤더를 복사했어요 — 엑셀 1행에 붙여넣어 보세요'); }
+    function legacy(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      try{ document.body.removeChild(ta); }catch(e){}
+      if(ok) done(); else showToast('복사가 안 되면 «표준 양식 받기»로 파일을 받아 주세요');
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, legacy);
+        return;
+      }
+    }catch(e){}
+    legacy();
+  }
+  function bulkErrMsg(err){
+    var m = (err && err.message) ? String(err.message) : (typeof err === 'string' ? err : '');
+    var c = (err && err.code) ? String(err.code) : '';
+    var s = (m + ' ' + c).trim();
+    if(/model_required/i.test(s)) return '모델명이 비어 있어요';
+    if(/origin_type_required|23514/i.test(s)) return '구분 값이 올바르지 않아요';
+    if(/customer_must_be_pending|42501|row-level security|permission denied|admin_only/i.test(s)) return '권한이 없어 등록할 수 없어요 (고객사 연결을 확인해 주세요)';
+    if(/failed to fetch|network|load failed/i.test(s)) return '인터넷 연결을 확인해 주세요';
+    if(/duplicate key|23505/i.test(s)) return '이미 등록된 항목이에요';
+    return m || '저장하지 못했어요';
+  }
+  function bulkBuildRowItem(it){
+    var owner = (isCustomer() && SB.profile && SB.profile.display_name) ? SB.profile.display_name : '-';
+    return {
+      company:BULK.company, model:it.model, name:it.name,
+      maker:it.maker || '-', serial:it.serial || '-', cat:it.cat || '-', loc:it.loc || '미지정',
+      owner:owner, buyDate:'', lastCert:it.lastCert || '', nextCert:it.nextCert || '',
+      note:it.note || '', originType:BULK.origin
+    };
+  }
+  function bulkSaveDemoItem(it){
+    var t = Date.now();
+    BULK_SEQ++;
+    var item = {
+      uid:'eq_' + t + '_' + BULK_SEQ, _o:t + BULK_SEQ, company:it.company, model:it.model, name:it.name,
+      maker:it.maker, serial:it.serial, cat:it.cat, loc:it.loc, owner:it.owner, buyDate:it.buyDate,
+      lastCert:it.lastCert, _nextCert:it.nextCert || '', note:it.note, originType:it.originType,
+      verification:isAdmin() ? 'verified' : 'pending', deleteRequestedAt:null, photo:''
+    };
+    saveItem('eq', item);
+    return item;
+  }
+  function bulkUpdateProgressDom(){
+    var p = BULK.progress; if(!p) return;
+    var pct = p.total ? Math.round(p.done / p.total * 100) : 0;
+    var txt = $('bulkProgText'); if(txt) txt.textContent = '등록 중 ' + p.done + ' / ' + p.total + '대';
+    var pc = $('bulkProgPct'); if(pc) pc.textContent = pct + '%';
+    var fill = $('bulkProgFill'); if(fill) fill.style.width = pct + '%';
+    var btn = $('btnBulkSubmit'); if(btn) btn.textContent = '등록 중 ' + p.done + ' / ' + p.total;
+  }
+  async function submitBulk(){
+    if(BULK.busy) return;
+    if(!BULK.company || !COMPANIES[BULK.company]){ showToast('등록할 고객사를 먼저 골라 주세요'); return; }
+    var targets = [];
+    BULK.items.forEach(function(it){ if(BULK.checked[String(it.rowIndex)] && it.selectable) targets.push(it); });
+    if(!targets.length){ showToast('등록할 장비를 1대 이상 체크해 주세요'); return; }
+    BULK.busy = true; BULK.result = null;
+    BULK.progress = { done:0, total:targets.length };
+    renderSheet();
+    var ok = [], fail = [];
+    for(var k = 0; k < targets.length; k++){
+      var it = targets[k];
+      var addIt = bulkBuildRowItem(it);
+      try{
+        if(DB.active) await Cloud.addEquipment(addIt, null);
+        else bulkSaveDemoItem(addIt);
+        ok.push({ rowNo:it.rowNo, model:it.model });
+      }catch(err){
+        fail.push({ rowNo:it.rowNo, model:it.model, err:bulkErrMsg(err) });
+      }
+      BULK.progress.done = k + 1;
+      bulkUpdateProgressDom();
+      await new Promise(function(res){ setTimeout(res, 0); });
+    }
+    BULK.busy = false;
+    BULK.result = { total:targets.length, ok:ok, fail:fail, at:nowTime() };
+    if(DB.active){
+      try{ await cloudReload(); }catch(e){}
+      renderSheet();
+    } else {
+      render();
+    }
+    showToast(ok.length + '대 등록 완료' + (fail.length ? ' · 실패 ' + fail.length + '대' : ''));
+  }
+  try{
+    window.__kteckBulk = {
+      parseDate:bulkParseDate, parseCycle:bulkParseCycle, matchHeader:bulkMatchHeader, normHeader:bulkNormHeader,
+      detectDelim:bulkDetectDelim, parseDelimited:bulkParseDelimited, serialKey:bulkSerialKey, state:function(){ return BULK; }
+    };
+  }catch(e){}
 
   /* =====================================================================
      13. 메인 렌더 · 테마
@@ -6014,7 +6895,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         photoPath = path;
       }
       var isAdm = isAdmin();
-      var r = await SB.client.from('equipment').insert({
+      var insRow = {
         company_id: it.company, model: it.model, name: it.name || null, maker: it.maker || null,
         serial_no: it.serial || null, location: it.loc || null, spec_note: it.note || null,
         category: it.cat || null, owner: it.owner || null, purchased_at: it.buyDate || null,
@@ -6023,7 +6904,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         verification_status: isAdm ? 'verified' : 'pending',
         photo_path: photoPath,
         created_by: SB.user ? SB.user.id : null
-      }).select().single();
+      };
+      /* v20 — 차기교정일이 있을 때만 함께 저장 (수동 등록은 넘기지 않아 기존과 동일) */
+      if(it.nextCert) insRow.next_cert_date = it.nextCert;
+      var r = await SB.client.from('equipment').insert(insRow).select().single();
       if(r.error) throw r.error;
       return r.data;
     },
@@ -7554,6 +8438,17 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'export-csv'){ exportCsv(); }
     else if(act === 'print-do'){ doPrintNow(); }
     else if(act === 'print-close'){ closePrintPreview(); }
+    /* v20 — 엑셀 일괄 등록 */
+    else if(act === 'bulk-open'){ resetBulk(); openSheet('bulk'); }
+    else if(act === 'bulk-tab'){ if(BULK.busy) return; BULK.tab = t.getAttribute('data-tab') === 'paste' ? 'paste' : 'file'; renderSheet(); }
+    else if(act === 'bulk-template'){ downloadBulkTemplate(); }
+    else if(act === 'bulk-copy-header'){ bulkCopyHeader(); }
+    else if(act === 'bulk-parse'){ bulkParsePaste(); }
+    else if(act === 'bulk-all'){ bulkToggleAll(true); }
+    else if(act === 'bulk-none'){ bulkToggleAll(false); }
+    else if(act === 'bulk-submit'){ submitBulk(); }
+    else if(act === 'bulk-again'){ var bkCo = BULK.company, bkOr = BULK.origin, bkTab = BULK.tab; resetBulk(); BULK.company = bkCo; BULK.origin = bkOr; BULK.tab = bkTab; renderSheet(); }
+    else if(act === 'bulk-go-equip'){ switchTab('equip'); }
   }
 
   function updateConNextPreview(){
@@ -7589,10 +8484,52 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         if(k === 'budget') updateBudgetStateDom();
       }
     }
+    if(t && t.id === 'bulkPaste'){ BULK.pasteText = t.value; return; }
   }
 
   function onChange(e){
     var t = e.target;
+    /* v20 — 엑셀 일괄 등록 컨트롤 */
+    if(t && t.id === 'bulkFile'){
+      var bf = (t.files && t.files.length) ? t.files[0] : null;
+      try{ t.value = ''; }catch(ex){}
+      if(bf) onBulkFilePicked(bf);
+      return;
+    }
+    if(t && t.id === 'bulkSheetSel'){
+      var si = parseInt(t.value, 10) || 0;
+      if(BULK.sheets[si]){ BULK.sheetIdx = si; bulkApplyTable(BULK.sheets[si].rows, BULK.sourceKind); renderSheet(); }
+      return;
+    }
+    if(t && t.id === 'bulkHeaderSel'){
+      var hi = parseInt(t.value, 10);
+      if(hi >= 0 && BULK.raw && hi < BULK.raw.length){ BULK.headerIdx = hi; BULK.headerFallback = false; bulkAutoMap(); bulkRebuild(); renderSheet(); }
+      return;
+    }
+    if(t && t.id === 'bulkCompany'){
+      if(COMPANIES[t.value]){ BULK.company = t.value; bulkRebuild(); renderSheet(); }
+      return;
+    }
+    if(t && t.id === 'bulkOrigin'){
+      BULK.origin = t.value === 'third_party' ? 'third_party' : 'kteck';
+      return;
+    }
+    if(t && t.getAttribute && t.getAttribute('data-bulk-map')){
+      var bkKey = t.getAttribute('data-bulk-map');
+      var bkCol = parseInt(t.value, 10);
+      if(BULK.map && Object.prototype.hasOwnProperty.call(BULK.map, bkKey)){
+        BULK.map[bkKey] = isNaN(bkCol) ? -1 : bkCol;
+        bulkRebuild(); renderSheet();
+      }
+      return;
+    }
+    if(t && t.classList && t.classList.contains('bulk-chk')){
+      var bci = parseInt(t.getAttribute('data-i'), 10);
+      var bciIt = BULK.items[bci];
+      if(bciIt && bciIt.selectable) BULK.checked[String(bciIt.rowIndex)] = !!t.checked;
+      bulkUpdateSummaryDom();
+      return;
+    }
     if(t && (t.id === 'certFileCamera' || t.id === 'certFilePick')){
       var cf = (t.files && t.files.length) ? t.files[0] : null;
       try{ t.value = ''; }catch(ex){}
@@ -7636,6 +8573,17 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   document.addEventListener('input', onInput);
   document.addEventListener('change', onChange);
   document.addEventListener('keydown', onKeydown);
+  /* v20 — 엑셀 붙여넣기 탭: 붙여넣자마자 표 자동 읽기 */
+  document.addEventListener('paste', function(e){
+    var tgt = e.target;
+    if(!tgt || tgt.id !== 'bulkPaste') return;
+    setTimeout(function(){
+      var el = $('bulkPaste');
+      if(!el || !el.value.trim()) return;
+      BULK.pasteText = el.value;
+      bulkParsePaste();
+    }, 40);
+  });
   document.addEventListener('submit', function(e){ e.preventDefault(); });
 
   /* =====================================================================
