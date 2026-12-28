@@ -1147,7 +1147,7 @@
   .sg-sub{margin:16px 0 8px;font-size:12.5px;font-weight:800;color:var(--text-2);letter-spacing:-0.01em}
   .sg-note{margin:6px 0 14px;font-size:12px;font-weight:600;color:var(--text-3);line-height:1.55}
 
-  /* ---------- v20: 엑셀 일괄 등록 (파일 업로드 · 붙여넣기 · 자동 컬럼 매칭 · 미리보기) ---------- */
+  /* ---------- v21: 엑셀 일괄 등록 (파일 업로드 · 붙여넣기 · 자동 컬럼 매칭 · 미리보기 · 정도검사일자) ---------- */
   .bulk-open-btn{grid-column:1/-1}
   .bulk-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
   .bulk-set-row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border-radius:14px;padding:11px 14px;font-size:13px;color:var(--text-2);font-weight:600}
@@ -1208,7 +1208,7 @@
   .bulk-sum-btns{display:flex;gap:6px}
   .bulk-sum-btns .btn{height:36px;padding:0 10px;font-size:12px}
   .bulk-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;background:var(--card);border:1px solid var(--line-2)}
-  .bulk-table{width:100%;border-collapse:collapse;min-width:940px;font-size:12px}
+  .bulk-table{width:100%;border-collapse:collapse;min-width:1040px;font-size:12px}
   .bulk-table th{background:var(--card-2);color:var(--text-2);font-size:11px;font-weight:800;text-align:left;padding:8px 8px;white-space:nowrap;border-bottom:1px solid var(--line-2)}
   .bulk-table td{padding:7px 8px;border-bottom:1px solid var(--line-2);vertical-align:top;white-space:nowrap;color:var(--text)}
   .bulk-table tr:last-child td{border-bottom:0}
@@ -1232,6 +1232,8 @@
   .bulk-badge.warn{background:var(--warn-bg);color:var(--warn)}
   .bulk-badge.bad{background:var(--bad-bg);color:var(--bad)}
   .bulk-badge.mut{background:var(--mut-bg);color:var(--mut)}
+  .bulk-badge.info{background:var(--mut-bg);color:var(--mut)}
+  .bulk-legend + .bulk-legend{margin-top:3px}
   .bulk-legend{margin:8px 2px 0;font-size:11px;font-weight:600;color:var(--text-3);line-height:1.5}
   .bulk-foot{flex:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
   .bulk-foot .btn[disabled]{opacity:.45}
@@ -4448,7 +4450,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   /* =====================================================================
-     v20 — 엑셀 일괄 등록 (파일 업로드 · 엑셀 붙여넣기 · 자동 컬럼 매칭 · 표준 양식)
+     v21 — 엑셀 일괄 등록 (파일 업로드 · 엑셀 붙여넣기 · 자동 컬럼 매칭 · 표준 양식 · 정도검사일자)
      ===================================================================== */
   var BULK_XLSX_LOCAL = './lib/xlsx.full.min.js';
   var BULK_XLSX_CDN = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
@@ -4459,13 +4461,15 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     { key:'serial', label:'시리얼 (S/N)', short:'시리얼', aliases:['시리얼','시리얼번호','시리얼넘버','시리얼no','sn','serial','serialno','serialnumber','제조번호','제조넘버','기번','기기번호','장비번호','관리번호','자산번호'] },
     { key:'category', label:'분류 (분야)', short:'분류', aliases:['분야','구분','카테고리','분류','분류명','장비분류','분야명','종류','구분명','category','cat','field','class'] },
     { key:'loc', label:'설치위치', short:'설치위치', aliases:['설치위치','설치장소','설치사용장소','위치','사용처','현장','장소','설치지','보관장소','현장명','location','loc','site','place'] },
-    { key:'lastCert', label:'최근 교정일', short:'최근교정일', aliases:['최근교정일','최근검사일','최근정도검사일','최근교정일자','최근검사일자','교정일','교정일자','검사일','검사일자','정도검사일','정도검사일자','검교정일','최근교정','정기검사일','교정일시','lastcal','lastcert','caldate','certdate','lastcaldate','lastcertdate'] },
-    { key:'nextCert', label:'차기 교정일', short:'차기교정일', aliases:['차기교정일','차기검사일','차기정도검사일','차기검사예정일','차기교정예정일','다음교정일','다음검사일','만료일','만료일자','교정만료일','검사만료일','정도검사만료일','유효기간만료일','유효기간','예정일','교정예정일','검사예정일','차기교정','차기검사','nextcal','nextcert','nextdue','duedate','validuntil','expiry','expiration','nextcaldate','nextcertdate'] },
+    { key:'lastCert', label:'최근 교정일', short:'최근교정일', aliases:['최근교정일','최근교정일자','교정일','교정일자','검교정일','최근교정','교정일시','lastcal','lastcert','caldate','certdate','lastcaldate','lastcertdate','lastcalibration','lastcalibrationdate'] },
+    { key:'nextCert', label:'차기 교정일', short:'차기교정일', aliases:['차기교정일','차기검사일','차기정도검사일','차기정도검사일자','차기검사예정일','차기교정예정일','다음교정일','다음검사일','다음정도검사일','만료일','만료일자','교정만료일','검사만료일','정도검사만료일','정도검사유효기간','유효기간만료일','유효기간','예정일','교정예정일','검사예정일','정도검사예정일','차기교정','차기검사','nextcal','nextcert','nextdue','duedate','validuntil','expiry','expiration','nextcaldate','nextcertdate','nextinspection','nextinspectiondate'] },
     { key:'cycle', label:'교정주기', short:'교정주기', aliases:['주기','교정주기','검사주기','정도검사주기','교정검사주기','주기개월','주기월수','교정기간','cycle','period','cyclemonth','calcycle','interval'] },
+    /* v21 — 정도검사일자: 정도검사(법정검사)를 받은 날. 저장 시 equipment.cert_date(정도검사 탭 «검사일»)로 매핑 */
+    { key:'inspectDate', label:'정도검사일자', short:'정도검사일자', aliases:['정도검사일자','정도검사일','최근정도검사일','최근정도검사일자','정도검사실시일','정도검사일시','정도검사','법정검사일','법정검사일자','검사일자','검사일','검사일시','최근검사일','최근검사일자','정기검사일','정기검사일자','inspectiondate','inspectdate','inspection','lastinspection','lastinspectiondate'] },
     { key:'note', label:'비고', short:'비고', aliases:['비고','메모','참고','참고사항','비고란','특이사항','기타','note','memo','remark','remarks','comment'] }
   ];
-  var BULK_TEMPLATE_COLS = ['장비명','모델명','제조사','시리얼','분류','설치위치','최근교정일','차기교정일','교정주기','비고'];
-  var BULK_TEMPLATE_EXAMPLE = ['예시) 1호기 실내공기질 측정기','AMOS-100','케이텍','AM100-26-001','대기·실내공기질','본사 1층 측정실','2026-03-15','2027-03-15','12개월','예시 행 — 삭제 후 사용하세요'];
+  var BULK_TEMPLATE_COLS = ['장비명','모델명','제조사','시리얼','분류','설치위치','최근교정일','차기교정일','교정주기','정도검사일자','비고'];
+  var BULK_TEMPLATE_EXAMPLE = ['예시) 1호기 실내공기질 측정기','AMOS-100','케이텍','AM100-26-001','대기·실내공기질','본사 1층 측정실','2026-03-15','2027-03-15','12개월','2026-03-15','예시 행 — 삭제 후 사용하세요'];
   var BULK_LIB = { state:'idle', promise:null };
   var BULK_SEQ = 0;
   var BULK = {};
@@ -4516,9 +4520,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(sc && sc < 1000){
         if(/(차기|다음|만료|예정|유효|next|due|expir|valid)/i.test(h)){
           if(f.key === 'nextCert') sc += 300;
-          else if(f.key === 'lastCert') sc = Math.max(0, sc - 200);
+          else if(f.key === 'lastCert' || f.key === 'inspectDate') sc = Math.max(0, sc - 200);
         }
-        if(/(최근|현재|last|latest)/i.test(h) && f.key === 'lastCert') sc += 150;
+        if(/(최근|현재|last|latest)/i.test(h) && (f.key === 'lastCert' || f.key === 'inspectDate')) sc += 150;
+        /* v21 — «정도검사일자»는 검사일(inspectDate)로, «교정일»은 교정일(lastCert)로 분명하게 구분 */
+        if(/(정도검사|법정검사|검사)/i.test(h) && f.key === 'inspectDate' && !/(주기|cycle|만료|예정|차기|다음|유효)/i.test(h)) sc += 200;
+        if(/교정/.test(h) && f.key === 'lastCert' && !/(정도검사|검사|주기|만료|예정|차기|다음|유효)/i.test(h)) sc += 150;
       }
       if(sc > bestScore){ bestScore = sc; bestKey = f.key; }
     }
@@ -4772,11 +4779,13 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       };
       var name = getc('name'), model = getc('model'), maker = getc('maker'), serial = getc('serial');
       var cat = getc('category'), loc = getc('loc'), note = getc('note');
-      var lastRaw = getc('lastCert'), nextRaw = getc('nextCert'), cycleRaw = getc('cycle');
-      var lastP = bulkParseDate(lastRaw), nextP = bulkParseDate(nextRaw), cycP = bulkParseCycle(cycleRaw);
-      var lastCert = lastP.iso, nextCert = nextP.iso, autoNext = false;
-      if(!nextCert && lastCert && cycP.ok){
-        nextCert = cycP.months ? addMonths(lastCert, cycP.months) : (cycP.days ? addDays(lastCert, cycP.days) : '');
+      var lastRaw = getc('lastCert'), nextRaw = getc('nextCert'), cycleRaw = getc('cycle'), inspectRaw = getc('inspectDate');
+      var lastP = bulkParseDate(lastRaw), nextP = bulkParseDate(nextRaw), cycP = bulkParseCycle(cycleRaw), inspectP = bulkParseDate(inspectRaw);
+      var lastCert = lastP.iso, nextCert = nextP.iso, inspectDate = inspectP.iso, autoNext = false;
+      /* v21 — 정도검사일자가 있으면 «검사일(cert_date)»이자 자동계산 기준일; 없으면 기존처럼 최근교정일 */
+      var baseDate = inspectDate || lastCert;
+      if(!nextCert && baseDate && cycP.ok){
+        nextCert = cycP.months ? addMonths(baseDate, cycP.months) : (cycP.days ? addDays(baseDate, cycP.days) : '');
         autoNext = !!nextCert;
       }
       var warnings = [], fatal = false;
@@ -4784,10 +4793,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       var isExample = /^예시/.test(name) || /예시\s*행/.test(note);
       if(isExample) warnings.push({ kind:'mut', text:'양식 예시 행' });
       if(lastP.err) warnings.push({ kind:'warn', text:'최근교정일 해석 불가 «' + lastP.raw + '» — 빈 값으로 저장' });
+      if(inspectP.err) warnings.push({ kind:'warn', text:'정도검사일자 해석 불가 «' + inspectP.raw + '» — 빈 값으로 저장' });
       if(nextP.err) warnings.push({ kind:'warn', text:'차기교정일 해석 불가 «' + nextP.raw + '» — 빈 값으로 저장' });
       if(cycleRaw && !cycP.ok) warnings.push({ kind:'warn', text:'교정주기 해석 불가 «' + cycleRaw + '»' });
-      if(lastCert && nextCert && nextCert < lastCert) warnings.push({ kind:'warn', text:'차기교정일이 최근교정일보다 빠름' });
-      if(cycP.ok && !lastCert && !nextCert) warnings.push({ kind:'mut', text:'교정주기만 입력 — 날짜가 없어 계산 안 함' });
+      if(baseDate && nextCert && nextCert < baseDate) warnings.push({ kind:'warn', text: (inspectDate ? '차기교정일이 정도검사일자보다 빠름' : '차기교정일이 최근교정일보다 빠름') });
+      if(cycP.ok && !baseDate && !nextCert) warnings.push({ kind:'mut', text:'교정주기만 입력 — 날짜가 없어 계산 안 함' });
+      if(inspectDate && lastCert && inspectDate !== lastCert) warnings.push({ kind:'info', text:'정도검사일자로 저장 · 최근교정일은 메모에 [최근교정일: ' + lastCert + ']로 보존' });
       var sk = bulkSerialKey(serial);
       var dupEx = (sk && serialMap[sk]) ? serialMap[sk] : null;
       var dupFile = (sk && seen[sk]) ? seen[sk] : null;
@@ -4797,8 +4808,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       var hasWarn = warnings.some(function(w){ return w.kind === 'warn'; });
       var it = {
         rowIndex:r, rowNo:r + 1, name:name, model:model, maker:maker, serial:serial, cat:cat, loc:loc, note:note,
-        lastCert:lastCert, nextCert:nextCert, autoNext:autoNext, cycleText:cycP.ok ? cycP.text : '',
-        lastRaw:lastRaw, nextRaw:nextRaw, cycleRaw:cycleRaw, warnings:warnings, fatal:fatal, isExample:isExample,
+        lastCert:lastCert, inspectDate:inspectDate, nextCert:nextCert, certDate:baseDate, autoNext:autoNext, cycleText:cycP.ok ? cycP.text : '',
+        lastRaw:lastRaw, inspectRaw:inspectRaw, nextRaw:nextRaw, cycleRaw:cycleRaw, warnings:warnings, fatal:fatal, isExample:isExample,
         hasWarn:hasWarn, selectable:!fatal
       };
       items.push(it);
@@ -4905,7 +4916,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     h += '<div class="bulk-table-wrap" id="bulkTableWrap"><table class="bulk-table" id="bulkTable"><thead><tr>' +
       '<th class="bulk-chk-cell" scope="col"><span class="bulk-sr">선택</span></th>' +
       '<th scope="col">행</th><th scope="col">모델명 *</th><th scope="col">장비명</th><th scope="col">제조사</th><th scope="col">시리얼</th>' +
-      '<th scope="col">분류</th><th scope="col">설치위치</th><th scope="col">최근교정일</th><th scope="col">차기교정일</th><th scope="col">비고</th><th scope="col">상태</th>' +
+      '<th scope="col">분류</th><th scope="col">설치위치</th><th scope="col">최근교정일</th><th scope="col">정도검사일자</th><th scope="col">차기교정일</th><th scope="col">비고</th><th scope="col">상태</th>' +
       '</tr></thead><tbody>';
     BULK.items.forEach(function(it, idx){
       var on = !!BULK.checked[String(it.rowIndex)];
@@ -4920,13 +4931,15 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         '<td class="b-long" title="' + esc(it.cat) + '">' + esc(it.cat || '-') + '</td>' +
         '<td class="b-long" title="' + esc(it.loc) + '">' + esc(it.loc || '-') + '</td>' +
         '<td>' + (it.lastCert ? esc(it.lastCert) : (it.lastRaw ? '<span class="txt-warn">' + esc(it.lastRaw) + '</span>' : '-')) + '</td>' +
+        '<td>' + (it.inspectDate ? esc(it.inspectDate) : (it.inspectRaw ? '<span class="txt-warn">' + esc(it.inspectRaw) + '</span>' : '-')) + '</td>' +
         '<td>' + (it.nextCert ? esc(it.nextCert) + (it.autoNext ? '<small class="b-auto">자동계산</small>' : '') : (it.nextRaw ? '<span class="txt-warn">' + esc(it.nextRaw) + '</span>' : '-')) + '</td>' +
         '<td class="b-long" title="' + esc(it.note) + '">' + esc(it.note || '-') + '</td>' +
         '<td class="b-status">' + bulkStatusHtml(it) + '</td>' +
       '</tr>';
     });
     h += '</tbody></table></div>';
-    h += '<p class="bulk-legend">«시리얼 중복»·«양식 예시» 행은 기본으로 체크를 풀어 두었어요. 그래도 등록하려면 체크해 주세요.</p>';
+    h += '<p class="bulk-legend">«시리얼 중복»·«양식 예시» 행은 기본으로 체크를 풀어 두었어요. 그래도 등록하려면 체크해 주세요.</p>' +
+      '<p class="bulk-legend" id="bulkLegendInspect">«정도검사일자»는 정도검사 탭의 «검사일»로 저장돼요. «최근교정일»과 날짜가 다르면 정도검사일자를 우선하고, 최근교정일은 비고 메모에 [최근교정일: 날짜]로 함께 남겨요. «차기교정일»이 비면 정도검사일자 + 교정주기로 자동 계산해요.</p>';
     h += '</div>';
     return h;
   }
@@ -4972,7 +4985,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       body += bulkResultHtml();
       return sheetShell(h + '<div class="sheet-body" id="bulkBody">' + body + '</div>', 'full', '엑셀 일괄 등록');
     }
-    body += '<p class="sheet-desc">쓰던 장비관리대장(<b>.xlsx · .xls · .csv</b>)을 <b>그대로</b> 올려도 헤더 행과 컬럼을 자동으로 찾아 맞춰 줍니다. 미리보기에서 확인·수정한 뒤 한 번에 등록하세요.</p>';
+    body += '<p class="sheet-desc">쓰던 장비관리대장(<b>.xlsx · .xls · .csv</b>)을 <b>그대로</b> 올려도 헤더 행과 컬럼을 자동으로 찾아 맞춰 줍니다. <b>정도검사일자</b>도 함께 인식해요. 미리보기에서 확인·수정한 뒤 한 번에 등록하세요.</p>';
     body += '<div class="bulk-set">';
     if(isCustomer()){
       body += '<div class="bulk-set-row"><span>고객사</span><b>' + esc(COMPANIES[BULK.company] || '내 고객사') + '</b></div>';
@@ -5099,8 +5112,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
           ['헤더 행','1행(헤더)은 그대로 두고 2행부터 장비를 한 줄씩 적어 주세요. 제목이 위에 있어도 헤더 행은 자동으로 찾습니다.'],
           ['필수 항목','«모델명»만 있으면 등록됩니다. 나머지는 비워도 돼요.'],
           ['분류','대기·실내공기질 / 가스분석 / 미세먼지 / 수질·기타 중 하나 (또는 직접 입력)'],
-          ['날짜','2026-03-15 · 2026.03.15 · 2026/03/15 · 26/03/15 · 2026년 3월 15일 모두 인식합니다. 엑셀 날짜 셀도 그대로 읽어요.'],
-          ['교정주기','예: 12개월 · 1년 · 365일. «차기교정일»이 비어 있으면 «최근교정일 + 교정주기»로 자동 계산합니다.'],
+          ['날짜','2026-03-15 · 2026.03.15 · 2026/03/15 · 26/03/15 · 2026년 3월 15일 모두 인식합니다. 엑셀 날짜 셀도 그대로 읽어요. («최근교정일» · «정도검사일자» · «차기교정일» 모두 같은 형식)'],
+          ['정도검사일자','정도검사(법정검사)를 받은 날짜입니다. «정도검사» 탭의 «검사일»로 저장돼요. «최근교정일»과 함께 적었는데 날짜가 다르면 «정도검사일자»를 기준으로 저장하고, «최근교정일»은 비고(메모)에 [최근교정일: 날짜]로 함께 남깁니다.'],
+          ['교정주기','예: 12개월 · 1년 · 365일. «차기교정일»이 비어 있으면 «정도검사일자» + «교정주기»로 자동 계산합니다. «정도검사일자»가 없으면 «최근교정일» + «교정주기»로 계산해요.'],
           ['시리얼 중복','이미 등록된 장비와 시리얼이 같거나 파일 안에서 겹치면 미리보기에서 경고합니다.'],
           ['예시 행','2행의 예시는 양식 예시로 표시되어 기본으로 체크가 풀려 있어요. 실제 데이터로 바꾸거나 지우고 쓰세요.']
         ] }
@@ -5145,11 +5159,18 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
   function bulkBuildRowItem(it){
     var owner = (isCustomer() && SB.profile && SB.profile.display_name) ? SB.profile.display_name : '-';
+    /* v21 — 정도검사일자(inspectDate)는 equipment.cert_date(정도검사 탭 «검사일» · 장비 정보 «최근 교정일»)로 우선 저장.
+       최근교정일과 둘 다 있는데 다르면 정도검사일자를 쓰고 최근교정일은 비고(spec_note)에 [최근교정일: YYYY-MM-DD]로 보존한다. */
+    var certDate = it.inspectDate || it.lastCert || '';
+    var noteOut = it.note || '';
+    if(it.inspectDate && it.lastCert && it.inspectDate !== it.lastCert){
+      noteOut = (noteOut ? noteOut + ' ' : '') + '[최근교정일: ' + it.lastCert + ']';
+    }
     return {
       company:BULK.company, model:it.model, name:it.name,
       maker:it.maker || '-', serial:it.serial || '-', cat:it.cat || '-', loc:it.loc || '미지정',
-      owner:owner, buyDate:'', lastCert:it.lastCert || '', nextCert:it.nextCert || '',
-      note:it.note || '', originType:BULK.origin
+      owner:owner, buyDate:'', lastCert:certDate, nextCert:it.nextCert || '', inspectDate:it.inspectDate || '',
+      note:noteOut, originType:BULK.origin
     };
   }
   function bulkSaveDemoItem(it){
