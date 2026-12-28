@@ -1114,6 +1114,39 @@
     #printRoot .pr-foot-sub{font-size:6.8pt}
   }
 
+  /* ---------- v19: 아이디 승인제 가입 · 승인 대기/반려 · 관리자 가입 승인 관리 ---------- */
+  .login-root.signup-tall{align-items:flex-start;padding-top:18px}
+  .login-signup{width:100%;margin-top:14px}
+  .field .su-hint{display:block;font-style:normal;margin:6px 2px 0;font-size:11px;font-weight:600;color:var(--text-3);line-height:1.45}
+  .su-row{display:flex;gap:8px;align-items:stretch}
+  .su-row input{flex:1;min-width:0}
+  .su-row .btn{flex:none;height:48px;padding:0 14px;border-radius:14px;font-size:13px;font-weight:700;white-space:nowrap}
+  .su-check{margin:6px 2px 0;font-size:11.5px;font-weight:700;line-height:1.45;color:var(--bad)}
+  .su-check.ok{color:var(--ok)}
+  .su-check.mut{color:var(--text-3)}
+  .su-check[hidden]{display:none}
+  .login-done-box{background:var(--card);border-radius:16px;padding:16px 14px;margin:2px 0 16px;text-align:center}
+  .login-done-box b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.5}
+  .login-done-box small{display:block;margin-top:8px;font-size:12px;font-weight:600;color:var(--text-2);line-height:1.55}
+  .gate-box{background:var(--card);border-radius:16px;padding:15px 14px;margin:2px 0 14px;text-align:center}
+  .gate-box b{display:block;font-size:15px;font-weight:800;letter-spacing:-0.02em;line-height:1.55}
+  .gate-box small{display:block;margin-top:8px;font-size:12px;font-weight:700;color:var(--text-2);line-height:1.5;overflow-wrap:anywhere}
+  .gate-btns{display:grid;gap:8px}
+  .gate-kakao{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:50px;border-radius:14px;background:#FFD500;color:#111111;font-size:14px;font-weight:800;text-decoration:none;box-shadow:inset 0 0 0 1.5px #111111;margin-bottom:8px}
+  .gate-kakao svg{width:19px;height:19px;stroke:#111111;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .signup-alert{margin-top:10px;box-shadow:inset 0 0 0 2px var(--text)}
+  .signup-alert .alert-ic{color:var(--text)}
+  .sg-card{background:var(--card);border-radius:18px;padding:14px 14px 12px;margin-bottom:10px}
+  .sg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .sg-co{font-size:15.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;overflow-wrap:anywhere}
+  .sg-id{font-size:12px;font-weight:800;color:var(--text-2);margin-top:2px}
+  .sg-meta{display:grid;gap:2px;margin:8px 0 0;font-size:12px;font-weight:600;color:var(--text-2);line-height:1.55}
+  .sg-meta b{font-weight:800;color:var(--text-3);margin-right:6px}
+  .sg-acts{display:flex;gap:8px;margin-top:12px}
+  .sg-acts .btn{flex:1}
+  .sg-sub{margin:16px 0 8px;font-size:12.5px;font-weight:800;color:var(--text-2);letter-spacing:-0.01em}
+  .sg-note{margin:6px 0 14px;font-size:12px;font-weight:600;color:var(--text-3);line-height:1.55}
+
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -1345,7 +1378,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function supabaseEnabled(){
     return !!(SB_CFG && String(SB_CFG.url || '').trim() && String(SB_CFG.anonKey || '').trim());
   }
-  var DB = { active:false, eqs:[], cons:[], cals:[], logs:[], quoteRequests:[], repairs:[], conLogs:[], calRecords:[], certFiles:[], photoUrls:{} };
+  var DB = { active:false, eqs:[], cons:[], cals:[], logs:[], quoteRequests:[], repairs:[], conLogs:[], calRecords:[], certFiles:[], signups:[], photoUrls:{} };
   var SB = { lib:null, client:null, user:null, profile:null };
 
   /* =====================================================================
@@ -1567,7 +1600,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     previewRole: 'admin',
     demoPreview: false,
     lastQuoteSent: null,
-    loginEmail: ''
+    loginEmail: '',
+    signupRejectAsk: null,
+    signupBusy: false
   };
   if(['home', 'equip', 'con', 'cal', 'quote'].indexOf(state.tab) < 0) state.tab = 'home';
   if(!supabaseEnabled()){
@@ -2170,6 +2205,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       (u.length ? IC.alert : IC.alertOk) +
       '<span class="alert-txt">' + (u.length ? ('임박(기한 지남 + 30일 이내) ' + u.length + '건이 있어요.') : '임박(기한 지남 + 30일 이내) 항목이 없어요.') + '</span>' +
       IC.chev + '</button>';
+
+    /* v19 — 관리자: 가입 승인 대기 배지 */
+    if(isAdmin() && pendingSignupCount() > 0){
+      h += '<button type="button" class="alert signup-alert" data-act="signups-open" id="homeSignupsBadge" aria-label="가입 승인 대기 ' + pendingSignupCount() + '건 — 가입 승인 관리 열기">' +
+        IC.alert + '<span class="alert-txt">가입 승인 대기 ' + pendingSignupCount() + '건</span>' + IC.chev + '</button>';
+    }
 
     /* 2) 메인 하이라이트 카드 */
     h += '<section class="hero" aria-label="임박 현황">';
@@ -2875,6 +2916,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="repairadd" id="menuRepairAdd">' + IC.qRepair + '<span>수리 추가</span></button>';
     h += '<button type="button" class="drawer-item" data-act="repairs-open" id="menuRepairList">' + IC.clip + '<span>수리이력</span>' + (getRepairs().filter(inCo).length ? '<span class="dcount">' + getRepairs().filter(inCo).length + '건</span>' : '') + '</button>';
     if(!isCustomer()) h += '<button type="button" class="drawer-item" data-act="quotes-open">' + IC.doc + '<span>받은 견적 요청' + (getQuotes().length ? ' (' + getQuotes().length + ')' : '') + '</span></button>';
+    if(!isCustomer()) h += '<button type="button" class="drawer-item" data-act="signups-open" id="menuSignups">' + IC.key + '<span>가입 승인 관리</span>' + (pendingSignupCount() ? '<span class="dcount">' + pendingSignupCount() + '건</span>' : '') + '</button>';
     h += '<button type="button" class="drawer-item" data-act="log-view">' + IC.qLog + '<span>교체·갱신 기록</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="certs">' + IC.qCert + '<span>성적서함' + (isDemo() ? ' (샘플)' : '') + '</span></button>';
     h += '<button type="button" class="drawer-item" data-act="export-open" id="menuExport">' + IC.csv + '<span>장비관리대장 내보내기</span></button>';
@@ -2886,7 +2928,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       '</div>';
     if(!isDemo()){
       h += '<div class="drawer-sep"></div><div class="drawer-cap">계정</div>' +
-        '<div class="drawer-email"><small>로그인 이메일</small><b>' + esc((SB.user && SB.user.email) || '') + '</b></div>' +
+        '<div class="drawer-email"><small>' + ((SB.profile && SB.profile.login_id) ? '로그인 아이디' : '로그인 이메일') + '</small><b>' + esc((SB.profile && SB.profile.login_id) ? SB.profile.login_id : ((SB.user && SB.user.email) || '')) + '</b></div>' +
         '<div class="drawer-list">' +
         '<button type="button" class="drawer-item" data-act="open-pw" id="menuPwChange">' + IC.key + '<span>비밀번호 변경</span></button>' +
         '<button type="button" class="drawer-item" data-act="logout">' + IC.x + '<span>로그아웃</span></button>' +
@@ -4072,6 +4114,50 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   /* v7 — 관리자: 받은 견적 요청 전체 목록 + 상태 변경 */
+  /* v19 — 관리자: 가입 승인 관리 (pending 승인/거절 · rejected 다시 승인) */
+  function sheetSignups(){
+    var list = DB.signups || [];
+    var pend = list.filter(function(x){ return x.approval_status === 'pending'; });
+    var rej = list.filter(function(x){ return x.approval_status === 'rejected'; });
+    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
+      '<h2>가입 승인 관리</h2><span class="full-count">대기 ' + pend.length + '건</span></div>';
+    h += '<div class="sheet-body"><p class="sheet-desc">고객이 직접 신청한 가입을 확인하고 <b>승인</b> 또는 <b>거절</b>합니다. 승인하면 신청한 회사명으로 새 고객사가 만들어지고, 그 아이디로 바로 로그인해 사용할 수 있습니다.</p>';
+    if(!pend.length){
+      h += emptyBox('대기 중인 가입 신청이 없어요', '고객이 «신규 업체 가입 신청»으로 접수하면 여기에 표시됩니다.');
+    } else {
+      pend.forEach(function(x){
+        var asking = state.signupRejectAsk === x.id;
+        h += '<div class="sg-card" data-sgid="' + esc(x.id) + '">' +
+          '<div class="sg-top"><div><div class="sg-co">' + esc(x.requested_company_name || '회사명 미입력') + '</div>' +
+          '<div class="sg-id">아이디 ' + esc(x.login_id || '-') + '</div></div><span class="badge pend">승인 대기</span></div>' +
+          '<div class="sg-meta">' +
+          '<span><b>담당자</b>' + esc(x.display_name || '-') + '</span>' +
+          '<span><b>연락처</b>' + esc(x.phone || '-') + '</span>' +
+          '<span><b>이메일</b>' + esc(x.contact_email || '-') + '</span>' +
+          '<span><b>신청일</b>' + esc(fmtSignupDate(x.requested_at)) + '</span>' +
+          '</div>' +
+          '<div class="sg-acts">' +
+          '<button type="button" class="btn btn-md btn-primary" data-act="signup-approve" data-id="' + esc(x.id) + '">승인</button>' +
+          '<button type="button" class="btn btn-md btn-soft" data-act="signup-reject" data-id="' + esc(x.id) + '">' + (asking ? '반려 확인' : '거절') + '</button>' +
+          '</div></div>';
+      });
+    }
+    if(rej.length){
+      h += '<div class="sg-sub">반려한 신청 ' + rej.length + '건</div>';
+      rej.forEach(function(x){
+        h += '<div class="sg-card" data-sgid="' + esc(x.id) + '">' +
+          '<div class="sg-top"><div><div class="sg-co">' + esc(x.requested_company_name || '회사명 미입력') + '</div>' +
+          '<div class="sg-id">아이디 ' + esc(x.login_id || '-') + '</div></div><span class="badge mut">반려됨</span></div>' +
+          '<div class="sg-meta"><span><b>담당자</b>' + esc(x.display_name || '-') + '</span><span><b>신청일</b>' + esc(fmtSignupDate(x.requested_at)) + '</span></div>' +
+          '<div class="sg-acts"><button type="button" class="btn btn-md btn-soft" data-act="signup-approve" data-id="' + esc(x.id) + '">다시 승인</button></div>' +
+          '</div>';
+      });
+    }
+    h += '<div class="sg-note">승인하면 신청한 회사명으로 고객사가 새로 만들어지고, 담당자·연락처가 그 고객사 연락처로 등록됩니다.</div>';
+    h += '</div>';
+    return sheetShell(h, 'full', '가입 승인 관리');
+  }
+
   function sheetQuotes(){
     var qs = getQuotes();
     var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
@@ -4166,12 +4252,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   /* ---------- v6: 로그인 후 비밀번호 변경 (관리자·고객 공통) ---------- */
   function sheetPwChange(){
-    var email = (SB.user && SB.user.email) ? SB.user.email : '';
+    var email = (SB.profile && SB.profile.login_id) ? SB.profile.login_id : ((SB.user && SB.user.email) ? SB.user.email : '');
     var h = '<div class="grip"></div>' +
       '<div class="sheet-head"><h2 class="sheet-title">비밀번호 변경</h2>' +
       '<button type="button" class="xbtn" data-act="close-sheet" aria-label="닫기">' + IC.x + '</button></div>' +
       '<div class="sheet-body">' +
-      '<div class="pw-account"><small>로그인 이메일</small><b>' + esc(email) + '</b></div>' +
+      '<div class="pw-account"><small>' + ((SB.profile && SB.profile.login_id) ? '로그인 아이디' : '로그인 이메일') + '</small><b>' + esc(email) + '</b></div>' +
       '<p class="sheet-desc">새 비밀번호를 6자 이상으로 입력해 주세요. 변경하면 다음 로그인부터 새 비밀번호를 사용합니다.</p>' +
       '<form class="form" id="pwForm">' +
       '<label class="field"><span>새 비밀번호</span><input id="pwNew" type="password" autocomplete="new-password" placeholder="새 비밀번호 (6자 이상)"></label>' +
@@ -4236,6 +4322,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(sh.kind === 'eqmerge') html = sheetEqMerge(sh.arg);
     else if(sh.kind === 'pwchg') html = sheetPwChange();
     else if(sh.kind === 'export') html = sheetExport();
+    else if(sh.kind === 'signups') html = sheetSignups();
     root.innerHTML = html;
     var sb = root.querySelector('.sheet-body');
     if(sb && keepScroll) sb.scrollTop = keepScroll;
@@ -4366,6 +4453,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(isCustomer() && kind === 'company') return;
     if(kind === 'eq') state.eqTab = 'info';
     if(kind !== 'certFile') state.certDelAsk = null;
+    state.signupRejectAsk = null;
     state.sheet = { kind:kind, arg:arg || null };
     state.eqEdit = false;
     state.resetAsk = false;
@@ -4378,6 +4466,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     state.eqEdit = false;
     state.resetAsk = false;
     state.certDelAsk = null;
+    state.signupRejectAsk = null;
     renderSheet();
   }
 
@@ -5674,9 +5763,20 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       return (res && res.data) ? res.data.session : null;
     },
     profile: async function(userId){
-      var r = await SB.client.from('profiles').select('id, company_id, role, display_name, phone').eq('id', userId).maybeSingle();
+      var r = await SB.client.from('profiles').select('id, company_id, role, display_name, phone, login_id, contact_email, approval_status, requested_company_name, requested_at, approved_at').eq('id', userId).maybeSingle();
       if(r.error) throw r.error;
       return r.data;
+    },
+    /* v19 — 관리자: 대기/반려 가입 신청 목록 (RLS profiles_admin_all) */
+    loadSignups: async function(){
+      var r = await SB.client.from('profiles')
+        .select('id, login_id, display_name, phone, contact_email, requested_company_name, requested_at, approval_status, company_id, approved_at')
+        .eq('role', 'customer')
+        .in('approval_status', ['pending', 'rejected'])
+        .order('requested_at', { ascending: true });
+      if(r.error) throw r.error;
+      DB.signups = r.data || [];
+      return DB.signups;
     },
     loadAll: async function(){
       var rCo = await SB.client.from('companies').select('id, name, contact_name, contact_phone, contact_email, created_at').order('name');
@@ -6036,6 +6136,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   async function reloadCloudData(){
     await Cloud.loadAll();
     DB.active = true;
+    if(isAdmin()){ try{ await Cloud.loadSignups(); }catch(e){} } else { DB.signups = []; }
     if(isCustomer()){
       if(!COMPANIES[state.company]) throw new Error('연결된 고객사 정보를 찾을 수 없습니다. 케이텍 관리자에게 문의해 주세요.');
     } else if(state.company !== 'all' && !COMPANIES[state.company]){
@@ -6506,7 +6607,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(/rate limit|over_email_send_rate_limit|over_request_rate_limit|too many|only request this after|for security purposes/i.test(s))
       return '이메일 발송 한도를 잠시 초과했어요. 약 1시간 뒤에 다시 시도하시거나, 비밀번호로 로그인해 주세요.';
     if(/invalid login credentials|invalid_credentials/i.test(s))
-      return '이메일 또는 비밀번호가 맞지 않아요. 다시 확인해 주세요.';
+      return '아이디·이메일 또는 비밀번호가 맞지 않아요. 다시 확인해 주세요.';
     if(/email not confirmed|email_not_confirmed/i.test(s))
       return '이메일 인증이 아직 완료되지 않았어요. 메일함을 확인해 주세요.';
     if(/user already registered|user_already_exists|email_exists|already been registered/i.test(s))
@@ -6527,9 +6628,13 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function renderLogin(mode, msg, ok){
+    var root = $('loginRoot');
+    if(root) root.className = 'login-root' + (authView === 'signup' ? ' signup-tall' : '');
     if(authView === 'forgot') return renderForgotView(mode, msg, ok);
     if(authView === 'recovery') return renderRecoveryView(mode, msg, ok);
-    var root = $('loginRoot');
+    if(authView === 'signup') return renderSignupView(mode, msg, ok);
+    if(authView === 'signupDone') return renderSignupDoneView(mode, msg, ok);
+    if(authView === 'pending' || authView === 'rejected') return renderGateView(mode, msg, ok);
     if(!root) return;
     root.hidden = false;
     if(mode === 'loading'){
@@ -6542,18 +6647,307 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     root.innerHTML = '<div class="login-card">' +
       brandLogoHtml() +
       '<h1 class="login-title">측정종합관리</h1>' +
-      '<p class="login-sub">케이텍 담당자와 고객사 담당자만 이용할 수 있습니다.<br>등록된 이메일로 로그인해 주세요.</p>' +
+      '<p class="login-sub">케이텍 담당자와 고객사 담당자만 이용할 수 있습니다.<br>아이디 또는 이메일로 로그인해 주세요.</p>' +
       '<form class="login-form" id="loginForm" autocomplete="on">' +
-      '<label class="field"><span>이메일</span><input id="loginEmail" type="email" inputmode="email" autocomplete="username" placeholder="name@company.co.kr" value="' + esc(state.loginEmail || '') + '"></label>' +
+      '<label class="field"><span>아이디 또는 이메일</span><input id="loginEmail" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="아이디 또는 name@company.co.kr" value="' + esc(state.loginEmail || '') + '"></label>' +
       '<label class="field"><span>비밀번호</span><input id="loginPw" type="password" autocomplete="current-password" placeholder="비밀번호"></label>' +
       err +
       '<button type="button" class="btn btn-lg btn-primary" data-act="login-submit" id="btnLogin">로그인</button>' +
       '</form>' +
+      '<button type="button" class="btn btn-md btn-soft login-signup" data-act="signup-open" id="btnSignup">신규 업체 가입 신청</button>' +
       '<button type="button" class="login-link login-forgot" data-act="login-forgot" id="btnForgot">비밀번호를 잊으셨나요? 비밀번호 찾기</button>' +
       '<button type="button" class="login-link" data-act="login-magic" id="btnMagic">비밀번호 없이 이메일 링크로 로그인</button>' +
       '<button type="button" class="login-link login-demo" data-act="demo-preview" id="btnDemoPreview">로그인 없이 시연 화면 미리보기</button>' +
       '<div class="login-foot"><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div>' +
       '</div>';
+  }
+
+  /* =====================================================================
+     v19 — 아이디 승인제 회원가입 · 승인 대기/반려 화면 · 아이디 로그인 변환
+     ===================================================================== */
+  var ID_EMAIL_DOMAIN = 'id.kteck-measure.local';
+  var ID_RULE = /^[a-z0-9_-]{4,20}$/;
+  var suDraft = { company:'', name:'', phone:'', loginId:'', email:'' };   /* v19: 오류 후 재입력 방지용 임시값(비밀번호 제외) */
+
+  function signupUrlMode(){
+    var h = String(location.hash || '');
+    var q = String(location.search || '');
+    return /(?:^|[#&?])signup(?:$|&|\?)/i.test(h) || /[?&]mode=signup(?:&|$)/i.test(q);
+  }
+  function clearSignupUrl(){
+    try{ if(signupUrlMode()) history.replaceState(history.state, '', location.pathname); }catch(e){}
+  }
+  /* 아이디(@ 없음) → {소문자아이디}@id.kteck-measure.local · 이메일은 그대로 */
+  function normalizeLoginIdentifier(raw){
+    var s = String(raw || '').trim();
+    if(!s) return '';
+    if(s.indexOf('@') >= 0) return s;
+    return s.toLowerCase() + '@' + ID_EMAIL_DOMAIN;
+  }
+  function fmtSignupDate(iso){
+    if(!iso) return '-';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return String(iso).slice(0, 10);
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function pendingSignupCount(){
+    return (DB.signups || []).filter(function(x){ return x.approval_status === 'pending'; }).length;
+  }
+  function accountLabel(){
+    if(SB.profile && SB.profile.login_id) return '아이디 ' + SB.profile.login_id;
+    return (SB.user && SB.user.email) || '';
+  }
+
+  function openSignup(){
+    authView = 'signup';
+    if($('loginEmail')) state.loginEmail = (val('loginEmail') || '').trim();
+    document.body.classList.add('sb-login');
+    try{ if(!signupUrlMode()) history.replaceState(history.state, '', location.pathname + '#signup'); }catch(e){}
+    renderLogin('form');
+    window.scrollTo(0, 0);
+    var el = $('suCompany');
+    if(el) try{ el.focus(); }catch(e){}
+  }
+
+  function renderSignupView(mode, msg, ok){
+    var root = $('loginRoot');
+    if(!root) return;
+    root.hidden = false;
+    if(mode === 'loading'){
+      root.innerHTML = '<div class="login-card">' + brandLogoHtml() +
+        '<h1 class="login-title">신규 업체 가입 신청</h1>' +
+        '<p class="login-load">가입 신청을 접수하는 중…</p></div>';
+      return;
+    }
+    var err = msg ? '<p class="login-err' + (ok ? ' ok' : '') + '" role="alert" id="signupMsg">' + esc(msg) + '</p>' : '';
+    root.innerHTML = '<div class="login-card">' +
+      brandLogoHtml() +
+      '<h1 class="login-title">신규 업체 가입 신청</h1>' +
+      '<p class="login-sub">아래 내용을 입력해 신청해 주세요.<br>담당자 확인 후 승인되면 바로 사용하실 수 있습니다.</p>' +
+      '<form class="login-form" id="signupForm" autocomplete="off">' +
+      '<label class="field"><span>회사명 *</span><input id="suCompany" type="text" autocomplete="organization" placeholder="예: 미래환경 주식회사" value="' + esc(suDraft.company) + '"></label>' +
+      '<label class="field"><span>담당자명 *</span><input id="suName" type="text" autocomplete="name" placeholder="예: 홍길동" value="' + esc(suDraft.name) + '"></label>' +
+      '<label class="field"><span>연락처 *</span><input id="suPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" value="' + esc(suDraft.phone) + '"></label>' +
+      '<div class="field"><span>희망 아이디 *</span><div class="su-row"><input id="suLoginId" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="영문·숫자 4~20자" aria-label="희망 아이디" value="' + esc(suDraft.loginId) + '"><button type="button" class="btn btn-md btn-soft" data-act="signup-check-id" id="btnSignupCheckId">중복 확인</button></div><em class="su-hint">영문 소문자·숫자·밑줄(_)·하이픈(-) 4~20자 · 로그인할 때 사용합니다.</em><p class="su-check" id="suIdCheck" role="status" hidden></p></div>' +
+      '<label class="field"><span>비밀번호 *</span><input id="suPw" type="password" autocomplete="new-password" placeholder="비밀번호 (6자 이상)"></label>' +
+      '<label class="field"><span>비밀번호 확인 *</span><input id="suPw2" type="password" autocomplete="new-password" placeholder="비밀번호 다시 입력"></label>' +
+      '<label class="field"><span>이메일 (선택)</span><input id="suEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@company.co.kr" value="' + esc(suDraft.email) + '"></label>' +
+      err +
+      '<button type="button" class="btn btn-lg btn-primary" data-act="signup-submit" id="btnSignupSubmit">가입 신청하기</button>' +
+      '</form>' +
+      '<button type="button" class="login-link" data-act="login-back" id="btnSignupBack">← 로그인으로 돌아가기</button>' +
+      '<div class="login-foot"><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div>' +
+      '</div>';
+  }
+
+  function renderSignupDoneView(mode, msg, ok){
+    var root = $('loginRoot');
+    if(!root) return;
+    root.hidden = false;
+    var err = msg ? '<p class="login-err" role="alert">' + esc(msg) + '</p>' : '';
+    root.innerHTML = '<div class="login-card">' +
+      brandLogoHtml() +
+      '<h1 class="login-title">가입 신청 완료</h1>' +
+      '<div class="login-done-box"><b>가입 신청이 접수됐어요!<br>담당자 승인 후 바로 사용하실 수 있습니다.</b>' +
+      '<small>승인이 완료되면 로그인 화면에서 신청하신 아이디와 비밀번호로 로그인해 주세요.</small></div>' +
+      err +
+      '<button type="button" class="btn btn-lg btn-primary" data-act="signup-done-login" id="btnSignupDoneLogin">로그인 화면으로 이동</button>' +
+      '<div class="login-foot"><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div>' +
+      '</div>';
+  }
+
+  function renderGateView(mode, msg, ok){
+    var root = $('loginRoot');
+    if(!root) return;
+    root.hidden = false;
+    var p = SB.profile || {};
+    var rejected = authView === 'rejected';
+    if(mode === 'loading'){
+      root.innerHTML = '<div class="login-card">' + brandLogoHtml() +
+        '<h1 class="login-title">' + (rejected ? '가입 승인 반려' : '승인 대기') + '</h1>' +
+        '<p class="login-load">승인 상태를 확인하는 중…</p></div>';
+      return;
+    }
+    var err = msg ? '<p class="login-err' + (ok ? ' ok' : '') + '" role="alert" id="gateMsg">' + esc(msg) + '</p>' : '';
+    var who = [];
+    if(p.login_id) who.push('아이디 ' + esc(p.login_id));
+    if(p.requested_company_name) who.push(esc(p.requested_company_name));
+    else if(p.display_name) who.push(esc(p.display_name));
+    root.innerHTML = '<div class="login-card">' +
+      brandLogoHtml() +
+      '<h1 class="login-title">' + (rejected ? '가입 승인 반려' : '승인 대기 중') + '</h1>' +
+      '<div class="gate-box"><b>' + (rejected
+          ? '가입 승인이 반려되었습니다.<br>케이텍에 문의해 주세요.'
+          : '관리자 승인 대기 중입니다.<br>승인 완료 후 다시 로그인해 주세요.') + '</b>' +
+        (who.length ? '<small>' + who.join(' · ') + '</small>' : '') + '</div>' +
+      err +
+      (rejected
+        ? '<a class="gate-kakao" id="gateKakao" href="' + esc(KTECK_KAKAO_URL) + '" target="_blank" rel="noopener">' + IC.chat + ' 카카오톡으로 문의하기</a>'
+        : '') +
+      '<div class="gate-btns">' +
+      (rejected ? '' : '<button type="button" class="btn btn-lg btn-primary" data-act="gate-refresh" id="btnGateRefresh">새로고침</button>') +
+      '<button type="button" class="btn btn-lg ' + (rejected ? 'btn-primary' : 'btn-soft') + '" data-act="logout" id="btnGateLogout">로그아웃</button>' +
+      '</div>' +
+      '<div class="login-foot"><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div>' +
+      '</div>';
+  }
+
+  function setSuCheck(text, cls){
+    var el = $('suIdCheck');
+    if(!el) return;
+    el.hidden = !text;
+    el.textContent = text || '';
+    el.className = 'su-check' + (cls ? ' ' + cls : '');
+  }
+
+  async function doSignupCheckId(){
+    var lid = (val('suLoginId') || '').trim().toLowerCase();
+    if(!ID_RULE.test(lid)){ setSuCheck('영문 소문자·숫자·밑줄(_)·하이픈(-) 4~20자로 입력해 주세요.', ''); return; }
+    if(!SB.client){ setSuCheck('지금은 아이디를 확인할 수 없어요. 인터넷 연결을 확인해 주세요.', ''); return; }
+    setSuCheck('아이디를 확인하는 중…', 'mut');
+    try{
+      var r = await SB.client.rpc('login_id_available', { p_login_id: lid });
+      if(r.error) throw r.error;
+      if(r.data === true) setSuCheck('«' + lid + '» 사용할 수 있는 아이디예요.', 'ok');
+      else setSuCheck('이미 사용 중인 아이디예요. 다른 아이디를 입력해 주세요.', '');
+    }catch(err){
+      setSuCheck('아이디를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.', '');
+    }
+  }
+
+  function setSignupMsg(m, ok){
+    var el = $('signupMsg');
+    if(!el){
+      var btn = $('btnSignupSubmit');
+      if(!btn) return;
+      el = document.createElement('p');
+      el.id = 'signupMsg';
+      el.setAttribute('role', 'alert');
+      btn.parentNode.insertBefore(el, btn);
+    }
+    el.className = 'login-err' + (ok ? ' ok' : '');
+    el.textContent = m || '';
+    el.hidden = !m;
+  }
+
+  async function doSignup(){
+    var company = (val('suCompany') || '').trim();
+    var name = (val('suName') || '').trim();
+    var phone = (val('suPhone') || '').trim();
+    var lid = (val('suLoginId') || '').trim().toLowerCase();
+    var pw = val('suPw') || '', pw2 = val('suPw2') || '';
+    var email = (val('suEmail') || '').trim();
+    suDraft = { company: company, name: name, phone: phone, loginId: lid, email: email };
+    if(!company){ setSignupMsg('회사명을 입력해 주세요.'); return; }
+    if(!name){ setSignupMsg('담당자명을 입력해 주세요.'); return; }
+    if(!phone){ setSignupMsg('연락처를 입력해 주세요.'); return; }
+    if(!lid){ setSignupMsg('희망 아이디를 입력해 주세요.'); return; }
+    if(!ID_RULE.test(lid)){ setSignupMsg('희망 아이디는 영문 소문자·숫자·밑줄(_)·하이픈(-) 4~20자로 입력해 주세요.'); return; }
+    if(!pw || !pw2){ setSignupMsg('비밀번호를 두 칸 모두 입력해 주세요.'); return; }
+    if(pw.length < 6){ setSignupMsg('비밀번호는 6자 이상으로 입력해 주세요.'); return; }
+    if(pw !== pw2){ setSignupMsg('비밀번호가 서로 일치하지 않아요. 다시 확인해 주세요.'); return; }
+    if(email && !isEmailShape(email)){ setSignupMsg('올바른 이메일 형식이 아니에요. 예: name@company.co.kr'); return; }
+    if(!SB.client){ setSignupMsg('지금은 가입 신청을 할 수 없어요. 인터넷 연결을 확인해 주세요.'); return; }
+    setSignupMsg('');
+    renderSignupView('loading');
+    try{
+      var chk = await SB.client.rpc('login_id_available', { p_login_id: lid });
+      if(chk.error) throw chk.error;
+      if(chk.data !== true){ renderSignupView('form', '이미 사용 중인 아이디예요. 다른 아이디를 입력해 주세요.'); return; }
+      var r = await SB.client.auth.signUp({
+        email: lid + '@' + ID_EMAIL_DOMAIN,
+        password: pw,
+        options: { data: { signup_flow: 'id_signup', login_id: lid, display_name: name, phone: phone, company_name: company, contact_email: email || null } }
+      });
+      if(r.error) throw r.error;
+      var u = r.data && r.data.user;
+      if(u && Array.isArray(u.identities) && u.identities.length === 0){
+        renderSignupView('form', '이미 사용 중인 아이디예요. 다른 아이디를 입력해 주세요.'); return;
+      }
+      /* 가입 직후 만들어진 로그인 세션은 바로 정리 → 승인 후 로그인 화면에서 다시 로그인 */
+      if(r.data && r.data.session){ try{ await SB.client.auth.signOut({ scope: 'local' }); }catch(e){} }
+      suDraft = { company:'', name:'', phone:'', loginId:'', email:'' };
+      authView = 'signupDone';
+      document.body.classList.add('sb-login');
+      renderLogin('form');
+      window.scrollTo(0, 0);
+    }catch(err){
+      var m = koAuthMsg(err, '가입 신청을 접수하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      if(/already|registered|exists|duplicate|23505/i.test(String((err && (err.message || err.code || '')) || '')))
+        m = '이미 사용 중인 아이디예요. 다른 아이디를 입력해 주세요.';
+      renderSignupView('form', m);
+    }
+  }
+
+  function goLoginFromSignup(){
+    authView = 'login';
+    clearSignupUrl();
+    document.body.classList.add('sb-login');
+    renderLogin('form');
+    window.scrollTo(0, 0);
+  }
+
+  async function gateRefresh(){
+    if(!SB.client || !SB.user){ authView = 'login'; renderLogin('form'); return; }
+    var wasRejected = !!(SB.profile && SB.profile.approval_status === 'rejected');
+    authView = wasRejected ? 'rejected' : 'pending';
+    renderGateView('loading');
+    try{
+      var p = await Cloud.profile(SB.user.id);
+      if(!p) throw new Error('계정 프로필이 아직 없습니다. 케이텍 관리자에게 문의해 주세요.');
+      if(p.role === 'customer' && p.approval_status !== 'approved'){
+        SB.profile = p;
+        authView = (p.approval_status === 'rejected') ? 'rejected' : 'pending';
+        renderLogin('form', (p.approval_status === 'rejected') ? '' : '아직 승인 대기 중이에요. 승인되면 이 화면에서 바로 들어갈 수 있어요.', true);
+        return;
+      }
+      await bootWithSession({ user: SB.user });
+    }catch(err){
+      authView = wasRejected ? 'rejected' : 'pending';
+      renderLogin('form', koAuthMsg(err, '상태를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.'));
+    }
+  }
+
+  async function doSignupApprove(id){
+    if(!isAdmin() || !DB.active) return;
+    var item = (DB.signups || []).filter(function(x){ return x.id === id; })[0];
+    if(!item || state.signupBusy) return;
+    state.signupBusy = true;
+    try{
+      var r = await SB.client.rpc('admin_approve_signup', {
+        p_user: id,
+        p_company_name: item.requested_company_name || item.display_name || ('고객사 ' + (item.login_id || '')),
+        p_company_id: null
+      });
+      if(r.error) throw r.error;
+      state.signupRejectAsk = null;
+      await reloadCloudData();
+      render();
+      var nm = (r.data && r.data.company_name) ? r.data.company_name : (item.requested_company_name || '');
+      showToast('«' + nm + '» 가입을 승인했어요 — 새 고객사로 연결됩니다');
+    }catch(err){
+      showToast('승인하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
+    }
+    state.signupBusy = false;
+  }
+
+  async function doSignupReject(id){
+    if(!isAdmin() || !DB.active) return;
+    if(state.signupRejectAsk !== id){ state.signupRejectAsk = id; renderSheet(); return; }
+    if(state.signupBusy) return;
+    state.signupBusy = true;
+    try{
+      var r = await SB.client.rpc('admin_reject_signup', { p_user: id });
+      if(r.error) throw r.error;
+      state.signupRejectAsk = null;
+      await reloadCloudData();
+      render();
+      showToast('가입 신청을 반려했어요');
+    }catch(err){
+      showToast('반려하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
+    }
+    state.signupBusy = false;
   }
 
   function renderForgotView(mode, msg, ok){
@@ -6688,17 +7082,19 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   async function doLogin(){
     if(!SB.client) return;
-    var email = (val('loginEmail') || '').trim();
+    var raw = (val('loginEmail') || '').trim();
     var pw = val('loginPw') || '';
-    state.loginEmail = email;
-    if(!email || !pw){ renderLogin('form', '이메일과 비밀번호를 모두 입력해 주세요.'); return; }
+    state.loginEmail = raw;
+    if(!raw || !pw){ renderLogin('form', '아이디(또는 이메일)와 비밀번호를 모두 입력해 주세요.'); return; }
+    var email = normalizeLoginIdentifier(raw);
+    if(!isEmailShape(email)){ renderLogin('form', '아이디는 영문 소문자·숫자·밑줄(_)·하이픈(-) 4~20자로 입력하거나, 이메일 주소를 입력해 주세요.'); return; }
     renderLogin('loading');
     try{
       var r = await SB.client.auth.signInWithPassword({ email: email, password: pw });
       if(r.error) throw r.error;
       await bootWithSession(r.data.session);
     }catch(err){
-      renderLogin('form', '로그인하지 못했습니다: ' + koAuthMsg(err, '이메일과 비밀번호를 확인해 주세요.'));
+      renderLogin('form', '로그인하지 못했습니다: ' + koAuthMsg(err, '아이디와 비밀번호를 확인해 주세요.'));
     }
   }
 
@@ -6724,12 +7120,14 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
        scope:'local' 로 이 브라우저에 저장된 세션만 지운다. (한 계정을 여러 명이 같이 쓰는 경우 다른 기기 유지) */
     try{ if(SB.client) await SB.client.auth.signOut({ scope: 'local' }); }catch(e){}
     SB.user = null; SB.profile = null;
-    DB.active = false; DB.eqs = []; DB.cons = []; DB.cals = []; DB.logs = []; DB.repairs = []; DB.conLogs = []; DB.calRecords = []; DB.quoteRequests = []; DB.photoUrls = {};
-    state.role = 'guest'; state.sheet = null; state.eqEdit = false; state.resetAsk = false; state.demoPreview = false;
+    DB.active = false; DB.eqs = []; DB.cons = []; DB.cals = []; DB.logs = []; DB.repairs = []; DB.conLogs = []; DB.calRecords = []; DB.quoteRequests = []; DB.certFiles = []; DB.signups = []; DB.photoUrls = {};
+    state.role = 'guest'; state.sheet = null; state.eqEdit = false; state.resetAsk = false; state.demoPreview = false; state.signupRejectAsk = null; state.signupBusy = false;
     resetRefreshState();
     authView = 'login';
+    clearSignupUrl();
     document.body.classList.add('sb-login');
     renderLogin('form');
+    window.scrollTo(0, 0);
   }
 
   /* ---------- v5: 로그인 없이 시연 화면 미리보기 (Supabase 연결 상태에서도 체험) ---------- */
@@ -6773,6 +7171,19 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var p = await Cloud.profile(session.user.id);
     if(!p) throw new Error('계정 프로필이 아직 없습니다. 케이텍 관리자에게 문의해 주세요.');
     if(p.role !== 'admin' && p.role !== 'customer') throw new Error('계정 권한이 올바르지 않습니다.');
+    /* v19 — 승인 전(pending) · 반려(rejected) 고객은 데이터 메뉴에 들어갈 수 없다 */
+    if(p.role === 'customer' && p.approval_status !== 'approved'){
+      SB.profile = p;
+      DB.active = false;
+      state.role = 'guest';
+      state.sheet = null; state.eqEdit = false; state.resetAsk = false; state.demoPreview = false;
+      authView = (p.approval_status === 'rejected') ? 'rejected' : 'pending';
+      document.body.classList.add('sb-login');
+      if($('loginRoot')) $('loginRoot').hidden = false;
+      renderLogin('form');
+      window.scrollTo(0, 0);
+      return;
+    }
     SB.profile = p;
     DB.active = true;
     if(p.role === 'admin'){
@@ -6786,6 +7197,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     await cloudReload();
     document.body.classList.remove('sb-login');
     if($('loginRoot')) $('loginRoot').hidden = true;
+    clearSignupUrl();
     render();
   }
 
@@ -6806,6 +7218,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         }
       } else if(session && session.user){
         await bootWithSession(session);
+      } else if(signupUrlMode()){
+        authView = 'signup';
+        document.body.classList.add('sb-login');
+        renderLogin('form');
       } else {
         renderLogin('form');
       }
@@ -6984,10 +7400,18 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'role'){ setPreviewRole(t.getAttribute('data-role')); }
     else if(act === 'submit-quote'){ submitQuoteRequest(); }
     else if(act === 'login-submit'){ doLogin(); }
+    else if(act === 'signup-open'){ openSignup(); }
+    else if(act === 'signup-check-id'){ doSignupCheckId(); }
+    else if(act === 'signup-submit'){ doSignup(); }
+    else if(act === 'signup-done-login'){ goLoginFromSignup(); }
+    else if(act === 'gate-refresh'){ gateRefresh(); }
+    else if(act === 'signups-open'){ state.signupRejectAsk = null; openSheet('signups'); }
+    else if(act === 'signup-approve'){ doSignupApprove(t.getAttribute('data-id')); }
+    else if(act === 'signup-reject'){ doSignupReject(t.getAttribute('data-id')); }
     else if(act === 'login-magic'){ doMagicLink(); }
     else if(act === 'login-forgot'){ openForgot(); }
     else if(act === 'forgot-submit'){ doForgot(); }
-    else if(act === 'login-back'){ authView = 'login'; renderLogin('form'); }
+    else if(act === 'login-back'){ authView = 'login'; clearSignupUrl(); document.body.classList.add('sb-login'); renderLogin('form'); window.scrollTo(0, 0); }
     else if(act === 'recovery-submit'){ doRecoverySubmit(); }
     else if(act === 'recovery-cancel'){ doRecoveryCancel(); }
     else if(act === 'open-pw'){ openSheet('pwchg'); }
@@ -7156,6 +7580,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       return;
     }
     if(t && (t.id === 'cDate' || t.id === 'cCycleVal' || t.id === 'cCycleUnit')) updateConNextPreview();
+    if(t && t.id === 'suLoginId'){ var ckEl = $('suIdCheck'); if(ckEl){ ckEl.hidden = true; ckEl.textContent = ''; } }
     if(t && t.getAttribute && t.getAttribute('data-qf')){
       var k = t.getAttribute('data-qf');
       if(QK[k]){
@@ -7202,6 +7627,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(tid === 'loginPw'){ e.preventDefault(); doLogin(); }
       else if(tid === 'forgotEmail'){ e.preventDefault(); doForgot(); }
       else if(tid === 'recPw' || tid === 'recPw2'){ e.preventDefault(); doRecoverySubmit(); }
+      else if(tid === 'suPw2'){ e.preventDefault(); doSignup(); }
       else if(tid === 'pwNew' || tid === 'pwNew2'){ e.preventDefault(); doPwChange(); }
     }
   }
