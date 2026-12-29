@@ -1261,6 +1261,182 @@
   .bulk-ok-row b{font-weight:800;min-width:0;overflow-wrap:anywhere}
   .bulk-res-btns{display:grid;gap:8px;margin-top:14px}
 
+  /* =====================================================================
+     v22 — 관리자 영업·업체 관리 관제탑 (관리자 화면 전용 스타일)
+     ===================================================================== */
+  .sec-sub2{font-size:11px;font-weight:700;color:var(--text-2);background:var(--card);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .akpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:4px}
+  .akpi-c{border:0;background:var(--card);border-radius:16px;padding:11px 9px 10px;text-align:left;min-width:0;min-height:78px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .08s ease,background .12s ease}
+  .akpi-c:active{background:var(--card-2);transform:scale(.98)}
+  .akpi-c small{display:block;font-size:10.5px;font-weight:700;color:var(--text-2);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .akpi-c b{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .akpi-c i{font-style:normal;font-size:11px;font-weight:700;color:var(--text-2);margin-left:2px}
+  .akpi-c.bad b{color:var(--bad)}
+  .akpi-c.warn b{color:var(--warn)}
+  .akpi-c.info b{color:var(--info)}
+  .akpi-c.mut b{color:var(--text)}
+  .akpi-c.on{box-shadow:inset 0 0 0 2px var(--text)}
+  .akpi-c.hot{background:var(--bad-bg)}
+  .akpi-c.hot b{color:var(--bad)}
+  @media (max-width:360px){ .akpi{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+  /* 레이더 리스트 */
+  .radar-row{background:var(--card);border-radius:18px;padding:13px 14px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .radar-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .radar-co{border:0;background:transparent;padding:0;text-align:left;min-width:0;flex:1}
+  .radar-co b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .radar-co small{display:block;font-size:12px;color:var(--text-2);font-weight:600;margin-top:1px}
+  .radar-main{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .radar-kind{align-self:flex-start;font-size:10.5px;font-weight:800;color:var(--text-2);background:var(--bg);border-radius:99px;padding:2px 8px;letter-spacing:-.01em}
+  .radar-title{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin-top:3px}
+  .radar-sub{font-size:12.5px;color:var(--text-2);font-weight:500}
+  .radar-next{font-size:12px;color:var(--ok);font-weight:700;margin-top:2px}
+  .radar-btns{display:flex;gap:6px;margin-top:2px}
+  .radar-btn{flex:1;min-width:0;padding:0 8px;font-size:13px}
+  .radar-btn svg{width:16px;height:16px}
+  .radar-row .radar-btns .btn:only-child{flex:1}
+
+  /* 업체 카드 (CRM) */
+  .aco-list{gap:10px}
+  .aco-card{gap:10px}
+  .aco-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .aco-stats > span{background:var(--bg);border-radius:12px;padding:8px 8px 7px;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .aco-stats small{font-size:10.5px;font-weight:700;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aco-stats b{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .aco-stats b i{font-style:normal;font-size:11px;font-weight:700;color:var(--text-2);margin-left:1px}
+
+  /* 업체 상세 */
+  .adet-top{display:flex;align-items:center;margin:6px 0 2px}
+  .adet-top .btn svg{width:18px;height:18px}
+  .adet-page{margin:6px 0 12px}
+  .adet-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .adet-summary{background:var(--card);border-radius:20px;padding:14px}
+  .adet-summary .aco-stats > span{background:var(--bg)}
+  .adet-contact{margin-top:12px}
+  .acard{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .acard + .acard{margin-top:10px}
+  .a-input{width:100%;height:46px;border:0;border-radius:12px;background:var(--bg);padding:0 12px;font-size:14.5px;color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2);font-family:inherit}
+  .a-input::placeholder{color:var(--text-3);font-size:13px}
+  .a-textarea{height:auto;min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
+  select.a-input{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238B95A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>');background-repeat:no-repeat;background-position:right 12px center;background-size:17px}
+  .afield{display:block;min-width:0}
+  .afield > span{display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:5px}
+  .a-hint{margin:0;font-size:11.5px;font-weight:600;color:var(--text-3);line-height:1.5}
+  .anext-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .anext-top b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .anext-row{display:flex;gap:8px}
+  .anext-row .a-input{flex:1;min-width:0}
+  .anext-row .btn{flex:none;min-width:84px}
+  .anext{margin-top:12px}
+
+  /* 영업 메모 */
+  .anote-form{gap:9px}
+  .anote-editing{align-self:flex-start;font-size:11px;font-weight:800;color:var(--warn);background:var(--warn-bg);border-radius:99px;padding:4px 10px}
+  .anote-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .anote-btns{display:flex;gap:8px}
+  .anote-btns .btn{flex:1}
+  .anote-list{display:grid;gap:9px;margin-top:10px}
+  .anote-item{background:var(--card);border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:5px;min-width:0}
+  .anote-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .anote-top small{font-size:11px;font-weight:600;color:var(--text-3);white-space:nowrap}
+  .anote-type{font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;letter-spacing:-.01em;background:var(--mut-bg);color:var(--mut)}
+  .anote-item.t-call .anote-type{background:var(--info-bg);color:var(--info)}
+  .anote-item.t-kakao .anote-type{background:var(--ok-bg);color:var(--ok)}
+  .anote-item.t-email .anote-type{background:var(--info-bg);color:var(--info)}
+  .anote-item.t-visit .anote-type{background:var(--warn-bg);color:var(--warn)}
+  .anote-item.t-quote .anote-type{background:var(--ok-bg);color:var(--ok)}
+  .anote-content{font-size:14px;font-weight:600;line-height:1.55;color:var(--text);white-space:normal;word-break:break-word}
+  .anote-next{font-size:12px;font-weight:700;color:var(--ok)}
+  .anote-acts{display:flex;gap:6px;margin-top:2px}
+  .anote-acts .btn{flex:0 0 auto}
+
+  /* 업체 상세 보유현황 탭 */
+  .adet-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .adet-tabs::-webkit-scrollbar{display:none}
+  .adet-tab{flex:none;height:42px;padding:0 13px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg);color:var(--text-2);font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .adet-tab.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .adet-body{margin-top:4px}
+  .adetail .pick-btn{display:none}
+
+  /* 접이식 대행 입력 */
+  .aproxy{background:var(--card);border-radius:18px;overflow:hidden}
+  .aproxy-sum{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;min-height:60px;cursor:pointer}
+  .aproxy-sum::-webkit-details-marker{display:none}
+  .aproxy-sum > span:nth-child(2){flex:1;min-width:0}
+  .aproxy-sum b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .aproxy-sum small{display:block;font-size:11.5px;font-weight:600;color:var(--text-2);margin-top:1px}
+  .aproxy-sum .chev{flex:none;color:var(--text-3);transition:transform .15s ease}
+  .aproxy[open] .aproxy-sum .chev{transform:rotate(90deg)}
+  .aproxy-ic{width:36px;height:36px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--text-2);flex:none}
+  .aproxy-ic svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .aproxy-body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+  .aproxy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .aproxy-grid .btn{justify-content:flex-start;padding:0 12px}
+  .aproxy-grid .btn svg{width:18px;height:18px}
+
+  /* 견적함 (관제탑) */
+  .aq-list{display:grid;gap:12px;margin-top:10px}
+  .aq-card{background:var(--card);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .aq-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .aq-co{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .aq-date{font-size:12px;color:var(--text-2);font-weight:600;margin-top:1px}
+  .qa-body{font-size:13px;line-height:1.6;color:var(--text);font-weight:500;word-break:break-word}
+  .qa-body b{font-weight:800;color:var(--text-2);font-size:12px;margin-right:2px}
+  .aq-items{margin:4px 0 6px;padding-left:18px}
+  .aq-items li{margin:1px 0;font-weight:600}
+  .aq-items small{color:var(--text-2);font-weight:600}
+  .aq-contact{flex-wrap:wrap}
+  .aq-contact .radar-btn{flex:1 1 22%;min-width:72px}
+  .aq-status{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .aq-st-btn{height:42px;border:0;border-radius:11px;background:var(--bg);color:var(--text-2);font-size:12px;font-weight:700;letter-spacing:-.02em;padding:0 2px;white-space:nowrap}
+  .aq-st-btn.on{background:var(--text);color:var(--bg);font-weight:800}
+  .aq-st-btn.s-won.on{background:var(--ok);color:var(--bg)}
+  .aq-st-btn.s-hold.on{background:var(--warn);color:var(--bg)}
+  .aq-st-btn:active{transform:scale(.97)}
+  .aq-memo{background:var(--bg);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:7px}
+  .aq-memo-cap{font-size:12px;font-weight:800;color:var(--text-2)}
+  .aq-memo-cap small{font-weight:600;color:var(--text-3);margin-left:4px}
+  .aq-memo-item{font-size:12.5px;font-weight:600;line-height:1.5;color:var(--text);word-break:break-word}
+  .aq-memo-item small{font-size:10.5px;font-weight:700;color:var(--text-3);margin-right:5px}
+  .aq-memo-row{display:flex;gap:6px}
+  .aq-memo-row .a-input{flex:1;min-width:0;height:44px;font-size:13px}
+  .aq-memo-row .btn{flex:none}
+
+  /* 승인·계정 */
+  .aacc-list{display:grid;gap:10px}
+  .aacc-card{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .aacc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .aacc-top b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .aacc-top small{display:block;font-size:12px;color:var(--text-2);font-weight:600;margin-top:1px}
+  .aacc-meta{display:grid;gap:4px;font-size:12.5px;color:var(--text-2)}
+  .aacc-meta span{display:flex;justify-content:space-between;gap:10px}
+  .aacc-meta b{color:var(--text);font-weight:700}
+  .aacc-note{font-size:11.5px;font-weight:600;color:var(--text-2);background:var(--bg);border-radius:11px;padding:9px 11px;line-height:1.5}
+
+  /* 전체 관리 (더보기) */
+  .amore-card{gap:12px}
+  .amore-info b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .amore-info small{display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-top:3px;line-height:1.5}
+  .amore-sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .anotice-form{gap:9px}
+  .anotice-check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--text);min-height:44px}
+  .anotice-check input{width:22px;height:22px;accent-color:var(--text);flex:none}
+  .anotice-list{display:grid;gap:9px;margin-top:10px}
+  .anotice-item{background:var(--card);border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:5px;min-width:0}
+  .anotice-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .anotice-top b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;min-width:0}
+  .anotice-content{font-size:13px;font-weight:500;color:var(--text);line-height:1.55;word-break:break-word}
+  .anotice-date{font-size:11px;font-weight:600;color:var(--text-3)}
+
+  /* 고객 화면 상단 공지 배너 (활성 공지가 있을 때만 렌더) */
+  .cnotice{display:grid;gap:8px;margin-top:4px}
+  .cnotice-card{background:linear-gradient(150deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);border-radius:18px;padding:13px 15px;display:flex;flex-direction:column;gap:3px}
+  .cnotice-tag{align-self:flex-start;font-size:10.5px;font-weight:800;background:var(--hero-pill);color:#fff;border-radius:99px;padding:3px 9px;letter-spacing:-.01em}
+  html[data-theme="ktech"] .cnotice-tag{background:#111111;color:#FFD500}
+  .cnotice-title{font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .cnotice-body{font-size:13px;font-weight:600;line-height:1.55;color:var(--hero-ink);opacity:.92;word-break:break-word}
+  .cnotice-date{font-size:11px;font-weight:700;color:var(--hero-sub)}
+
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -1492,7 +1668,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function supabaseEnabled(){
     return !!(SB_CFG && String(SB_CFG.url || '').trim() && String(SB_CFG.anonKey || '').trim());
   }
-  var DB = { active:false, eqs:[], cons:[], cals:[], logs:[], quoteRequests:[], repairs:[], conLogs:[], calRecords:[], certFiles:[], signups:[], photoUrls:{} };
+  var DB = { active:false, eqs:[], cons:[], cals:[], logs:[], quoteRequests:[], repairs:[], conLogs:[], calRecords:[], certFiles:[], signups:[], photoUrls:{}, accounts:[], adminNotes:[], notices:[], companiesMeta:{} };
   var SB = { lib:null, client:null, user:null, profile:null };
 
   /* =====================================================================
@@ -1511,7 +1687,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   var P = { eq: 'kmf_eq_', con: 'kmf_con_', cal: 'kmf_cal_', log: 'kmf_log_', pick: 'kmf_pick_', rep: 'kmf_rep_', conlog: 'kmf_conl_', cert: 'kmf_cert_' };
   /* v7: 구분 · 확인 상태 · 견적 상태 라벨 */
   var ORIGIN_LABEL = { kteck: '케이텍 납품', third_party: '타사 구매' };
-  var QSTATUS = { new: '접수', reviewing: '담당자 확인 중', quoted: '견적발송', closed: '완료' };
+  var QSTATUS = { new: '접수', reviewing: '담당자 확인 중', quoted: '견적발송', won: '수주', hold: '보류', closed: '완료' };
   var QSTATUS_FLOW = ['new', 'reviewing', 'quoted', 'closed'];
   var REPAIR_STATUS = ['접수', '진단', '수리중', '완료'];
   var ACK_KEY = 'kmf_budget_ack';
@@ -1716,9 +1892,33 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     lastQuoteSent: null,
     loginEmail: '',
     signupRejectAsk: null,
-    signupBusy: false
+    signupBusy: false,
+    /* v22 — 관리자 영업·업체 관리 관제탑 */
+    acomp: null,
+    acompTab: 'eq',
+    radarFilter: 'all',
+    compQuery: '',
+    quoteQuery: '',
+    quoteFilter: 'all',
+    noteEdit: null,
+    noteDelAsk: null,
+    noticeEdit: null,
+    noticeDelAsk: null
   };
-  if(['home', 'equip', 'con', 'cal', 'quote'].indexOf(state.tab) < 0) state.tab = 'home';
+  var ADMIN_TABS = ['aradar', 'acomp', 'aquote', 'aaccounts', 'amore'];
+  var CUST_TABS = ['home', 'equip', 'con', 'cal', 'quote'];
+  if(ADMIN_TABS.concat(CUST_TABS).indexOf(state.tab) < 0) state.tab = 'home';
+  /* v22 — 역할에 맞는 탭인지 보장 (관리자는 관제탑 5탭, 고객은 기존 5탭 그대로) */
+  function ensureTabForRole(){
+    if(isAdmin()){
+      if(ADMIN_TABS.indexOf(state.tab) < 0) state.tab = 'aradar';
+      var inDetail = (state.tab === 'acomp' && state.acomp);
+      if(!inDetail && state.company !== 'all'){ state.company = 'all'; ssSet('kmf_company', 'all'); }
+      if(state.tab !== 'acomp' && state.acomp) state.acomp = null;
+    } else {
+      if(CUST_TABS.indexOf(state.tab) < 0) state.tab = 'home';
+    }
+  }
   if(!supabaseEnabled()){
     /* 시연 모드: 역할 미리보기 (sessionStorage · 탭에만 저장) */
     state.previewRole = ssGet('kmf_role_preview') === 'customer' ? 'customer' : 'admin';
@@ -2160,7 +2360,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   /* v7 — 견적 요청 상태 배지 · 날짜 표기 */
   function qStatusBadge(st){
-    var cls = st === 'closed' ? 'ok' : st === 'quoted' ? 'info' : st === 'reviewing' ? 'warn' : 'mut';
+    var cls = (st === 'closed' || st === 'won') ? 'ok' : st === 'quoted' ? 'info' : (st === 'reviewing' || st === 'hold') ? 'warn' : 'mut';
     return '<span class="badge ' + cls + '">' + esc(QSTATUS[st] || st || '접수') + '</span>';
   }
   function qWhen(iso){
@@ -2313,6 +2513,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var mi = monthInfo();
     var recs = recommendations();
     var h = '';
+
+    /* v22 — 전체 업체 공지 배너 (노출 중인 공지가 있을 때만 · 고객 화면 전용) */
+    if(isCustomer()) h += customerNoticeBannerHtml();
 
     /* 1) 1줄 경고 배너 — 임박 기준 문구를 배너에도 명시 */
     h += '<button type="button" class="alert' + (u.length ? '' : ' ok') + '" data-act="urgent" aria-label="이번 달 조치 목록 열기">' +
@@ -2949,18 +3152,34 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
      ===================================================================== */
   function renderTabbar(){
     var picks = pickCount();
-    var tabs = [
-      { id:'home',  label:'홈',      icon:IC.home },
-      { id:'equip', label:'장비',    icon:IC.equip },
-      { id:'con',   label:'소모품',  icon:IC.box },
-      { id:'cal',   label:'정도검사', icon:IC.clip },
-      { id:'quote', label: isCustomer() ? '견적 요청' : '견적함',  icon:IC.doc }
-    ];
+    var tabs, badgeOf;
+    if(isAdmin()){
+      /* v22 — 관리자 관제탑 5탭 */
+      var qNew = getQuotes().filter(function(q){ return q.status === 'new'; }).length;
+      tabs = [
+        { id:'aradar',    label:'레이더',     icon:IC.radar },
+        { id:'acomp',     label:'업체',       icon:IC.building },
+        { id:'aquote',    label:'견적함',     icon:IC.doc },
+        { id:'aaccounts', label:'승인·계정',  icon:IC.key },
+        { id:'amore',     label:'더보기',     icon:IC.more }
+      ];
+      badgeOf = function(t){ return (t.id === 'aquote' && qNew) ? ('<span class="tab-badge" aria-label="신규 견적 ' + qNew + '건">' + qNew + '</span>') : ''; };
+    } else {
+      /* 고객 화면 — v21 그대로 */
+      tabs = [
+        { id:'home',  label:'홈',      icon:IC.home },
+        { id:'equip', label:'장비',    icon:IC.equip },
+        { id:'con',   label:'소모품',  icon:IC.box },
+        { id:'cal',   label:'정도검사', icon:IC.clip },
+        { id:'quote', label:'견적 요청',  icon:IC.doc }
+      ];
+      badgeOf = function(t){ return (t.id === 'quote' && picks) ? ('<span class="tab-badge" aria-label="견적함 ' + picks + '건">' + picks + '</span>') : ''; };
+    }
     var h = '<div class="tabbar-inner">';
     tabs.forEach(function(t){
       var on = state.tab === t.id;
       h += '<button type="button" class="tab' + (on ? ' on' : '') + '" data-act="tab" data-tab="' + t.id + '"' + (on ? ' aria-current="page"' : '') + '>' +
-        '<span class="tab-ic">' + t.icon + (t.id === 'quote' && picks ? '<span class="tab-badge" aria-label="견적함 ' + picks + '건">' + picks + '</span>' : '') + '</span>' +
+        '<span class="tab-ic">' + t.icon + badgeOf(t) + '</span>' +
         '<span class="tab-lb">' + t.label + '</span></button>';
     });
     h += '</div>';
@@ -3005,6 +3224,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function sheetMenu(){
+    if(isAdmin()) return sheetMenuAdmin();   /* v22 — 관리자 전용 서랍 (고객용 메뉴는 그대로) */
     var coLabel = activeCoText();
     var tabs = [
       ['home', '홈', IC.home], ['equip', '장비', IC.equip], ['con', '소모품', IC.box],
@@ -4440,6 +4660,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(sh.kind === 'export') html = sheetExport();
     else if(sh.kind === 'signups') html = sheetSignups();
     else if(sh.kind === 'bulk') html = sheetBulk();
+    else if(sh.kind === 'resetGuide') html = sheetPwResetGuide(sh.arg);
     root.innerHTML = html;
     var sb = root.querySelector('.sheet-body');
     if(sb && keepScroll) sb.scrollTop = keepScroll;
@@ -5235,6 +5456,926 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }catch(e){}
 
   /* =====================================================================
+     v22 — 관리자 영업·업체 관리 관제탑 (레이더 · 업체 CRM · 견적함 · 승인·계정 · 전체 관리)
+     · 관리자(isAdmin)일 때만 5개 탭이 이 관제탑으로 바뀐다.
+     · 고객 화면(홈·장비·소모품·정도검사·견적 요청)은 v21 그대로 보존한다.
+     ===================================================================== */
+  IC.radar = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>';
+  IC.building = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16"/><path d="M6 20.5V5.5a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 15 5.5v15"/><path d="M15 10h2.5A1.5 1.5 0 0 1 19 11.5v9"/><path d="M9 8h3M9 11.5h3M9 15h3"/></svg>';
+  IC.more = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4.5" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13" width="6.5" height="6.5" rx="1.8"/></svg>';
+  IC.phone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11.5 11.5 0 0 0 6 6l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5C11.7 18.6 5.4 12.3 5 5.1A1.5 1.5 0 0 1 6.5 3.5z"/></svg>';
+  IC.sms = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15A1.5 1.5 0 0 1 21 7v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3v-3h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M7.5 10h9M7.5 13h6"/></svg>';
+  IC.proxy = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2 2 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+
+  var AQSTATUS = { new:'접수', reviewing:'검토중', quoted:'견적발송', won:'수주', hold:'보류', closed:'종료' };
+  var AQ_ORDER = ['new', 'quoted', 'won', 'hold', 'closed'];
+  var NOTE_TYPES = { memo:'메모', call:'전화', kakao:'카톡', email:'이메일', visit:'방문', quote:'견적' };
+  var DEMO_COMPANY_META = {
+    daehan: { name:'업체상호명 A', contactName:'담당자 A', contactPhone:'010-0000-0001', contactEmail:'demo-a@example.com', createdAt:'2026-12-01' },
+    ecomac: { name:'업체상호명 B', contactName:'담당자 B', contactPhone:'010-0000-0002', contactEmail:'demo-b@example.com', createdAt:'2026-12-02' }
+  };
+  function demoSeedNotes(){
+    return {
+      daehan: [
+        { id:'demo_note_d1', company_id:'daehan', note_type:'call', content:'정도검사 2건 견적 안내 — 담당자 확인 후 회신 예정.', next_contact_date:addDays(T0, 3), created_at:'2026-12-26T10:30:00', updated_at:'2026-12-26T10:30:00' },
+        { id:'demo_note_d2', company_id:'daehan', note_type:'memo', content:'AEROCET 831 여과지 소모품 재발주 시기 확인 필요.', next_contact_date:'', created_at:'2026-12-22T15:10:00', updated_at:'2026-12-22T15:10:00' }
+      ],
+      ecomac: [
+        { id:'demo_note_e1', company_id:'ecomac', note_type:'kakao', content:'테들러백 10L 교체 주기 안내 발송.', next_contact_date:'', created_at:'2026-12-24T09:40:00', updated_at:'2026-12-24T09:40:00' }
+      ]
+    };
+  }
+
+  function aqLabel(st){ return AQSTATUS[st] || QSTATUS[st] || st || '접수'; }
+  function aqBadge(st){
+    var cls = st === 'won' ? 'ok' : st === 'closed' ? 'mut' : st === 'quoted' ? 'info' : st === 'hold' ? 'warn' : st === 'new' ? 'bad' : 'warn';
+    return '<span class="badge ' + cls + '">' + esc(aqLabel(st)) + '</span>';
+  }
+
+  /* ---------- 업체·계정 기본 정보 ---------- */
+  function companyMeta(id){
+    if(DB.companiesMeta && DB.companiesMeta[id]) return DB.companiesMeta[id];
+    if(DEMO_COMPANY_META[id]) return DEMO_COMPANY_META[id];
+    return { name: (COMPANIES[id] || '업체'), contactName:'', contactPhone:'', contactEmail:'', createdAt:'' };
+  }
+  function allCompanyIds(){
+    return Object.keys(COMPANIES).filter(function(c){ return c !== 'all'; }).sort(function(a, b){
+      var an = COMPANIES[a] || companyMeta(a).name || '', bn = COMPANIES[b] || companyMeta(b).name || '';
+      return an.localeCompare(bn);
+    });
+  }
+  function approvedAccounts(){
+    if(DB.active) return (DB.accounts || []).slice();
+    return [
+      { id:'demo_acc_a', login_id:'demo_a', display_name:'담당자 A', phone:'010-0000-0001', contact_email:'demo-a@example.com', company_id:'daehan', approved_at:'2026-12-01T09:00:00', requested_company_name:'업체상호명 A' },
+      { id:'demo_acc_b', login_id:'demo_b', display_name:'담당자 B', phone:'010-0000-0002', contact_email:'demo-b@example.com', company_id:'ecomac', approved_at:'2026-12-02T09:00:00', requested_company_name:'업체상호명 B' }
+    ];
+  }
+  function companyAccounts(co){
+    return approvedAccounts().filter(function(a){ return a.company_id === co; });
+  }
+  function companyApprovalChip(co){
+    if(companyAccounts(co).length) return '<span class="badge ok">승인 완료</span>';
+    var nm = COMPANIES[co] || companyMeta(co).name || '';
+    var pend = (DB.signups || []).filter(function(s){ return s.approval_status === 'pending' && (s.requested_company_name || '') === nm; }).length;
+    if(pend) return '<span class="badge warn">승인 대기</span>';
+    return '<span class="badge mut">계정 미연결</span>';
+  }
+
+  /* ---------- 영업 메모 & 연락 이력 ---------- */
+  function noteSort(a, b){
+    var ac = String(a.created_at || ''), bc = String(b.created_at || '');
+    return ac < bc ? 1 : ac > bc ? -1 : 0;
+  }
+  function allAdminNotes(){
+    if(DB.active) return (DB.adminNotes || []).slice();
+    return lsKeys('kmf_anote_').map(function(k){ try{ return JSON.parse(lsGet(k)); }catch(e){ return null; } }).filter(Boolean);
+  }
+  function adminNotesFor(co){
+    var list = allAdminNotes().filter(function(n){ return n.company_id === co; }).sort(noteSort);
+    if(DB.active) return list;
+    if(list.length || lsGet('kmf_anote_cleared_' + co) === '1') return list;
+    var seed = demoSeedNotes()[co] || [];
+    return seed.map(clone).sort(noteSort);
+  }
+  function latestNote(co){ var l = adminNotesFor(co); return l.length ? l[0] : null; }
+  function nextContactOf(co){ var n = latestNote(co); return (n && n.next_contact_date) ? n.next_contact_date : ''; }
+  function lastContactOf(co){ var n = latestNote(co); return n ? n.created_at : ''; }
+  function demoPersistNotes(co, list){
+    lsKeys('kmf_anote_').forEach(function(k){ try{ var o = JSON.parse(lsGet(k)); if(o && o.company_id !== co) return; }catch(e){} lsDel(k); });
+    list.forEach(function(n){ lsSet('kmf_anote_' + n.id, JSON.stringify(n)); });
+    if(list.length) lsDel('kmf_anote_cleared_' + co); else lsSet('kmf_anote_cleared_' + co, '1');
+  }
+  function saveCompanyNote(){
+    var co = state.acomp; if(!co) return;
+    var contentEl = $('noteContent');
+    var content = contentEl ? String(contentEl.value || '').trim() : '';
+    if(!content){ showToast('메모 내용을 입력해 주세요'); if(contentEl) try{ contentEl.focus({ preventScroll:true }); }catch(e){} return; }
+    var type = val('noteType') || 'memo'; if(!NOTE_TYPES[type]) type = 'memo';
+    var next = val('noteNext') || null;
+    var editing = state.noteEdit;
+    if(DB.active){
+      showToast(editing ? '메모를 수정하는 중…' : '메모를 저장하는 중…');
+      var p = editing
+        ? Cloud.updateAdminNote(editing, { note_type:type, content:content, next_contact_date:next })
+        : Cloud.addAdminNote({ company_id:co, note_type:type, content:content, next_contact_date:next });
+      p.then(function(){ return Cloud.loadAdminNotes(); }).then(function(){
+        state.noteEdit = null; state.noteDelAsk = null; render();
+        showToast(editing ? '영업 메모를 수정했어요' : '영업 메모를 저장했어요');
+      }, function(err){ showToast('메모를 저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요')); });
+      return;
+    }
+    var list = adminNotesFor(co).slice();
+    if(editing){
+      list = list.map(function(n){
+        if(n.id !== editing) return n;
+        var c = clone(n); c.note_type = type; c.content = content; c.next_contact_date = next; c.updated_at = demoNowIso(); return c;
+      });
+    } else {
+      list.unshift({ id:'anote_' + Date.now(), company_id:co, note_type:type, content:content, next_contact_date:next, created_at:demoNowIso(), updated_at:demoNowIso() });
+    }
+    demoPersistNotes(co, list);
+    state.noteEdit = null; state.noteDelAsk = null; render();
+    showToast(editing ? '영업 메모를 수정했어요 (시연)' : '영업 메모를 저장했어요 (시연)');
+  }
+  function deleteCompanyNote(id){
+    var co = state.acomp; if(!co) return;
+    if(state.noteDelAsk !== id){ state.noteDelAsk = id; render(); return; }
+    if(DB.active){
+      showToast('메모를 삭제하는 중…');
+      Cloud.deleteAdminNote(id).then(function(){ return Cloud.loadAdminNotes(); }).then(function(){
+        state.noteDelAsk = null; if(state.noteEdit === id) state.noteEdit = null; render();
+        showToast('영업 메모를 삭제했어요');
+      }, function(err){ showToast('메모를 삭제하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요')); });
+      return;
+    }
+    var list = adminNotesFor(co).filter(function(n){ return n.id !== id; });
+    demoPersistNotes(co, list);
+    state.noteDelAsk = null; if(state.noteEdit === id) state.noteEdit = null; render();
+    showToast('영업 메모를 삭제했어요 (시연)');
+  }
+  function saveNextContactDate(){
+    var co = state.acomp; if(!co) return;
+    var d = val('aNextContact') || null;
+    var list = adminNotesFor(co);
+    var latest = list.length ? list[0] : null;
+    if(!latest){
+      if(!d){ showToast('먼저 메모를 남기거나 다음 연락 예정일을 골라 주세요'); return; }
+      if(DB.active){
+        showToast('다음 연락 예정일 저장 중…');
+        Cloud.addAdminNote({ company_id:co, note_type:'memo', content:'다음 연락 예정일 지정', next_contact_date:d }).then(function(){ return Cloud.loadAdminNotes(); }).then(function(){
+          render(); showToast('다음 연락 예정일을 ' + d + '로 지정했어요');
+        }, function(err){ showToast('저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요')); });
+        return;
+      }
+      var nl = { id:'anote_' + Date.now(), company_id:co, note_type:'memo', content:'다음 연락 예정일 지정', next_contact_date:d, created_at:demoNowIso(), updated_at:demoNowIso() };
+      demoPersistNotes(co, [nl].concat(list)); render();
+      showToast('다음 연락 예정일을 ' + d + '로 지정했어요 (시연)');
+      return;
+    }
+    if(DB.active){
+      showToast('다음 연락 예정일 저장 중…');
+      Cloud.updateAdminNote(latest.id, { next_contact_date:d }).then(function(){ return Cloud.loadAdminNotes(); }).then(function(){
+        render(); showToast(d ? ('다음 연락 예정일을 ' + d + '로 지정했어요') : '다음 연락 예정일을 지웠어요');
+      }, function(err){ showToast('저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요')); });
+      return;
+    }
+    var upd = list.map(function(n, i){ if(i !== 0) return n; var c = clone(n); c.next_contact_date = d; c.updated_at = demoNowIso(); return c; });
+    demoPersistNotes(co, upd); render();
+    showToast(d ? ('다음 연락 예정일을 ' + d + '로 지정했어요 (시연)') : '다음 연락 예정일을 지웠어요 (시연)');
+  }
+
+  /* ---------- 전체 업체 공지 ---------- */
+  function allNotices(){
+    if(DB.active) return (DB.notices || []).slice();
+    return lsKeys('kmf_anot_').map(function(k){ try{ return JSON.parse(lsGet(k)); }catch(e){ return null; } }).filter(Boolean);
+  }
+  function activeNotices(){
+    return allNotices().filter(function(n){ return n.is_active !== false; }).sort(noteSort);
+  }
+  function demoPersistNotices(list){
+    lsKeys('kmf_anot_').forEach(lsDel);
+    list.forEach(function(n){ lsSet('kmf_anot_' + n.id, JSON.stringify(n)); });
+  }
+  function customerNoticeBannerHtml(){
+    var ns = activeNotices();
+    if(!ns.length) return '';
+    var h = '<section class="cnotice" id="customerNotices" aria-label="업체 공지">';
+    ns.slice(0, 3).forEach(function(n){
+      h += '<div class="cnotice-card" data-nid="' + esc(n.id) + '">' +
+        '<span class="cnotice-tag">공지</span>' +
+        '<b class="cnotice-title">' + esc(n.title) + '</b>' +
+        '<div class="cnotice-body">' + esc(n.content).replace(/\n/g, '<br>') + '</div>' +
+        '<small class="cnotice-date">' + esc(String(n.created_at || '').slice(0, 10).replace(/-/g, '.')) + '</small></div>';
+    });
+    return h + '</section>';
+  }
+  function saveNotice(){
+    var titleEl = $('noticeTitle'), contentEl = $('noticeContent'), actEl = $('noticeActive');
+    var title = titleEl ? String(titleEl.value || '').trim() : '';
+    var content = contentEl ? String(contentEl.value || '').trim() : '';
+    var isActive = actEl ? !!actEl.checked : true;
+    if(!title){ showToast('공지 제목을 입력해 주세요'); if(titleEl) try{ titleEl.focus({ preventScroll:true }); }catch(e){} return; }
+    if(!content){ showToast('공지 내용을 입력해 주세요'); if(contentEl) try{ contentEl.focus({ preventScroll:true }); }catch(e){} return; }
+    var editing = state.noticeEdit;
+    if(DB.active){
+      showToast(editing ? '공지를 수정하는 중…' : '공지를 등록하는 중…');
+      var p = editing
+        ? Cloud.updateNotice(editing, { title:title, content:content, is_active:isActive })
+        : Cloud.addNotice({ title:title, content:content, is_active:isActive });
+      p.then(function(){ return Cloud.loadNotices(); }).then(function(){
+        state.noticeEdit = null; state.noticeDelAsk = null; render();
+        showToast(editing ? '공지를 수정했어요' : (isActive ? '공지를 등록·노출했어요 — 고객 홈 상단 배너에 표시됩니다' : '공지를 등록했어요 (숨김 상태)'));
+      }, function(err){ showToast('공지를 저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요')); });
+      return;
+    }
+    var list = allNotices();
+    if(editing){
+      list = list.map(function(n){ if(n.id !== editing) return n; var c = clone(n); c.title = title; c.content = content; c.is_active = isActive; c.updated_at = demoNowIso(); return c; });
+    } else {
+      list.unshift({ id:'anot_' + Date.now(), title:title, content:content, is_active:isActive, created_at:demoNowIso(), updated_at:demoNowIso() });
+    }
+    demoPersistNotices(list);
+    state.noticeEdit = null; state.noticeDelAsk = null; render();
+    showToast(editing ? '공지를 수정했어요 (시연)' : (isActive ? '공지를 등록·노출했어요 (시연)' : '공지를 등록했어요 (숨김 · 시연)'));
+  }
+  function toggleNotice(id){
+    var list = allNotices();
+    var hit = list.filter(function(n){ return n.id === id; })[0]; if(!hit) return;
+    var next = !(hit.is_active !== false);
+    if(DB.active){
+      showToast(next ? '공지 노출을 켜는 중…' : '공지를 숨기는 중…');
+      Cloud.updateNotice(id, { is_active: next }).then(function(){ return Cloud.loadNotices(); }).then(function(){
+        render(); showToast(next ? '공지를 고객 홈에 노출했어요' : '공지를 숨겼어요');
+      }, function(err){ showToast('공지를 바꾸지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요')); });
+      return;
+    }
+    list = list.map(function(n){ if(n.id !== id) return n; var c = clone(n); c.is_active = next; c.updated_at = demoNowIso(); return c; });
+    demoPersistNotices(list); render();
+    showToast(next ? '공지를 노출했어요 (시연)' : '공지를 숨겼어요 (시연)');
+  }
+  function deleteNotice(id){
+    if(state.noticeDelAsk !== id){ state.noticeDelAsk = id; render(); return; }
+    if(DB.active){
+      showToast('공지를 삭제하는 중…');
+      Cloud.deleteNotice(id).then(function(){ return Cloud.loadNotices(); }).then(function(){
+        state.noticeDelAsk = null; if(state.noticeEdit === id) state.noticeEdit = null; render();
+        showToast('공지를 삭제했어요');
+      }, function(err){ showToast('공지를 삭제하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요')); });
+      return;
+    }
+    var list = allNotices().filter(function(n){ return n.id !== id; });
+    demoPersistNotices(list);
+    state.noticeDelAsk = null; if(state.noticeEdit === id) state.noticeEdit = null; render();
+    showToast('공지를 삭제했어요 (시연)');
+  }
+
+  /* ---------- 연락 원클릭 도우미 (전화 · 문자 · 카톡 복사) ---------- */
+  function phoneDigits(p){ return String(p || '').replace(/[^0-9+]/g, ''); }
+  function telHref(p){ return 'tel:' + phoneDigits(p); }
+  function smsHref(p, body){ return 'sms:' + phoneDigits(p) + (body ? ('?body=' + encodeURIComponent(body)) : ''); }
+  function copyTextToClipboard(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta);
+        ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta);
+        if(ok) resolve(); else reject(new Error('copy failed'));
+      }catch(e){ reject(e); }
+    });
+  }
+  function radarMsg(it){
+    var m = companyMeta(it.company);
+    var nm = COMPANIES[it.company] || m.name || '고객사';
+    var what = it.type === 'cal'
+      ? ((it.item.kind || '정도검사') + ' 만료일 ' + (it.item.dueDate || '-'))
+      : (it.item.name + ' 다음 교체일 ' + (it.next || '-'));
+    var dd = (it.st.key === 'over' || it.st.key === 'expired') ? ('기한 ' + (-it.d) + '일 지남') : ('D-' + it.d);
+    return '안녕하세요, ' + nm + ' ' + (m.contactName || '담당자') + '님. K-TECK 담당자입니다. ' + it.title + ' 관련 안내드립니다 — ' + what + ' (' + dd + '). 필요하시면 견적·일정 안내드리겠습니다.';
+  }
+  function companyContactMsg(co){
+    var m = companyMeta(co); var nm = COMPANIES[co] || m.name || '';
+    return '안녕하세요, ' + nm + ' ' + (m.contactName || '담당자') + '님. K-TECK 담당자입니다.';
+  }
+  function contactBtnsHtml(co, msg){
+    var m = companyMeta(co); var phone = m.contactPhone || '';
+    if(!phone) return '<button type="button" class="btn btn-sm btn-soft radar-btn" data-act="acomp-back">연락처 미등록 — 업체 목록으로</button>';
+    return '<a class="btn btn-sm btn-soft radar-btn" href="' + esc(telHref(phone)) + '">' + IC.phone + '전화</a>' +
+      '<a class="btn btn-sm btn-soft radar-btn" href="' + esc(smsHref(phone, msg)) + '">' + IC.sms + '문자</a>' +
+      '<button type="button" class="btn btn-sm btn-soft radar-btn" data-act="kakao-copy" data-phone="' + esc(phone) + '" data-msg="' + esc(msg) + '">' + IC.chat + '카톡</button>';
+  }
+
+  /* ---------- 관제탑 라우터 ---------- */
+  function viewAdminHub(){
+    if(state.tab === 'aradar') return viewAdminRadar();
+    if(state.tab === 'acomp') return state.acomp ? viewAdminCompanyDetail(state.acomp) : viewAdminCompanies();
+    if(state.tab === 'aquote') return viewAdminQuotes();
+    if(state.tab === 'aaccounts') return viewAdminAccounts();
+    return viewAdminMore();
+  }
+  function adminOpenCompany(id){
+    if(!id || !COMPANIES[id]) return;
+    state.acomp = id; state.company = id; ssSet('kmf_company', id);
+    state.tab = 'acomp'; ssSet('kmf_tab', 'acomp');
+    state.acompTab = 'eq'; state.noteEdit = null; state.noteDelAsk = null; state.quoteQuery = '';
+    render(); window.scrollTo(0, 0);
+  }
+  function adminCloseCompany(){
+    state.acomp = null; state.company = 'all'; ssSet('kmf_company', 'all');
+    state.noteEdit = null; state.noteDelAsk = null;
+    render(); window.scrollTo(0, 0);
+  }
+  function adminSearchBarHtml(kind, value, inputId, clearId, ph){
+    return '<div class="eq-search" role="search">' +
+      '<span class="eq-search-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>' +
+      '<input id="' + inputId + '" class="search-input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" ' +
+      'data-admin-search="' + kind + '" placeholder="' + esc(ph) + '" aria-label="' + esc(ph) + '" value="' + esc(value || '') + '">' +
+      '<button type="button" class="eq-search-x" data-act="asearch-clear" data-kind="' + kind + '" id="' + clearId + '" aria-label="검색어 지우기"' + (value ? '' : ' hidden') + '>✕</button>' +
+      '</div>';
+  }
+
+  /* =====================================================================
+     1) 레이더(홈)
+     ===================================================================== */
+  function adminTotals(){
+    var l = kpiLists('all');
+    var over = l.over.length, soon = l.soon.length;
+    var newQuotes = getQuotes().filter(function(q){ return q.status === 'new'; }).length;
+    return { over: over, soon: soon, urgent: over + soon, newQuotes: newQuotes, pending: pendingSignupCount(), companies: allCompanyIds().length, equipment: getEqs().length };
+  }
+  function radarItems(){
+    var out = [];
+    allCompanyIds().forEach(function(co){
+      urgentItems(co).forEach(function(x){
+        out.push({ company: co, type: x.type, uid: x.uid, item: x.item, st: x.st, d: x.d, title: x.title, sub: x.sub, next: x.next });
+      });
+    });
+    out.sort(function(a, b){ return a.d - b.d; });
+    return out;
+  }
+  function radarFilterItems(list){
+    var f = state.radarFilter || 'all';
+    return list.filter(function(x){
+      if(f === 'cal' || f === 'con') return x.type === f;
+      if(f === 'over') return x.st.key === 'over' || x.st.key === 'expired';
+      if(f === 'soon') return x.st.key === 'due' || x.st.key === 'soon';
+      return true;
+    });
+  }
+  function radarRowHtml(it){
+    var co = it.company;
+    var m = companyMeta(co);
+    var nm = COMPANIES[co] || m.name || '업체';
+    var contact = [m.contactName, m.contactPhone].filter(Boolean).join(' · ') || '담당자·연락처 미등록';
+    var badge = it.type === 'cal' ? calBadge(it.st) : conBadge(it.st);
+    var kindLabel = it.type === 'cal' ? (it.item.kind || '정도검사') : '소모품';
+    var title = it.type === 'cal' ? (it.item.eqModel + ' ' + (it.item.kind || '정도검사')) : it.item.name;
+    var eqPart = it.type === 'cal' ? (it.item.serial && it.item.serial !== '-' ? it.item.serial : '') : (it.item.eqModel && it.item.eqModel !== '-' ? it.item.eqModel : '');
+    var dueLabel = it.type === 'cal' ? ('만료일 ' + (it.item.dueDate || '-')) : ('다음 교체 ' + (it.next || '-'));
+    var sub = [eqPart, dueLabel].filter(Boolean).join(' · ');
+    var msg = radarMsg(it);
+    var phone = m.contactPhone || '';
+    var nextC = nextContactOf(co);
+    var h = '<div class="radar-row" data-uid="' + esc(it.uid) + '" data-co="' + esc(co) + '">';
+    h += '<div class="radar-top"><button type="button" class="radar-co" data-act="acomp-open" data-id="' + esc(co) + '"><b>' + esc(nm) + '</b><small>' + esc(contact) + '</small></button>' + badge + '</div>';
+    h += '<div class="radar-main"><span class="radar-kind">' + esc(kindLabel) + '</span><b class="radar-title">' + esc(title) + '</b><span class="radar-sub">' + esc(sub) + '</span>' +
+      (nextC ? '<span class="radar-next">다음 연락 예정 ' + esc(nextC) + '</span>' : '') + '</div>';
+    h += '<div class="radar-btns">';
+    if(phone){
+      h += '<a class="btn btn-sm btn-soft radar-btn" href="' + esc(telHref(phone)) + '">' + IC.phone + '전화</a>';
+      h += '<a class="btn btn-sm btn-soft radar-btn" href="' + esc(smsHref(phone, msg)) + '">' + IC.sms + '문자</a>';
+      h += '<button type="button" class="btn btn-sm btn-soft radar-btn" data-act="kakao-copy" data-phone="' + esc(phone) + '" data-msg="' + esc(msg) + '">' + IC.chat + '카톡</button>';
+    } else {
+      h += '<button type="button" class="btn btn-sm btn-soft radar-btn" data-act="acomp-open" data-id="' + esc(co) + '">연락처 미등록 — 업체 상세 보기</button>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+  function viewAdminRadar(){
+    var t = adminTotals();
+    var all = radarItems();
+    var shown = radarFilterItems(all);
+    var f = state.radarFilter || 'all';
+    var overN = all.filter(function(x){ return x.st.key === 'over' || x.st.key === 'expired'; }).length;
+    var h = '<div class="page-head"><div><h2 class="page-title">영업 레이더 <span class="ttl-cnt">' + esc(isDemo() ? '시연' : '실데이터') + '</span></h2>' +
+      '<p class="page-desc">전 고객사 통합 현황 — <b>지남 · D-30 임박</b> 업체를 먼저 연락하세요.</p></div></div>';
+    h += '<section class="akpi" aria-label="전 고객사 통합 KPI">' +
+      '<button type="button" class="akpi-c bad' + (f === 'over' ? ' on' : '') + '" data-act="radar-kpi" data-k="over" id="aKpiOver" aria-pressed="' + (f === 'over') + '"><small>지남</small><b>' + t.over + '</b><i>건</i></button>' +
+      '<button type="button" class="akpi-c warn' + (f === 'soon' ? ' on' : '') + '" data-act="radar-kpi" data-k="soon" id="aKpiSoon" aria-pressed="' + (f === 'soon') + '"><small>D-30 임박</small><b>' + t.soon + '</b><i>건</i></button>' +
+      '<button type="button" class="akpi-c info" data-act="radar-kpi" data-k="quotes" id="aKpiQuotes"><small>신규 견적</small><b>' + t.newQuotes + '</b><i>건</i></button>' +
+      '<button type="button" class="akpi-c mut' + (t.pending ? ' hot' : '') + '" data-act="radar-kpi" data-k="accounts" id="aKpiPending"><small>가입 대기</small><b>' + t.pending + '</b><i>건</i></button>' +
+      '</section>';
+    h += '<p class="kpi-note">전체 업체 ' + t.companies + '곳 · 보유 장비 ' + t.equipment + '대 · 임박 = 기한 지남 + 30일 이내' + (isDemo() ? ' · 시연 데이터' : '') + '</p>';
+    if(t.pending > 0){
+      h += '<button type="button" class="alert signup-alert" data-act="tab" data-tab="aaccounts" id="aRadarSignupAlert" style="margin-top:10px">' + IC.alert + '<span class="alert-txt">가입 승인 대기 ' + t.pending + '건 — 승인·계정에서 확인하세요</span>' + IC.chev + '</button>';
+    }
+    h += '<section class="section" id="radarListSec"><div class="sec-head"><h2 class="sec-title">이번 달 연락할 업체 <span class="ttl-cnt" id="radarCount">' + shown.length + '건</span></h2>' +
+      '<span class="sec-sub2">정도검사 + 소모품 통합</span></div>';
+    h += '<div class="chips" role="group" aria-label="영업 레이더 필터">' +
+      chip('radar-filter', 'all', '전체 ' + all.length, f === 'all') +
+      chip('radar-filter', 'cal', '정도검사 ' + all.filter(function(x){ return x.type === 'cal'; }).length, f === 'cal') +
+      chip('radar-filter', 'con', '소모품 ' + all.filter(function(x){ return x.type === 'con'; }).length, f === 'con') +
+      chip('radar-filter', 'over', '지남만 ' + overN, f === 'over') +
+      '</div>';
+    h += '<div class="act-list" id="radarList">';
+    if(!shown.length){
+      h += emptyBox('지금 연락할 임박 업체가 없어요', f === 'all' ? '모든 고객사의 정도검사·소모품이 여유 있어요.' : '다른 필터를 선택해 보세요.');
+    } else {
+      shown.forEach(function(it){ h += radarRowHtml(it); });
+    }
+    h += '</div></section>';
+    return h;
+  }
+
+  /* =====================================================================
+     2) 업체 (CRM 요약 카드 · 업체 상세 · 영업 메모 · 대행 입력)
+     ===================================================================== */
+  function companyCardStats(co){
+    var eqs = getEqs().filter(function(e){ return e.company === co; });
+    var k = kpiCounts(co);
+    var quotes = getQuotes().filter(function(q){ return q.company === co; });
+    var notes = adminNotesFor(co);
+    return { eqCount: eqs.length, urgent: k.urgent, over: k.over, soon: k.soon, quotes: quotes.length, newQuotes: quotes.filter(function(q){ return q.status === 'new'; }).length, noteCount: notes.length, lastContact: lastContactOf(co), nextContact: nextContactOf(co) };
+  }
+  function companyCardHtml(co){
+    var m = companyMeta(co); var nm = COMPANIES[co] || m.name || '업체';
+    var s = companyCardStats(co);
+    var contact = [m.contactName, m.contactPhone].filter(Boolean).join(' · ') || '담당자·연락처 미등록';
+    var badge = s.urgent ? ((s.over ? '<span class="badge bad">지남 ' + s.over + '</span>' : '') + (s.soon ? '<span class="badge warn">D-30 ' + s.soon + '</span>' : '')) : '<span class="badge ok">임박 없음</span>';
+    var h = '<button type="button" class="card aco-card" data-act="acomp-open" data-id="' + esc(co) + '" data-uid="' + esc(co) + '">';
+    h += '<div class="card-top"><div><div class="card-title">' + esc(nm) + '</div><div class="card-sub">' + esc(contact) + '</div></div><div class="card-badges">' + companyApprovalChip(co) + badge + '</div></div>';
+    h += '<div class="aco-stats">' +
+      '<span><small>보유 장비</small><b>' + s.eqCount + '<i>대</i></b></span>' +
+      '<span><small>임박</small><b>' + s.urgent + '<i>건</i></b></span>' +
+      '<span><small>누적 견적</small><b>' + s.quotes + '<i>건</i></b></span>' +
+      '<span><small>영업 메모</small><b>' + s.noteCount + '<i>건</i></b></span>' +
+      '</div>';
+    h += '<div class="meta-line">최근 연락 ' + esc(s.lastContact ? qWhen(s.lastContact).slice(0, 10) : '기록 없음') + (s.nextContact ? ' · <span class="txt-ok">다음 연락 ' + esc(s.nextContact) + '</span>' : '') +
+      (s.newQuotes ? ' · <span class="txt-bad">신규 견적 ' + s.newQuotes + '건</span>' : '') + '</div>';
+    h += '</button>';
+    return h;
+  }
+  function adminCompanyFiltered(){
+    var q = String(state.compQuery || '').trim().toLowerCase();
+    return allCompanyIds().filter(function(co){
+      if(!q) return true;
+      var m = companyMeta(co);
+      var hay = [COMPANIES[co] || '', m.name || '', m.contactName || '', m.contactPhone || '', m.contactEmail || ''].join(' ').toLowerCase();
+      return q.split(/\s+/).every(function(t){ return hay.indexOf(t) >= 0; });
+    });
+  }
+  function adminCompanyListHtml(){
+    if(!allCompanyIds().length) return emptyBox('등록된 고객사가 없어요', '가입 승인으로 고객사가 만들어지면 여기에 표시됩니다.');
+    var list = adminCompanyFiltered();
+    if(!list.length) return emptyBox('일치하는 업체가 없어요', '다른 검색어를 입력해 보세요.');
+    return list.map(companyCardHtml).join('');
+  }
+  function applyAdminCompFilter(){
+    var wrap = $('aCompList'); if(!wrap) return;
+    wrap.innerHTML = adminCompanyListHtml();
+    var q = String(state.compQuery || '').trim();
+    var clr = $('btnSearchClear_acomp'); if(clr) clr.hidden = !q;
+    var cnt = $('aCompCount');
+    if(cnt) cnt.textContent = q ? ('검색 ' + adminCompanyFiltered().length + ' / 전체 ' + allCompanyIds().length + '곳') : (allCompanyIds().length + '곳');
+  }
+  function viewAdminCompanies(){
+    var total = allCompanyIds().length;
+    var q = String(state.compQuery || '').trim();
+    var h = '<div class="page-head"><div><h2 class="page-title">업체 <span class="ttl-cnt" id="aCompCount">' + esc(q ? ('검색 ' + adminCompanyFiltered().length + ' / 전체 ' + total + '곳') : (total + '곳')) + '</span></h2>' +
+      '<p class="page-desc">고객사별 <b>요약 카드(CRM)</b> — 누르면 장비·영업메모·대행 입력으로 들어갑니다.</p></div></div>';
+    h += adminSearchBarHtml('comp', q, 'aCompSearch', 'btnSearchClear_acomp', '회사명·담당자·연락처 검색');
+    h += '<div class="list aco-list" id="aCompList">' + adminCompanyListHtml() + '</div>';
+    return h;
+  }
+  function detailTab(v, label, on){
+    return '<button type="button" class="adet-tab' + (on === v ? ' on' : '') + '" role="tab" aria-selected="' + (on === v) + '" data-act="acomp-tab" data-v="' + v + '" id="aTab_' + v + '">' + esc(label) + '</button>';
+  }
+  function viewAdminCompanyDetail(co){
+    var m = companyMeta(co); var nm = COMPANIES[co] || m.name || '업체';
+    var k = kpiCounts(co);
+    var eqs = getEqs().filter(inCo).sort(byOrd);
+    var cons = getCons().filter(inCo).sort(byOrd);
+    var cals = getCals().filter(inCo).sort(byOrd);
+    var reps = repairsSorted();
+    var certs = certFilesSorted();
+    var quotes = getQuotes().filter(function(q){ return q.company === co; });
+    var notes = adminNotesFor(co);
+    var nextC = nextContactOf(co);
+    var tabKey = state.acompTab || 'eq';
+    var editNote = state.noteEdit ? notes.filter(function(n){ return n.id === state.noteEdit; })[0] : null;
+    var h = '<div class="adet-top"><button type="button" class="btn btn-sm btn-soft" data-act="acomp-back" id="aCompBack">' + IC.back + ' 업체 목록</button></div>';
+    h += '<div class="page-head adet-page"><div><h2 class="page-title" id="aCompTitle">' + esc(nm) + '</h2>' +
+      '<p class="page-desc">' + esc([m.contactName, m.contactPhone, m.contactEmail].filter(Boolean).join(' · ') || '담당자·연락처 미등록') + '</p></div>' +
+      '<div class="adet-chips">' + companyApprovalChip(co) + (k.over ? '<span class="badge bad">지남 ' + k.over + '</span>' : '') + (k.soon ? '<span class="badge warn">D-30 ' + k.soon + '</span>' : '') + (!k.urgent ? '<span class="badge ok">임박 없음</span>' : '') + '</div></div>';
+    h += '<div class="adet-summary"><div class="aco-stats">' +
+      '<span><small>보유 장비</small><b>' + eqs.length + '<i>대</i></b></span>' +
+      '<span><small>임박</small><b>' + k.urgent + '<i>건</i></b></span>' +
+      '<span><small>누적 견적</small><b>' + quotes.length + '<i>건</i></b></span>' +
+      '<span><small>영업 메모</small><b>' + notes.length + '<i>건</i></b></span>' +
+      '</div><div class="radar-btns adet-contact">' + contactBtnsHtml(co, companyContactMsg(co)) + '</div></div>';
+
+    /* 다음 연락 예정일 */
+    h += '<section class="acard anext" id="aNextSec"><div class="anext-top"><b>다음 연락 예정일</b>' +
+      (nextC ? '<span class="badge info" id="aNextBadge">' + esc(nextC) + '</span>' : '<span class="badge mut" id="aNextBadge">미지정</span>') + '</div>' +
+      '<div class="anext-row"><input id="aNextContact" class="a-input" type="date" value="' + esc(nextC) + '" aria-label="다음 연락 예정일">' +
+      '<button type="button" class="btn btn-md btn-primary" data-act="note-schedule" id="btnNoteSchedule">저장</button></div>' +
+      '<p class="a-hint">가장 최근 메모의 «다음 연락 예정일»로 저장돼요. 날짜를 비우고 저장하면 지워집니다.</p></section>';
+
+    /* 영업 메모 & 연락 이력 */
+    h += '<section class="section" id="aNotesSec"><div class="sec-head"><h2 class="sec-title">영업 메모 &amp; 연락 이력 <span class="ttl-cnt" id="aNoteCount">' + notes.length + '건</span></h2></div>';
+    h += '<div class="acard anote-form" id="aNoteForm">' +
+      (editNote ? '<div class="anote-editing">메모 수정 중</div>' : '') +
+      '<div class="anote-row2"><label class="afield"><span>구분</span><select id="noteType" class="a-input">' +
+      Object.keys(NOTE_TYPES).map(function(t){ return '<option value="' + t + '"' + ((editNote ? editNote.note_type : 'memo') === t ? ' selected' : '') + '>' + NOTE_TYPES[t] + '</option>'; }).join('') +
+      '</select></label>' +
+      '<label class="afield"><span>다음 연락 예정일 (선택)</span><input id="noteNext" class="a-input" type="date" value="' + esc(editNote ? (editNote.next_contact_date || '') : '') + '"></label></div>' +
+      '<label class="afield"><span>내용 *</span><textarea id="noteContent" class="a-input a-textarea" rows="3" placeholder="예: 정도검사 2건 견적 안내, 다음 주 화요일 재통화">' + esc(editNote ? editNote.content : '') + '</textarea></label>' +
+      '<div class="anote-btns"><button type="button" class="btn btn-md btn-primary" data-act="note-save" id="btnNoteSave">' + (editNote ? '수정 저장' : '메모 저장') + '</button>' +
+      (editNote ? '<button type="button" class="btn btn-md btn-soft" data-act="note-cancel-edit" id="btnNoteCancel">취소</button>' : '') + '</div></div>';
+    if(!notes.length){
+      h += '<div style="margin-top:10px">' + emptyBox('아직 영업 메모가 없어요', '전화·방문·견적 안내 내용을 남겨 두면 업체 카드의 «최근 연락일»에 표시됩니다.') + '</div>';
+    } else {
+      h += '<div class="anote-list" id="aNoteList">';
+      notes.forEach(function(n){
+        var asking = state.noteDelAsk === n.id;
+        h += '<div class="anote-item t-' + esc(n.note_type) + '" data-nid="' + esc(n.id) + '">' +
+          '<div class="anote-top"><span class="anote-type">' + esc(NOTE_TYPES[n.note_type] || '메모') + '</span><small>' + esc(qWhen(n.created_at)) + '</small></div>' +
+          '<div class="anote-content">' + esc(n.content).replace(/\n/g, '<br>') + '</div>' +
+          (n.next_contact_date ? '<div class="anote-next">다음 연락 예정 ' + esc(n.next_contact_date) + '</div>' : '') +
+          '<div class="anote-acts"><button type="button" class="btn btn-xs btn-soft" data-act="note-edit" data-id="' + esc(n.id) + '">수정</button>' +
+          '<button type="button" class="btn btn-xs btn-ghost" data-act="note-delete" data-id="' + esc(n.id) + '">' + (asking ? '삭제 확인' : '삭제') + '</button></div></div>';
+      });
+      h += '</div>';
+    }
+    h += '</section>';
+
+    /* 보유 현황 (장비·소모품·정도검사·수리이력·성적서) */
+    h += '<section class="section" id="aRecSec"><div class="sec-head"><h2 class="sec-title">보유 현황</h2></div>' +
+      '<div class="adet-tabs" role="tablist" aria-label="보유 현황 구분">' +
+      detailTab('eq', '장비 ' + eqs.length, tabKey) +
+      detailTab('con', '소모품 ' + cons.length, tabKey) +
+      detailTab('cal', '정도검사 ' + cals.length, tabKey) +
+      detailTab('rep', '수리이력 ' + reps.length, tabKey) +
+      detailTab('cert', '성적서 ' + certs.length, tabKey) +
+      '</div><div class="adetail adet-body" id="aDetailBody">';
+    if(tabKey === 'eq'){
+      if(!eqs.length) h += emptyBox('등록된 장비가 없어요', '아래 «대행 입력»에서 고객 대신 장비를 등록해 주세요.');
+      else { h += '<div class="list two">'; eqs.forEach(function(e){ h += eqCardHtml(e); }); h += '</div>'; }
+    } else if(tabKey === 'con'){
+      if(!cons.length) h += emptyBox('등록된 소모품이 없어요', '아래 «대행 입력»의 «소모품 추가»로 등록해 주세요.');
+      else { h += '<div class="list two">'; cons.forEach(function(c){ h += conCardHtml(c); }); h += '</div>'; }
+    } else if(tabKey === 'cal'){
+      if(!cals.length) h += emptyBox('등록된 정도검사 기록이 없어요', '장비를 등록하면 정도검사·교정 기록을 함께 관리할 수 있습니다.');
+      else { h += '<div class="list two">'; cals.forEach(function(c){ h += calCardHtml(c); }); h += '</div>'; }
+    } else if(tabKey === 'rep'){
+      if(!reps.length) h += emptyBox('아직 수리이력이 없어요', '아래 «대행 입력»의 «수리 입력»으로 기록해 보세요.');
+      else { h += '<ul class="tl">'; reps.forEach(function(r){ h += repairListItemHtml(r, true); }); h += '</ul>'; }
+    } else {
+      if(!certs.length) h += emptyBox('올린 성적서 파일이 없어요', '아래 «대행 입력»의 «성적서 업로드»로 스캔본을 올려 보관하세요.');
+      else { h += '<div class="cert-list">'; certs.forEach(function(c){ h += certFileCardHtml(c); }); h += '</div>'; }
+    }
+    h += '</div></section>';
+
+    /* 접이식 대행 입력 */
+    h += '<section class="section"><details class="aproxy" id="aProxyInput"><summary class="aproxy-sum">' +
+      '<span class="aproxy-ic">' + IC.proxy + '</span><span><b>대행 입력 (고객 대신 등록)</b><small>장비 · 소모품 · 수리 · 엑셀 일괄 · 성적서</small></span>' + IC.chev + '</summary>' +
+      '<div class="aproxy-body"><p class="a-hint">' + esc(nm) + ' 업체로 바로 등록됩니다. 관리자 입력은 «확인된 기록»으로 저장돼요.</p>' +
+      '<div class="aproxy-grid">' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="quick" data-q="add" id="aProxyAddEq">' + IC.qAdd + '장비 등록</button>' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="quick" data-q="conadd" id="aProxyConAdd">' + IC.qConAdd + '소모품 추가</button>' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="quick" data-q="repairadd" id="aProxyRepairAdd">' + IC.qRepair + '수리 입력</button>' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="bulk-open" id="aProxyBulk">' + IC.xls + '엑셀 일괄 등록</button>' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="cert-add-open" id="aProxyCert">' + IC.qCert + '성적서 업로드</button>' +
+      '</div></div></details></section>';
+    return h;
+  }
+
+  /* =====================================================================
+     3) 견적함
+     ===================================================================== */
+  function quoteHayA(q){
+    var m = companyMeta(q.company);
+    var its = (q.items || []).map(function(it){ return (it.title || '') + ' ' + (it.due || ''); }).join(' ');
+    return [q.purpose, q.measureItem, q.scope, q.site, q.budget, aqLabel(q.status), COMPANIES[q.company] || m.name || '', m.contactName || '', qWhen(q.createdAt), its].join(' ');
+  }
+  function adminQuoteFiltered(){
+    var q = String(state.quoteQuery || '').trim();
+    var f = state.quoteFilter || 'all';
+    return getQuotes().filter(function(x){
+      if(f !== 'all' && x.status !== f) return false;
+      if(q && !searchMatch(quoteHayA(x), q)) return false;
+      return true;
+    });
+  }
+  function adminQuoteCardHtml(q){
+    var co = q.company; var m = companyMeta(co); var nm = COMPANIES[co] || m.name || '고객사';
+    var phone = m.contactPhone || ''; var email = m.contactEmail || '';
+    var its = (q.items || []);
+    var quoteMsg = '안녕하세요, ' + nm + ' ' + (m.contactName || '담당자') + '님. K-TECK 담당자입니다. 접수하신 견적 요청(' + (q.purpose || (its.length + '건')) + ') 관련 안내드리려고 연락드립니다.';
+    var memos = adminNotesFor(co).filter(function(n){ return n.note_type === 'quote'; }).slice(0, 3);
+    var h = '<div class="aq-card" data-qid="' + esc(q.uid) + '">';
+    h += '<div class="aq-top"><div><div class="aq-co">' + esc(nm) + '</div><div class="aq-date">' + esc(qWhen(q.createdAt)) + '</div></div>' + aqBadge(q.status) + '</div>';
+    h += '<div class="qa-body"><b>목적</b> ' + esc(q.purpose || '-') + '<br>' +
+      (its.length
+        ? '<b>항목</b><ol class="aq-items">' + its.map(function(it){ return '<li>' + esc(it.title || '') + (it.due ? ' <small>(' + esc(it.due) + ')</small>' : '') + '</li>'; }).join('') + '</ol>'
+        : '<b>측정항목</b> ' + esc(q.measureItem || '-') + '<br>') +
+      '<b>범위</b> ' + esc(q.scope || '-') + ' · <b>현장</b> ' + esc(q.site || '-') + ' · <b>예산</b> ' + esc(q.budget ? fmtBudget(q.budget) : '-') +
+      '</div>';
+    h += '<div class="radar-btns aq-contact">';
+    if(phone){
+      h += '<a class="btn btn-sm btn-soft radar-btn" href="' + esc(telHref(phone)) + '">' + IC.phone + '전화</a>';
+      h += '<a class="btn btn-sm btn-soft radar-btn" href="' + esc(smsHref(phone, quoteMsg)) + '">' + IC.sms + '문자</a>';
+      h += '<button type="button" class="btn btn-sm btn-soft radar-btn" data-act="kakao-copy" data-phone="' + esc(phone) + '" data-msg="' + esc(quoteMsg) + '">' + IC.chat + '카톡</button>';
+    }
+    if(email){
+      h += '<a class="btn btn-sm btn-soft radar-btn" href="' + esc('mailto:' + email + '?subject=' + encodeURIComponent('[K-TECK] 견적 요청 안내 — ' + nm) + '&body=' + encodeURIComponent(quoteMsg)) + '">' + IC.send + '메일</a>';
+    }
+    if(!phone && !email) h += '<span class="a-hint">담당자 연락처가 없어요 — 업체 상세에서 확인해 주세요.</span>';
+    h += '</div>';
+    h += '<div class="aq-status" role="group" aria-label="견적 상태 전환">' + AQ_ORDER.map(function(st){
+      var on = q.status === st;
+      return '<button type="button" class="aq-st-btn s-' + st + (on ? ' on' : '') + '" data-act="quote-status" data-id="' + esc(q.uid) + '" data-status="' + st + '" aria-pressed="' + on + '">' + esc(AQSTATUS[st]) + '</button>';
+    }).join('') + '</div>';
+    if(q.status === 'reviewing') h += '<p class="a-hint">이전 상태 «검토중» — 위 버튼에서 새 상태로 바꿀 수 있어요.</p>';
+    h += '<div class="aq-memo"><div class="aq-memo-cap">관리자 내부 메모 <small>업체 영업 메모에 «견적»으로 저장됩니다</small></div>';
+    if(memos.length) memos.forEach(function(n){ h += '<div class="aq-memo-item"><small>' + esc(qWhen(n.created_at)) + '</small>' + esc(n.content) + '</div>'; });
+    h += '<div class="aq-memo-row"><input id="qmemo_' + esc(q.uid) + '" class="a-input" type="text" placeholder="예: 현장 방문 후 견적서 발송 예정" aria-label="견적 내부 메모">' +
+      '<button type="button" class="btn btn-sm btn-primary" data-act="quote-memo-save" data-id="' + esc(q.uid) + '">메모 저장</button></div></div>';
+    h += '</div>';
+    return h;
+  }
+  function adminQuoteListHtml(shown){
+    if(!getQuotes().length) return emptyBox('받은 견적 요청이 없어요', '고객이 «견적 요청 보내기»를 누르면 여기에 표시됩니다.');
+    if(!shown.length) return emptyBox('조건에 맞는 견적 요청이 없어요', '다른 검색어나 상태 필터를 선택해 보세요.');
+    return shown.map(adminQuoteCardHtml).join('');
+  }
+  function applyAdminQuoteFilter(){
+    var wrap = $('aQuoteList'); if(!wrap) return;
+    wrap.innerHTML = adminQuoteListHtml(adminQuoteFiltered());
+    var q = String(state.quoteQuery || '').trim();
+    var clr = $('btnSearchClear_aquote'); if(clr) clr.hidden = !q;
+    var cnt = $('aQuoteCount');
+    if(cnt){ var allN = getQuotes().length; cnt.textContent = q ? ('검색 ' + adminQuoteFiltered().length + ' / 전체 ' + allN + '건') : (allN + '건'); }
+  }
+  function viewAdminQuotes(){
+    var all = getQuotes();
+    var f = state.quoteFilter || 'all';
+    var counts = { all: all.length };
+    all.forEach(function(q){ counts[q.status] = (counts[q.status] || 0) + 1; });
+    var qq = String(state.quoteQuery || '').trim();
+    var shown = adminQuoteFiltered();
+    var sts = ['new', 'quoted', 'won', 'hold', 'closed'];
+    if(counts.reviewing) sts.splice(1, 0, 'reviewing');
+    var h = '<div class="page-head"><div><h2 class="page-title">견적함 <span class="ttl-cnt" id="aQuoteCount">' + esc(qq ? ('검색 ' + shown.length + ' / 전체 ' + all.length + '건') : (all.length + '건')) + '</span></h2>' +
+      '<p class="page-desc">받은 견적 요청을 <b>접수 → 견적발송 → 수주 / 보류 / 종료</b>로 관리합니다.</p></div></div>';
+    h += adminSearchBarHtml('quote', qq, 'aQuoteSearch', 'btnSearchClear_aquote', '목적·항목·업체·상태 검색');
+    h += '<div class="chips" role="group" aria-label="견적 상태 필터">' +
+      chip('quote-filter', 'all', '전체 ' + all.length, f === 'all') +
+      sts.map(function(st){ return chip('quote-filter', st, AQSTATUS[st] + ' ' + (counts[st] || 0), f === st); }).join('') +
+      '</div>';
+    h += '<div class="aq-list" id="aQuoteList">' + adminQuoteListHtml(shown) + '</div>';
+    return h;
+  }
+  function saveQuoteMemo(qid){
+    var q = getQuotes().filter(function(x){ return x.uid === qid; })[0]; if(!q) return;
+    var el = $('qmemo_' + qid);
+    var txt = el ? String(el.value || '').trim() : '';
+    if(!txt){ showToast('내부 메모 내용을 입력해 주세요'); if(el) try{ el.focus({ preventScroll:true }); }catch(e){} return; }
+    if(DB.active){
+      showToast('견적 내부 메모를 저장하는 중…');
+      Cloud.addAdminNote({ company_id:q.company, note_type:'quote', content:txt, next_contact_date:null })
+        .then(function(){ return Cloud.loadAdminNotes(); })
+        .then(function(){ render(); showToast('견적 내부 메모를 저장했어요 — 업체 영업 메모에도 남습니다'); },
+              function(err){ showToast('메모를 저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요')); });
+      return;
+    }
+    var list = adminNotesFor(q.company).slice();
+    list.unshift({ id:'anote_' + Date.now(), company_id:q.company, note_type:'quote', content:txt, next_contact_date:null, created_at:demoNowIso(), updated_at:demoNowIso() });
+    demoPersistNotes(q.company, list);
+    render();
+    showToast('견적 내부 메모를 저장했어요 (시연)');
+  }
+
+  /* =====================================================================
+     4) 승인·계정
+     ===================================================================== */
+  function resetGuideText(uid){
+    var acc = approvedAccounts().filter(function(a){ return a.id === uid; })[0] || (DB.signups || []).filter(function(x){ return x.id === uid; })[0];
+    if(!acc) return '';
+    var nm = COMPANIES[acc.company_id] || acc.requested_company_name || acc.display_name || '고객';
+    if(acc.login_id){
+      return '[K-TECK 측정종합관리] ' + nm + ' ' + (acc.display_name || '담당자') + '님, 안녕하세요.\n' +
+        '아이디(' + acc.login_id + ')로 가입하신 계정의 비밀번호를 잊으셨다면, 아래 임시 비밀번호로 로그인한 뒤 «비밀번호 변경»에서 새 비밀번호로 바꿔 주세요.\n' +
+        '임시 비밀번호: (임시 비밀번호를 적어 보내세요)\n' +
+        '* 아이디 가입 계정은 이메일이 없어 «비밀번호 찾기» 메일을 받을 수 없습니다.';
+    }
+    return '[K-TECK 측정종합관리] ' + nm + ' ' + (acc.display_name || '담당자') + '님, 안녕하세요.\n' +
+      '로그인 화면의 «비밀번호 찾기»에서 가입하신 이메일' + (acc.contact_email ? ('(' + acc.contact_email + ')') : '') + '로 재설정 링크를 받을 수 있어요.';
+  }
+  function sheetPwResetGuide(uid){
+    var acc = approvedAccounts().filter(function(a){ return a.id === uid; })[0] || (DB.signups || []).filter(function(x){ return x.id === uid; })[0];
+    if(!acc) return '';
+    var isId = !!acc.login_id;
+    var nm = COMPANIES[acc.company_id] || acc.requested_company_name || acc.display_name || '고객';
+    var msg = resetGuideText(uid);
+    var h = '<div class="grip"></div><div class="sheet-head"><h2 class="sheet-title">비밀번호 초기화 안내</h2>' +
+      '<button type="button" class="xbtn" data-act="close-sheet" aria-label="닫기">' + IC.x + '</button></div>' +
+      '<div class="sheet-body"><div class="pw-account"><small>계정</small><b>' + esc(nm) + ' · ' + esc(acc.login_id || acc.display_name || '-') + '</b></div>' +
+      '<p class="sheet-desc">' + (isId ? '아이디 가입 계정은 이메일이 없어 «비밀번호 찾기» 메일을 받을 수 없어요. 카카오톡으로 아래 안내 문구를 보내 초기화를 도와주세요.' : '이메일 가입 계정은 고객이 «비밀번호 찾기»로 직접 재설정할 수 있어요.') + '</p>' +
+      '<pre class="q-preview" id="resetGuideMsg">' + esc(msg) + '</pre>' +
+      '<div class="q-actions"><button type="button" class="btn btn-lg btn-primary" data-act="reset-guide-copy" data-id="' + esc(uid) + '">' + IC.copy + ' 안내 문구 복사</button>' +
+      '<a class="btn btn-lg btn-soft" href="' + esc(KTECK_KAKAO_URL) + '" target="_blank" rel="noopener">' + IC.chat + ' 카카오톡 채널 열기</a></div>' +
+      '<div class="sheet-note">임시 비밀번호는 고객과 협의해 정한 뒤, 고객이 로그인 후 «비밀번호 변경»에서 새 비밀번호로 바꾸도록 안내해 주세요.</div></div>';
+    return sheetShell(h, 'bottom', '비밀번호 초기화 안내');
+  }
+  function viewAdminAccounts(){
+    var list = DB.signups || [];
+    var pend = list.filter(function(x){ return x.approval_status === 'pending'; });
+    var rej = list.filter(function(x){ return x.approval_status === 'rejected'; });
+    var accs = approvedAccounts();
+    var h = '<div class="page-head"><div><h2 class="page-title">승인·계정 <span class="ttl-cnt">대기 ' + pend.length + '건</span></h2>' +
+      '<p class="page-desc">가입 신청 <b>승인 / 거절</b>과 승인된 업체 계정·비밀번호 초기화를 관리합니다.</p></div></div>';
+    h += '<section class="section" id="aSignupSec"><div class="sec-head"><h2 class="sec-title">가입 승인 대기 <span class="ttl-cnt">' + pend.length + '건</span></h2></div>';
+    if(!DB.active){
+      h += emptyBox('가입 승인은 실제 관리자 로그인에서 사용할 수 있어요', '시연 미리보기에서는 승인·거절이 실제 DB에 반영되지 않습니다.');
+    } else if(!pend.length){
+      h += emptyBox('대기 중인 가입 신청이 없어요', '고객이 «신규 업체 가입 신청»으로 접수하면 여기에 표시됩니다.');
+    } else {
+      pend.forEach(function(x){
+        var asking = state.signupRejectAsk === x.id;
+        h += '<div class="sg-card" data-sgid="' + esc(x.id) + '">' +
+          '<div class="sg-top"><div><div class="sg-co">' + esc(x.requested_company_name || '회사명 미입력') + '</div>' +
+          '<div class="sg-id">아이디 ' + esc(x.login_id || '-') + '</div></div><span class="badge pend">승인 대기</span></div>' +
+          '<div class="sg-meta">' +
+          '<span><b>담당자</b>' + esc(x.display_name || '-') + '</span>' +
+          '<span><b>연락처</b>' + esc(x.phone || '-') + '</span>' +
+          '<span><b>이메일</b>' + esc(x.contact_email || '-') + '</span>' +
+          '<span><b>신청일</b>' + esc(fmtSignupDate(x.requested_at)) + '</span>' +
+          '</div>' +
+          '<div class="sg-acts">' +
+          '<button type="button" class="btn btn-md btn-primary" data-act="signup-approve" data-id="' + esc(x.id) + '">승인</button>' +
+          '<button type="button" class="btn btn-md btn-soft" data-act="signup-reject" data-id="' + esc(x.id) + '">' + (asking ? '반려 확인' : '거절') + '</button>' +
+          '</div></div>';
+      });
+    }
+    if(rej.length){
+      h += '<div class="sg-sub">반려한 신청 ' + rej.length + '건</div>';
+      rej.forEach(function(x){
+        h += '<div class="sg-card" data-sgid="' + esc(x.id) + '">' +
+          '<div class="sg-top"><div><div class="sg-co">' + esc(x.requested_company_name || '회사명 미입력') + '</div>' +
+          '<div class="sg-id">아이디 ' + esc(x.login_id || '-') + '</div></div><span class="badge mut">반려됨</span></div>' +
+          '<div class="sg-meta"><span><b>담당자</b>' + esc(x.display_name || '-') + '</span><span><b>신청일</b>' + esc(fmtSignupDate(x.requested_at)) + '</span></div>' +
+          '<div class="sg-acts"><button type="button" class="btn btn-md btn-soft" data-act="signup-approve" data-id="' + esc(x.id) + '">다시 승인</button></div>' +
+          '</div>';
+      });
+    }
+    h += '</section>';
+
+    h += '<section class="section" id="aAccountsSec"><div class="sec-head"><h2 class="sec-title">승인 완료 업체 <span class="ttl-cnt">' + accs.length + '곳</span></h2></div>';
+    if(!accs.length){
+      h += emptyBox('승인된 고객 계정이 없어요', '위에서 가입 신청을 승인하면 여기에 표시됩니다.');
+    } else {
+      h += '<div class="aacc-list">';
+      accs.forEach(function(a){
+        var nm = COMPANIES[a.company_id] || a.requested_company_name || '고객사';
+        var isId = !!a.login_id;
+        h += '<div class="aacc-card" data-accid="' + esc(a.id) + '">' +
+          '<div class="aacc-top"><div><b>' + esc(nm) + '</b><small>' + esc(a.display_name || '-') + ' · 승인 ' + esc(a.approved_at ? fmtSignupDate(a.approved_at) : '-') + '</small></div>' +
+          (isId ? '<span class="badge info">아이디 로그인</span>' : '<span class="badge mut">이메일 로그인</span>') + '</div>' +
+          '<div class="aacc-meta">' +
+          '<span><b>아이디</b>' + esc(a.login_id || '-') + '</span>' +
+          '<span><b>연락처</b>' + esc(a.phone || '-') + '</span>' +
+          '<span><b>연락 이메일</b>' + esc(a.contact_email || '-') + '</span>' +
+          '</div>';
+        if(isId){
+          h += '<div class="aacc-note">아이디 가입 계정은 실제 이메일이 없어 «비밀번호 찾기» 메일을 받을 수 없어요. 분실 시 관리자가 카톡으로 초기화 안내를 보내야 합니다.</div>';
+        }
+        h += '<div class="anote-btns">';
+        if(isId) h += '<button type="button" class="btn btn-sm btn-soft" data-act="reset-guide" data-id="' + esc(a.id) + '">' + IC.key + ' 비밀번호 초기화 안내</button>';
+        if(a.company_id) h += '<button type="button" class="btn btn-sm btn-soft" data-act="acomp-open" data-id="' + esc(a.company_id) + '">업체 상세</button>';
+        h += '</div></div>';
+      });
+      h += '</div>';
+    }
+    h += '</section>';
+    return h;
+  }
+
+  /* =====================================================================
+     5) 전체 관리 (더보기) — 전체 엑셀 · 전체 업체 공지 · 새로고침 · 로그아웃
+     ===================================================================== */
+  function doAdminExportAll(){
+    state.company = 'all';
+    try{
+      var m = exportModel();
+      var sheets = exportSheets(m);
+      var lists = kpiLists('all');
+      var urg = lists.over.concat(lists.soon).sort(function(a, b){
+        var ad = (a.d === null || a.d === undefined) ? 99999 : a.d, bd = (b.d === null || b.d === undefined) ? 99999 : b.d;
+        return ad - bd;
+      });
+      var uCols = ['고객사', '구분', '대상', '항목', '기준일/만료일', 'D-day', '상태', '담당자', '연락처'];
+      var uRows = urg.map(function(x){
+        var c = x.item, st = x.st, co = c.company, meta = companyMeta(co);
+        var isCon = x.type === 'con';
+        return [ coShort(co), isCon ? '소모품' : '정도검사',
+          isCon ? (conEqName(c) || '-') : (c.eqModel + ' · ' + (c.serial || '-')),
+          isCon ? c.name : (c.kind || '정도검사'),
+          isCon ? (st.next || '') : (c.dueDate || ''),
+          exportDday(st.d), isCon ? conStateText(st) : calStateText(st),
+          meta.contactName || '', meta.contactPhone || '' ];
+      });
+      sheets.push({ name: '임박현황', cols: uCols, rows: uRows });
+      var blob = buildXlsxBlob(sheets);
+      saveBlobAs(blob, 'K-TECK_전체고객사_장비임박현황_' + exportStamp() + '.xlsx');
+      showToast('전체 고객사 현황 엑셀을 저장했어요 (업체 ' + allCompanyIds().length + ' · 장비 ' + m.eqs.length + ' · 임박 ' + urg.length + ')');
+    }catch(e){
+      showToast('엑셀 파일을 만들 수 없어요' + (e && e.message ? ' (' + e.message + ')' : ''));
+    }
+  }
+  function viewAdminMore(){
+    var t = adminTotals();
+    var notices = allNotices().slice().sort(noteSort);
+    var editN = state.noticeEdit ? notices.filter(function(n){ return n.id === state.noticeEdit; })[0] : null;
+    var h = '<div class="page-head"><div><h2 class="page-title">전체 관리 <span class="ttl-cnt">관리자</span></h2>' +
+      '<p class="page-desc">전체 고객사 <b>장비·임박 현황 엑셀</b>, <b>전체 업체 공지</b>, 새로고침·로그아웃.</p></div></div>';
+    h += '<section class="section"><div class="sec-head"><h2 class="sec-title">전체 고객사 현황 엑셀</h2></div>' +
+      '<div class="acard amore-card"><div class="amore-info"><b>장비 · 소모품 · 정도검사 · 수리이력 + 임박현황</b>' +
+      '<small>업체 ' + t.companies + '곳 · 장비 ' + t.equipment + '대 · 지남 ' + t.over + '건 · D-30 임박 ' + t.soon + '건</small></div>' +
+      '<button type="button" class="btn btn-lg btn-primary" data-act="admin-export-all" id="btnAdminExportAll">' + IC.xls + ' 전체 현황 엑셀(.xlsx) 다운로드</button></div></section>';
+
+    h += '<section class="section" id="aNoticeSec"><div class="sec-head"><h2 class="sec-title">전체 업체 공지 <span class="ttl-cnt">' + notices.length + '건</span></h2></div>' +
+      '<p class="page-desc" style="margin:0 0 10px">노출 중인 공지는 <b>고객 화면 홈 상단 배너</b>에 표시됩니다.</p>' +
+      '<div class="acard anotice-form" id="aNoticeForm">' +
+      (editN ? '<div class="anote-editing">공지 수정 중</div>' : '') +
+      '<label class="afield"><span>제목 *</span><input id="noticeTitle" class="a-input" type="text" placeholder="예: 연말 정도검사 일정 안내" value="' + esc(editN ? editN.title : '') + '"></label>' +
+      '<label class="afield"><span>내용 *</span><textarea id="noticeContent" class="a-input a-textarea" rows="3" placeholder="예: 12월 30일~1월 2일 접수가 잠시 지연됩니다.">' + esc(editN ? editN.content : '') + '</textarea></label>' +
+      '<label class="anotice-check"><input id="noticeActive" type="checkbox"' + ((!editN || editN.is_active !== false) ? ' checked' : '') + '><span>고객 화면 상단 배너에 노출</span></label>' +
+      '<div class="anote-btns"><button type="button" class="btn btn-md btn-primary" data-act="notice-save" id="btnNoticeSave">' + (editN ? '공지 수정 저장' : '공지 등록') + '</button>' +
+      (editN ? '<button type="button" class="btn btn-md btn-soft" data-act="notice-cancel-edit" id="btnNoticeCancel">취소</button>' : '') + '</div></div>';
+    if(!notices.length){
+      h += '<div style="margin-top:10px">' + emptyBox('등록된 공지가 없어요', '위에서 공지를 등록하면 고객 홈 상단 배너에 바로 표시됩니다.') + '</div>';
+    } else {
+      h += '<div class="anotice-list" id="aNoticeList">';
+      notices.forEach(function(n){
+        var on = n.is_active !== false;
+        var asking = state.noticeDelAsk === n.id;
+        h += '<div class="anotice-item' + (on ? ' on' : '') + '" data-nid="' + esc(n.id) + '">' +
+          '<div class="anotice-top"><b>' + esc(n.title) + '</b>' + (on ? '<span class="badge ok">노출 중</span>' : '<span class="badge mut">숨김</span>') + '</div>' +
+          '<div class="anotice-content">' + esc(n.content).replace(/\n/g, '<br>') + '</div>' +
+          '<small class="anotice-date">' + esc(qWhen(n.created_at)) + '</small>' +
+          '<div class="anote-acts">' +
+          '<button type="button" class="btn btn-xs btn-soft" data-act="notice-toggle" data-id="' + esc(n.id) + '">' + (on ? '숨기기' : '노출하기') + '</button>' +
+          '<button type="button" class="btn btn-xs btn-soft" data-act="notice-edit" data-id="' + esc(n.id) + '">수정</button>' +
+          '<button type="button" class="btn btn-xs btn-ghost" data-act="notice-delete" data-id="' + esc(n.id) + '">' + (asking ? '삭제 확인' : '삭제') + '</button>' +
+          '</div></div>';
+      });
+      h += '</div>';
+    }
+    h += '</section>';
+
+    h += '<section class="section" id="aMoreSys"><div class="sec-head"><h2 class="sec-title">앱 관리</h2></div>' +
+      '<div class="amore-sys">' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="refresh" id="aMoreRefresh">' + IC.qLog + ' 새로고침</button>' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="open-pw" id="aMorePw">' + IC.key + ' 비밀번호 변경</button>' +
+      (isDemo() && supabaseEnabled()
+        ? '<button type="button" class="btn btn-md btn-soft" data-act="back-login" id="aMoreBackLogin">' + IC.x + ' 로그인 화면으로</button>'
+        : '<button type="button" class="btn btn-md btn-primary" data-act="logout" id="aMoreLogout">' + IC.x + ' 로그아웃(내 기기만)</button>') +
+      '</div>' +
+      '<div class="drawer-info" style="margin-top:10px"><b>K-TECK 측정종합관리 v22</b> · 관리자 관제탑<br>' +
+      (DB.active ? ('Supabase 실데이터 · ' + esc((SB.user && SB.user.email) || '')) : '시연 미리보기 — 이 브라우저에만 저장(시연)') +
+      '<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div></section>';
+    return h;
+  }
+
+  /* ---------- 관리자 서랍 메뉴 (고객용 시트 sheetMenu 는 v21 그대로 보존) ---------- */
+  function sheetMenuAdmin(){
+    var tabs = [['aradar', '레이더', IC.radar], ['acomp', '업체', IC.building], ['aquote', '견적함', IC.doc], ['aaccounts', '승인·계정', IC.key], ['amore', '더보기', IC.more]];
+    var dsub = 'K-TECK · 측정종합관리' + (isDemo() ? ' (시연 미리보기)' : ' · 관리자');
+    var h = '<div class="drawer-head"><div><div class="drawer-brand">측정종합관리</div>' +
+      '<div class="drawer-sub">' + dsub + '</div></div>' +
+      '<button type="button" class="xbtn" data-act="close-sheet" aria-label="닫기">' + IC.x + '</button></div>';
+    h += '<nav class="drawer-list" aria-label="화면 이동">';
+    tabs.forEach(function(t){
+      var on = state.tab === t[0];
+      h += '<button type="button" class="drawer-item' + (on ? ' on' : '') + '" data-act="tab" data-tab="' + t[0] + '">' + t[2] + '<span>' + t[1] + '</span></button>';
+    });
+    h += '</nav><div class="drawer-sep"></div><div class="drawer-cap">관리</div><div class="drawer-list">';
+    h += '<button type="button" class="drawer-item" data-act="admin-export-all">' + IC.xls + '<span>전체 현황 엑셀 다운로드</span></button>';
+    h += '<button type="button" class="drawer-item" data-act="refresh">' + IC.qLog + '<span>새로고침</span></button>';
+    h += '<a class="drawer-item" href="' + esc(KTECK_KAKAO_URL) + '" target="_blank" rel="noopener">' + IC.chat + '<span>카카오톡 문의</span></a>';
+    h += '</div>';
+    if(!isDemo()){
+      h += '<div class="drawer-sep"></div><div class="drawer-cap">계정</div>' +
+        '<div class="drawer-email"><small>' + ((SB.profile && SB.profile.login_id) ? '로그인 아이디' : '로그인 이메일') + '</small><b>' + esc((SB.profile && SB.profile.login_id) ? SB.profile.login_id : ((SB.user && SB.user.email) || '')) + '</b></div>' +
+        '<div class="drawer-list">' +
+        '<button type="button" class="drawer-item" data-act="open-pw">' + IC.key + '<span>비밀번호 변경</span></button>' +
+        '<button type="button" class="drawer-item" data-act="logout">' + IC.x + '<span>로그아웃</span></button>' +
+        '</div>';
+    }
+    h += '<div class="drawer-sep"></div>';
+    var dInfo = isDemo()
+      ? '<b>시연 데이터</b> — 이 브라우저에만 저장(시연)<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b><br>임박 = 기한 지남 + 30일 이내'
+      : '<b>관리자 관제탑</b> — Supabase 실데이터<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b><br>임박 = 기한 지남 + 30일 이내';
+    h += '<div class="drawer-info">' + dInfo + '</div>';
+    if(isDemo()){
+      if(state.resetAsk){
+        h += '<div class="reset-box"><b>시연 데이터를 처음 상태로 되돌릴까요?</b><br>교체·갱신 기록과 견적 선택이 모두 지워집니다.' +
+          '<div class="rb-btns"><button type="button" class="btn btn-sm btn-soft" data-act="reset-cancel">취소</button>' +
+          '<button type="button" class="btn btn-sm btn-primary" data-act="reset-do">초기화</button></div></div>';
+      } else {
+        h += '<button type="button" class="drawer-reset" data-act="reset-ask">시연 데이터 초기화</button>';
+      }
+      if(supabaseEnabled()) h += '<button type="button" class="drawer-reset" data-act="back-login" style="color:var(--text-2)">로그인 화면으로</button>';
+    }
+    return sheetShell(h, 'drawer', '전체 메뉴');
+  }
+
+
+  /* =====================================================================
      13. 메인 렌더 · 테마
      ===================================================================== */
   function currentTheme(){
@@ -5261,10 +6402,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   var lastRenderedTab = null;
   function render(){
     if(state.role === 'guest') return;
+    ensureTabForRole();
     applyTheme();
     renderChrome();
     var v = $('view');
-    if(state.tab === 'home') v.innerHTML = viewHome();
+    if(isAdmin()) v.innerHTML = viewAdminHub();
+    else if(state.tab === 'home') v.innerHTML = viewHome();
     else if(state.tab === 'equip') v.innerHTML = viewEquip();
     else if(state.tab === 'con') v.innerHTML = viewCon();
     else if(state.tab === 'cal') v.innerHTML = viewCal();
@@ -5329,6 +6472,15 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
      15. 액션
      ===================================================================== */
   function switchTab(tab){
+    /* v22 — 역할에 맞는 탭만 */
+    if(isAdmin() && ADMIN_TABS.indexOf(tab) < 0) tab = 'aradar';
+    if(!isAdmin() && CUST_TABS.indexOf(tab) < 0) tab = 'home';
+    if(isAdmin()){
+      if(tab === 'acomp'){ state.acomp = null; state.noteEdit = null; state.noteDelAsk = null; }
+      if(tab !== 'acomp'){ state.acomp = null; state.noteEdit = null; state.noteDelAsk = null; }
+      if(tab !== 'acomp' && state.company !== 'all'){ state.company = 'all'; ssSet('kmf_company', 'all'); }
+      if(tab !== 'amore'){ state.noticeEdit = null; state.noticeDelAsk = null; }
+    }
     state.tab = tab;
     ssSet('kmf_tab', tab);
     state.sheet = null;
@@ -6490,8 +7642,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     resetCertUpload();
     certPreview = { uid:'', url:'', loading:false, error:'' };
     try{ sessionStorage.removeItem('kmf_tab'); sessionStorage.removeItem('kmf_company'); }catch(e){}
-    state.tab = 'home';
+    state.tab = isCustomer() ? 'home' : 'aradar';
     state.company = isCustomer() ? DEMO_CUSTOMER : 'all';
+    state.acomp = null; state.noteEdit = null; state.noteDelAsk = null; state.noticeEdit = null; state.noticeDelAsk = null;
     state.lastQuoteSent = null;
     state.filterCon = 'all';
     state.filterCal = 'all';
@@ -6529,10 +7682,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     state.sheet = null;
     state.resetAsk = false;
     state.lastQuoteSent = null;
+    state.acomp = null;
+    state.noteEdit = null; state.noteDelAsk = null; state.noticeEdit = null; state.noticeDelAsk = null;
     invalidateBudgetAck();
     render();
     window.scrollTo(0, 0);
-    showToast(next === 'customer' ? '고객 모드(업체상호명 A) 미리보기로 보여드려요' : '관리자 모드로 전환했어요');
+    showToast(next === 'customer' ? '고객 모드(업체상호명 A) 미리보기로 보여드려요' : (typeof ADMIN_TABS !== 'undefined' ? '관리자 관제탑 미리보기로 전환했어요' : '관리자 모드로 전환했어요'));
   }
 
   function renderChrome(){
@@ -6544,6 +7699,11 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(pill){ pill.hidden = true; pill.setAttribute('aria-hidden', 'true'); }
       if(lbl) lbl.textContent = '';
       if(chip){ chip.hidden = false; chip.textContent = COMPANIES[co] || '내 고객사'; }
+    } else if(isAdmin() && ADMIN_TABS.indexOf(state.tab) >= 0){
+      /* v22 — 관리자 관제탑: 고객사 전환 pill 대신 현재 위치 칩 */
+      if(pill){ pill.hidden = true; pill.setAttribute('aria-hidden', 'true'); }
+      if(lbl) lbl.textContent = '';
+      if(chip){ chip.hidden = false; chip.textContent = state.acomp ? ('업체 · ' + (COMPANIES[state.acomp] || '업체')) : '관리자 관제탑'; }
     } else {
       if(pill){ pill.hidden = false; pill.removeAttribute('aria-hidden'); }
       if(chip){ chip.hidden = true; chip.textContent = ''; }
@@ -6713,11 +7873,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       }
     },
     apply: function(companies, equipment, consumables, calRecords, repairs, conLogs, quotes, logs, certFiles){
-      CO_INFO = {}; COMPANIES = {};
+      CO_INFO = {}; COMPANIES = {}; DB.companiesMeta = {};
       companies.forEach(function(c){
         var nm = c.name || '고객사';
         COMPANIES[c.id] = nm;
         CO_INFO[c.id] = { name: nm, short: nm };
+        DB.companiesMeta[c.id] = { name: nm, contactName: c.contact_name || '', contactPhone: c.contact_phone || '', contactEmail: c.contact_email || '', createdAt: c.created_at || '' };
       });
       var eqModelById = {}, eqSerialById = {}, eqByUid = {};
       DB.eqs = equipment.map(function(row, i){
@@ -7004,6 +8165,69 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(r.error) throw r.error;
       return r.data;
     },
+    /* v22 — 관리자 전용 CRM 테이블 (RLS: is_admin() 전용) */
+    loadApprovedAccounts: async function(){
+      var r = await SB.client.from('profiles')
+        .select('id, login_id, display_name, phone, contact_email, company_id, approved_at, requested_company_name')
+        .eq('role', 'customer').eq('approval_status', 'approved')
+        .order('approved_at', { ascending: true });
+      if(r.error) throw r.error;
+      DB.accounts = r.data || [];
+      return DB.accounts;
+    },
+    loadAdminNotes: async function(){
+      var r = await SB.client.from('admin_company_notes').select('*').order('created_at', { ascending: false });
+      if(r.error) throw r.error;
+      DB.adminNotes = r.data || [];
+      return DB.adminNotes;
+    },
+    addAdminNote: async function(row){
+      var r = await SB.client.from('admin_company_notes').insert({
+        company_id: row.company_id, note_type: row.note_type || 'memo', content: row.content,
+        next_contact_date: row.next_contact_date || null
+      }).select().single();
+      if(r.error) throw r.error;
+      return r.data;
+    },
+    updateAdminNote: async function(id, patch){
+      var p = {};
+      if(patch.note_type !== undefined) p.note_type = patch.note_type;
+      if(patch.content !== undefined) p.content = patch.content;
+      if(patch.next_contact_date !== undefined) p.next_contact_date = patch.next_contact_date || null;
+      var r = await SB.client.from('admin_company_notes').update(p).eq('id', id).select().single();
+      if(r.error) throw r.error;
+      return r.data;
+    },
+    deleteAdminNote: async function(id){
+      var r = await SB.client.from('admin_company_notes').delete().eq('id', id);
+      if(r.error) throw r.error;
+    },
+    loadNotices: async function(){
+      var q = SB.client.from('admin_notices').select('*').order('created_at', { ascending: false });
+      if(!isAdmin()) q = q.eq('is_active', true);
+      var r = await q;
+      if(r.error) throw r.error;
+      DB.notices = r.data || [];
+      return DB.notices;
+    },
+    addNotice: async function(row){
+      var r = await SB.client.from('admin_notices').insert({ title: row.title, content: row.content, is_active: row.is_active !== false }).select().single();
+      if(r.error) throw r.error;
+      return r.data;
+    },
+    updateNotice: async function(id, patch){
+      var p = {};
+      if(patch.title !== undefined) p.title = patch.title;
+      if(patch.content !== undefined) p.content = patch.content;
+      if(patch.is_active !== undefined) p.is_active = !!patch.is_active;
+      var r = await SB.client.from('admin_notices').update(p).eq('id', id).select().single();
+      if(r.error) throw r.error;
+      return r.data;
+    },
+    deleteNotice: async function(id){
+      var r = await SB.client.from('admin_notices').delete().eq('id', id);
+      if(r.error) throw r.error;
+    },
     /* v15 — 성적서함: 비공개 버킷 certificates 의 «{company_id}/» 폴더에 업로드 → certificate_files 행 저장 */
     certUpload: async function(meta, file){
       var ext = certExtOf(file.name, file.type) || 'pdf';
@@ -7042,6 +8266,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     await Cloud.loadAll();
     DB.active = true;
     if(isAdmin()){ try{ await Cloud.loadSignups(); }catch(e){} } else { DB.signups = []; }
+    /* v22 — 관리자 관제탑 데이터 (실패해도 기존 화면 데이터는 그대로) */
+    if(isAdmin()){ try{ await Cloud.loadApprovedAccounts(); }catch(e){ DB.accounts = []; } } else { DB.accounts = []; }
+    if(isAdmin()){ try{ await Cloud.loadAdminNotes(); }catch(e){ DB.adminNotes = []; } } else { DB.adminNotes = []; }
+    try{ await Cloud.loadNotices(); }catch(e){ DB.notices = []; }
     if(isCustomer()){
       if(!COMPANIES[state.company]) throw new Error('연결된 고객사 정보를 찾을 수 없습니다. 케이텍 관리자에게 문의해 주세요.');
     } else if(state.company !== 'all' && !COMPANIES[state.company]){
@@ -7485,13 +8713,13 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(QSTATUS[status] === undefined) return;
     if(DB.active){
       showToast('견적 요청 상태 변경 중…');
-      try{ await Cloud.updateQuoteStatus(uid, status); await cloudReload(); showToast('견적 요청 상태를 «' + QSTATUS[status] + '»로 바꿨어요'); }
+      try{ await Cloud.updateQuoteStatus(uid, status); await cloudReload(); showToast('견적 요청 상태를 «' + (isAdmin() && typeof aqLabel === 'function' ? aqLabel(status) : QSTATUS[status]) + '»로 바꿨어요'); }
       catch(err){ showToast('상태를 바꾸지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요')); }
       return;
     }
     var raw = lsGet('kmf_quote_req_' + uid); if(!raw){ showToast('견적 요청을 찾을 수 없어요'); return; }
     try{ var o = JSON.parse(raw); o.status = status; lsSet('kmf_quote_req_' + uid, JSON.stringify(o)); }catch(e){}
-    render(); showToast('견적 요청 상태를 «' + QSTATUS[status] + '»로 바꿨어요 (시연)');
+    render(); showToast('견적 요청 상태를 «' + (isAdmin() && typeof aqLabel === 'function' ? aqLabel(status) : QSTATUS[status]) + '»로 바꿨어요 (시연)');
   }
 
   /* ---------- Supabase 이메일 로그인 화면 ---------- */
@@ -7839,7 +9067,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   async function doSignupReject(id){
     if(!isAdmin() || !DB.active) return;
-    if(state.signupRejectAsk !== id){ state.signupRejectAsk = id; renderSheet(); return; }
+    if(state.signupRejectAsk !== id){ state.signupRejectAsk = id; renderSheet(); if(!state.sheet) render(); return; }
     if(state.signupBusy) return;
     state.signupBusy = true;
     try{
@@ -8025,7 +9253,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
        scope:'local' 로 이 브라우저에 저장된 세션만 지운다. (한 계정을 여러 명이 같이 쓰는 경우 다른 기기 유지) */
     try{ if(SB.client) await SB.client.auth.signOut({ scope: 'local' }); }catch(e){}
     SB.user = null; SB.profile = null;
-    DB.active = false; DB.eqs = []; DB.cons = []; DB.cals = []; DB.logs = []; DB.repairs = []; DB.conLogs = []; DB.calRecords = []; DB.quoteRequests = []; DB.certFiles = []; DB.signups = []; DB.photoUrls = {};
+    DB.active = false; DB.eqs = []; DB.cons = []; DB.cals = []; DB.logs = []; DB.repairs = []; DB.conLogs = []; DB.calRecords = []; DB.quoteRequests = []; DB.certFiles = []; DB.signups = []; DB.photoUrls = {}; DB.accounts = []; DB.adminNotes = []; DB.notices = []; DB.companiesMeta = {};
     state.role = 'guest'; state.sheet = null; state.eqEdit = false; state.resetAsk = false; state.demoPreview = false; state.signupRejectAsk = null; state.signupBusy = false;
     resetRefreshState();
     authView = 'login';
@@ -8041,6 +9269,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     authView = 'login';
     state.demoPreview = true;
     state.sheet = null; state.eqEdit = false; state.resetAsk = false;
+    state.acomp = null; state.noteEdit = null; state.noteDelAsk = null; state.noticeEdit = null; state.noticeDelAsk = null;
     resetRefreshState();
     /* 시연 데이터는 두 회사 코드로 저장되어 있고, 화면에는 시연용 상호(업체상호명 A·B)를 쓴다. */
     COMPANIES = { daehan: '업체상호명 A', ecomac: '업체상호명 B' };
@@ -8469,7 +9698,62 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'bulk-none'){ bulkToggleAll(false); }
     else if(act === 'bulk-submit'){ submitBulk(); }
     else if(act === 'bulk-again'){ var bkCo = BULK.company, bkOr = BULK.origin, bkTab = BULK.tab; resetBulk(); BULK.company = bkCo; BULK.origin = bkOr; BULK.tab = bkTab; renderSheet(); }
-    else if(act === 'bulk-go-equip'){ switchTab('equip'); }
+    else if(act === 'bulk-go-equip'){
+      if(isAdmin()){
+        if(state.acomp){ state.tab = 'acomp'; ssSet('kmf_tab', 'acomp'); state.acompTab = 'eq'; state.sheet = null; render(); window.scrollTo(0, 0); }
+        else switchTab('aradar');
+      } else switchTab('equip');
+    }
+    /* ===== v22 — 관리자 영업·업체 관리 관제탑 ===== */
+    else if(act === 'acomp-open'){ adminOpenCompany(t.getAttribute('data-id')); }
+    else if(act === 'acomp-back'){ adminCloseCompany(); }
+    else if(act === 'acomp-tab'){ state.acompTab = t.getAttribute('data-v') || 'eq'; render(); }
+    else if(act === 'radar-filter'){ state.radarFilter = t.getAttribute('data-v') || 'all'; render(); }
+    else if(act === 'radar-kpi'){
+      var rk = t.getAttribute('data-k');
+      if(rk === 'over' || rk === 'soon'){
+        state.radarFilter = rk; render();
+        var rsec = $('radarListSec');
+        if(rsec && rsec.scrollIntoView){ try{ rsec.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
+      }
+      else if(rk === 'quotes'){ state.quoteFilter = 'new'; state.quoteQuery = ''; switchTab('aquote'); }
+      else if(rk === 'accounts'){ switchTab('aaccounts'); }
+    }
+    else if(act === 'quote-filter'){ state.quoteFilter = t.getAttribute('data-v') || 'all'; render(); }
+    else if(act === 'asearch-clear'){
+      var ak = t.getAttribute('data-kind');
+      if(ak === 'comp'){ state.compQuery = ''; var as1 = $('aCompSearch'); if(as1){ as1.value = ''; try{ as1.focus({ preventScroll:true }); }catch(e){} } applyAdminCompFilter(); }
+      else if(ak === 'quote'){ state.quoteQuery = ''; var as2 = $('aQuoteSearch'); if(as2){ as2.value = ''; try{ as2.focus({ preventScroll:true }); }catch(e){} } applyAdminQuoteFilter(); }
+    }
+    else if(act === 'kakao-copy'){
+      var kp2 = t.getAttribute('data-phone') || '', km2 = t.getAttribute('data-msg') || '';
+      var ktxt = (kp2 ? (kp2 + ' ') : '') + km2;
+      copyTextToClipboard(ktxt).then(function(){ showToast('전화번호와 문구를 복사했어요 — 카카오톡 대화방에 붙여넣어 보내세요'); }, function(){ showToast('복사하지 못했어요. 길게 눌러 직접 복사해 주세요'); });
+    }
+    else if(act === 'note-save'){ saveCompanyNote(); }
+    else if(act === 'note-cancel-edit'){ state.noteEdit = null; state.noteDelAsk = null; render(); }
+    else if(act === 'note-edit'){
+      state.noteEdit = t.getAttribute('data-id'); state.noteDelAsk = null; render();
+      var nf = $('aNoteForm'); if(nf && nf.scrollIntoView){ try{ nf.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
+    }
+    else if(act === 'note-delete'){ deleteCompanyNote(t.getAttribute('data-id')); }
+    else if(act === 'note-schedule'){ saveNextContactDate(); }
+    else if(act === 'quote-memo-save'){ saveQuoteMemo(t.getAttribute('data-id')); }
+    else if(act === 'reset-guide'){ state.sheet = { kind:'resetGuide', arg: t.getAttribute('data-id') }; renderSheet(); }
+    else if(act === 'reset-guide-copy'){
+      var rg = resetGuideText(t.getAttribute('data-id') || '');
+      if(!rg){ showToast('계정을 찾을 수 없어요'); return; }
+      copyTextToClipboard(rg).then(function(){ showToast('초기화 안내 문구를 복사했어요 — 카카오톡으로 보내 주세요'); }, function(){ showToast('복사하지 못했어요. 문구를 길게 눌러 직접 복사해 주세요'); });
+    }
+    else if(act === 'notice-save'){ saveNotice(); }
+    else if(act === 'notice-cancel-edit'){ state.noticeEdit = null; state.noticeDelAsk = null; render(); }
+    else if(act === 'notice-edit'){
+      state.noticeEdit = t.getAttribute('data-id'); state.noticeDelAsk = null; render();
+      var ntf = $('aNoticeForm'); if(ntf && ntf.scrollIntoView){ try{ ntf.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
+    }
+    else if(act === 'notice-toggle'){ toggleNotice(t.getAttribute('data-id')); }
+    else if(act === 'notice-delete'){ deleteNotice(t.getAttribute('data-id')); }
+    else if(act === 'admin-export-all'){ doAdminExportAll(); }
   }
 
   function updateConNextPreview(){
@@ -8489,6 +9773,13 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   function onInput(e){
     var t = e.target;
+    /* v22 — 관리자 관제탑 실시간 검색 (업체 · 견적함) */
+    if(t && t.getAttribute && t.getAttribute('data-admin-search')){
+      var ask0 = t.getAttribute('data-admin-search');
+      if(ask0 === 'comp'){ state.compQuery = t.value || ''; applyAdminCompFilter(); }
+      else if(ask0 === 'quote'){ state.quoteQuery = t.value || ''; applyAdminQuoteFilter(); }
+      return;
+    }
     if(t && t.classList && t.classList.contains('search-input')){
       var sk = t.getAttribute('data-search-kind') || '';
       setSearchQuery(sk, t.value);
