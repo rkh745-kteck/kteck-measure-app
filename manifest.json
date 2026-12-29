@@ -1,7 +1,7 @@
 {
-  "name": "K-TECK 측정종합관리",
-  "short_name": "K-TECK 관리",
-  "description": "K-TECK 측정종합관리 — 장비대장·정도검사 일정·견적 요청을 한 화면에서 관리",
+  "name": "K-LOG · 케이텍 장비관리대장",
+  "short_name": "K-LOG",
+  "description": "K-LOG(케이로그) — K-TECK 장비대장·정도검사 일정·견적 요청을 한 화면에서 관리",
   "lang": "ko",
   "dir": "ltr",
   "id": "./",

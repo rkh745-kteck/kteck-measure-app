@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFD500">
-<meta name="description" content="K-TECK 측정종합관리 — 장비대장·정도검사 일정·견적 요청을 한 화면에서 관리하는 케이텍 웹앱">
+<meta name="description" content="K-LOG(케이로그) — K-TECK 장비대장·정도검사 일정·견적 요청을 한 화면에서 관리하는 케이텍 웹앱">
 <link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="K-TECK 관리">
-<meta name="application-name" content="K-TECK 관리">
+<meta name="apple-mobile-web-app-title" content="K-LOG">
+<meta name="application-name" content="K-LOG">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <meta name="color-scheme" content="light">
-<title>K-TECK 측정종합관리</title>
+<title>K-LOG · 케이텍 장비관리대장</title>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAE7klEQVR42t1WW2xUVRTde99z752ZzsxtZ6YPWp7SolWKUJEKBnyAqYRgBI2JJiiJCZoQ/ZCoMSYmJH4I/mlMjIkRP0z4EDAGAyhCNFaS2tA0lkIBK8XWUjrtTKfzuK9zth9TiIGZZGrCjyf34+yc3L2yn2thNFoNd/IQ3OFzxwFEuQfEuTliniOA67LnMyLc8uNNXL5hMoMuUNdxDgCKoanBSMR0pRgAEYHwhlMGQEAApYoYTITJKe9a0iOsGAAB3nh5/vCobTtKaOj5bDtKMehi1odUHApQ8Slg0qIm8+19VyqNgBlMA8eT7v7P/iIk6ctQSLS2hKJV2uBQYeez9a3LQkeOJQ8fmwBg1DQAfu+1haaBjsu3V06UqxgR1saMZMpb0Ro++HFry+IgAOTy0tDR9XnT2uqHH4j++Gv61JnpSJVGhOWKXLZNhQaTKW/H03Xffb58YaOZzcmZrNQFej4DAyG8tL3+i/3L2u4O5QqSyvdcaQAizGRlx8roh+/cVRvXbVtJyVJyMuXbjlKKDZ0AIFatb1hj5XO+0OY4aEpxVVB7c1eTFdZS0z4RhILa8N9225M9p86ka2I6IgCC46qN66qbl4RyBUVUcZsSQTYv25eHt2yMFfIyGCDPY8PAX37LzKszn1hfM/RnIRDQwiEShJu31r4/I/vOZ6XiknnSTDNwywD7PlsRsWfX/ImkNzzqhEOaEDgy5uzYc7F5cbDnXM73eenCgOdxd192oD+7ocNihm++n1SqxPzTbRsCHVe9vrOppTl0/OfU2XPZQIDSGf/Q8WQq7fYOZFMpL1EjgiZFwqL/Yq7vQi5miY1rq9/dvUDKCtqUmXVBdXG9tzejEbz6wrzRcTcSFk9tip/tz27dFN/emTh49LrjKan4lefnmSaePpN2PT5waBypghQVgzjZlU7E9LytVt4btiLCioiaqNjWmVi9IjKV8tc/aEXDQtdxdNx1XH5m9/loWDvZlSbAioqsaeD6qnVpcEGjeeDr8eqoduGPQu+5bEOd8dhDVszSvzw8HqnStnXG93068vi66qBJGqFpkO0orASguHOuT/p7P7o6cCkfClLeVkJD1/E3P1IDCEdOJInwh670dMbv7puxosIwUCmueA4YdIEj15yBy3ldJ89nUyddRwBsqDXSGR9YVYW0iSlPKjZ0KtjS83huhCMVNNYb7cvDrsuEAAhKgaFj27KqFfdUrWqzpGSNgHk23Nq4Xm4XYUnSl5Kf21LbUGs4riq2FgCaBoZDmlScyytfMiEwADMYOk1MugePTmgaVgqAAJmcZCmLljA035UAapZuZj/1L35DyyodRFlGq4vrj65JFBw1NuH29GU62q2O+yNS8VTaj0a0waFCy6JgriBtRxXJ9afutGnQ7Rgl5oAICrZqXhQ88VVbIa8uXbEf6bCujrkfvLXkbH/2xW31iZi+rj1aFzf6B/Of7G1edV/48InJiUmvZIpEKT2B0ufVbeHTXelMVnb3zVweFkrBwOX8tycnOzfUDA4VcnnZWG+YBvb8PlNw1MiYAziXIgNDMEj5ggoGyPVUwVaRsEAAqdg0CAGmpv1EjfAl27ZCQqGh7aiS2xTLSUelmAiVAiJABKWAuXhhABACfZ8R8abTcpxWVhcVCYRolqIRgQiYQQgEnr0wAwLwf1N25bTbzT6ZNf//4vcfBz9cHdTZjEoAAAAASUVORK5CYII=">
 <style>
   /* =========================================================
@@ -781,6 +781,7 @@
   .login-logo img{display:block;width:100%;height:100%;object-fit:cover}
   .exit-modal .login-logo{width:76px;height:76px;margin:0 auto 12px}
   .login-title{margin:0;text-align:center;font-size:23px;font-weight:800;letter-spacing:-0.03em}
+  .login-tag{margin:7px 0 0;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--text-2)}
   .login-sub{margin:8px 0 20px;text-align:center;font-size:12.5px;color:var(--text-2);line-height:1.55;font-weight:500}
   .login-form{display:grid;gap:11px}
   .login-err{margin:2px 0 0;background:var(--bad-bg);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.45}
@@ -1554,7 +1555,7 @@
   </div>
   <header class="topbar">
     <div class="top-row">
-      <h1 class="brand">측정종합관리</h1>
+      <h1 class="brand">K-LOG</h1>
       <div class="theme-switch" role="group" aria-label="테마 전환 (민트 · 케이텍 노랑·검정)">
         <button type="button" class="ts-btn" data-act="theme" data-theme="mint" aria-pressed="false"><span class="dot"></span>민트</button>
         <button type="button" class="ts-btn" data-act="theme" data-theme="ktech" aria-pressed="true"><span class="dot"></span>노랑·검정</button>
@@ -1584,7 +1585,7 @@
   <main id="view" class="view"></main>
   <footer class="foot-bar" id="footBar">
     <span><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></span>
-    <span>K-TECK 측정종합관리</span>
+    <span>K-TECK K-LOG</span>
   </footer>
 </div>
 
@@ -2344,7 +2345,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function quoteText(){
     var picks = pickItems();
     var lines = [];
-    lines.push('[K-TECK 측정종합관리 견적·대행 요청]');
+    lines.push('[K-TECK K-LOG 견적·대행 요청]');
     lines.push('■ 고객사: ' + activeCoText());
     if(picks.length){
       lines.push('■ 담은 항목 (' + picks.length + '건)');
@@ -3230,7 +3231,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         '<button type="button" class="btn btn-lg btn-primary" data-act="copy-quote" id="btnCopy">' + IC.copy + ' 문구 복사</button>' +
         '<div class="q-row">' +
         '<button type="button" class="btn btn-md btn-ghost" data-act="quote-file" id="btnTxt">' + IC.file + ' .txt 파일 저장</button>' +
-        '<a class="btn btn-md btn-ghost" id="lnkPrompt" href="prompt:K-TECK 측정종합관리 견적함에 담은 항목과 요청서 5칸(목적·측정항목·범위·현장·예산)으로 견적 요청 메일 초안을 만들어줘">' + IC.send + ' 듬직이에게 전달</a>' +
+        '<a class="btn btn-md btn-ghost" id="lnkPrompt" href="prompt:K-TECK K-LOG 견적함에 담은 항목과 요청서 5칸(목적·측정항목·범위·현장·예산)으로 견적 요청 메일 초안을 만들어줘">' + IC.send + ' 듬직이에게 전달</a>' +
         '</div>' +
         kakaoQuoteBtnHtml() +
         '</div>';
@@ -3326,8 +3327,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       ['home', '홈', IC.home], ['equip', '장비', IC.equip], ['con', '소모품', IC.box],
       ['cal', '정도검사', IC.clip], ['quote', isCustomer() ? '견적 요청' : '견적함', IC.doc]
     ];
-    var dsub = 'K-TECK · 측정종합관리' + (isDemo() ? ' (시연 미리보기)' : (isCustomer() ? ' · 고객' : ' · 관리자'));
-    var h = '<div class="drawer-head"><div><div class="drawer-brand">측정종합관리</div>' +
+    var dsub = 'K-TECK · K-LOG' + (isDemo() ? ' (시연 미리보기)' : (isCustomer() ? ' · 고객' : ' · 관리자'));
+    var h = '<div class="drawer-head"><div><div class="drawer-brand">K-LOG</div>' +
       '<div class="drawer-sub">' + dsub + '</div></div>' +
       '<button type="button" class="xbtn" data-act="close-sheet" aria-label="닫기">' + IC.x + '</button></div>';
     if(isCustomer()){
@@ -6250,12 +6251,12 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(!acc) return '';
     var nm = COMPANIES[acc.company_id] || acc.requested_company_name || acc.display_name || '고객';
     if(acc.login_id){
-      return '[K-TECK 측정종합관리] ' + nm + ' ' + (acc.display_name || '담당자') + '님, 안녕하세요.\n' +
+      return '[K-TECK K-LOG] ' + nm + ' ' + (acc.display_name || '담당자') + '님, 안녕하세요.\n' +
         '아이디(' + acc.login_id + ')로 가입하신 계정의 비밀번호를 잊으셨다면, 아래 임시 비밀번호로 로그인한 뒤 «비밀번호 변경»에서 새 비밀번호로 바꿔 주세요.\n' +
         '임시 비밀번호: (임시 비밀번호를 적어 보내세요)\n' +
         '* 아이디 가입 계정은 이메일이 없어 «비밀번호 찾기» 메일을 받을 수 없습니다.';
     }
-    return '[K-TECK 측정종합관리] ' + nm + ' ' + (acc.display_name || '담당자') + '님, 안녕하세요.\n' +
+    return '[K-TECK K-LOG] ' + nm + ' ' + (acc.display_name || '담당자') + '님, 안녕하세요.\n' +
       '로그인 화면의 «비밀번호 찾기»에서 가입하신 이메일' + (acc.contact_email ? ('(' + acc.contact_email + ')') : '') + '로 재설정 링크를 받을 수 있어요.';
   }
   function sheetPwResetGuide(uid){
@@ -6428,7 +6429,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         ? '<button type="button" class="btn btn-md btn-soft" data-act="back-login" id="aMoreBackLogin">' + IC.x + ' 로그인 화면으로</button>'
         : '<button type="button" class="btn btn-md btn-primary" data-act="logout" id="aMoreLogout">' + IC.x + ' 로그아웃(내 기기만)</button>') +
       '</div>' +
-      '<div class="drawer-info" style="margin-top:10px"><b>K-TECK 측정종합관리 v22</b> · 관리자 관제탑<br>' +
+      '<div class="drawer-info" style="margin-top:10px"><b>K-TECK K-LOG v24</b> · 관리자 관제탑<br>' +
       (DB.active ? ('Supabase 실데이터 · ' + esc((SB.user && SB.user.email) || '')) : '시연 미리보기 — 이 브라우저에만 저장(시연)') +
       '<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div></section>';
     return h;
@@ -6437,8 +6438,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   /* ---------- 관리자 서랍 메뉴 (고객용 시트 sheetMenu 는 v21 그대로 보존) ---------- */
   function sheetMenuAdmin(){
     var tabs = [['aradar', '레이더', IC.radar], ['acomp', '업체', IC.building], ['aquote', '견적함', IC.doc], ['aaccounts', '승인·계정', IC.key], ['amore', '더보기', IC.more]];
-    var dsub = 'K-TECK · 측정종합관리' + (isDemo() ? ' (시연 미리보기)' : ' · 관리자');
-    var h = '<div class="drawer-head"><div><div class="drawer-brand">측정종합관리</div>' +
+    var dsub = 'K-TECK · K-LOG' + (isDemo() ? ' (시연 미리보기)' : ' · 관리자');
+    var h = '<div class="drawer-head"><div><div class="drawer-brand">K-LOG</div>' +
       '<div class="drawer-sub">' + dsub + '</div></div>' +
       '<button type="button" class="xbtn" data-act="close-sheet" aria-label="닫기">' + IC.x + '</button></div>';
     h += '<nav class="drawer-list" aria-label="화면 이동">';
@@ -8084,10 +8085,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var nowIso = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
     files.push({ name:'docProps/core.xml', data:xlsxUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
-      '<dc:title>K-TECK 측정종합관리 장비관리대장</dc:title><dc:creator>K-TECK 측정종합관리</dc:creator><cp:lastModifiedBy>K-TECK 측정종합관리</cp:lastModifiedBy>' +
+      '<dc:title>K-TECK K-LOG 장비관리대장</dc:title><dc:creator>K-TECK K-LOG</dc:creator><cp:lastModifiedBy>K-TECK K-LOG</cp:lastModifiedBy>' +
       '<dcterms:created xsi:type="dcterms:W3CDTF">' + nowIso + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + nowIso + '</dcterms:modified></cp:coreProperties>') });
     files.push({ name:'docProps/app.xml', data:xlsxUtf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>K-TECK 측정종합관리</Application></Properties>') });
+      '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>K-TECK K-LOG</Application></Properties>') });
 
     var zip = xlsxZipStore(files, new Date());
     return new Blob([zip], { type:XLSX_MIME });
@@ -8176,8 +8177,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var h = '<article id="printSheet" class="print-sheet" aria-label="A4 장비관리대장">';
     h += '<header class="pr-head">' +
       '<div class="pr-brand"><div class="pr-logo"><img src="' + BRAND_LOGO_SRC + '" alt="K-TECK"></div>' +
-      '<div class="pr-brand-t"><b>K-TECK</b><small>측정종합관리 · 장비관리대장</small></div></div>' +
-      '<div class="pr-title-wrap"><h1 class="pr-title">측정종합관리 장비관리대장</h1>' +
+      '<div class="pr-brand-t"><b>K-TECK</b><small>K-LOG · 장비관리대장</small></div></div>' +
+      '<div class="pr-title-wrap"><h1 class="pr-title">K-LOG 장비관리대장</h1>' +
       '<p class="pr-sub">대상 고객사 <b>' + esc(m.coLabel) + '</b><span class="pr-dot">·</span>출력 기준일 <b>' + esc(dotDate(m.date)) + '</b>' +
       (m.demo ? '<span class="pr-dot">·</span>시연 데이터' : '') + '</p></div>' +
       '</header>';
@@ -8274,9 +8275,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       h += sec('수리이력', nRep + '건', prTableHtml(repCols, repRows));
     }
 
-    h += '<div class="pr-end"><footer class="pr-foot"><div><b>K-TECK</b> 측정종합관리 장비관리대장</div>' +
+    h += '<div class="pr-end"><footer class="pr-foot"><div><b>K-TECK</b> K-LOG 장비관리대장</div>' +
       '<div><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div></footer>' +
-      '<p class="pr-foot-sub">출력 기준일 ' + esc(dotDate(m.date)) + ' · 본 대장은 K-TECK 측정종합관리 앱에서 생성되었습니다.</p></div>';
+      '<p class="pr-foot-sub">출력 기준일 ' + esc(dotDate(m.date)) + ' · 본 대장은 K-TECK K-LOG 앱에서 생성되었습니다.</p></div>';
     h += '</article>';
     return h;
   }
@@ -9701,14 +9702,16 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     root.hidden = false;
     if(mode === 'loading'){
       root.innerHTML = '<div class="login-card">' + brandLogoHtml() +
-        '<h1 class="login-title">측정종합관리</h1>' +
+        '<h1 class="login-title">K-LOG</h1>' +
+        '<p class="login-tag">케이텍 장비관리대장</p>' +
         '<p class="login-load">로그인 상태를 확인하는 중…</p></div>';
       return;
     }
     var err = msg ? '<p class="login-err' + (ok ? ' ok' : '') + '" role="alert">' + esc(msg) + '</p>' : '';
     root.innerHTML = '<div class="login-card">' +
       brandLogoHtml() +
-      '<h1 class="login-title">측정종합관리</h1>' +
+      '<h1 class="login-title">K-LOG</h1>' +
+        '<p class="login-tag">케이텍 장비관리대장</p>' +
       '<p class="login-sub">케이텍 담당자와 고객사 담당자만 이용할 수 있습니다.<br>아이디 또는 이메일로 로그인해 주세요.</p>' +
       '<form class="login-form" id="loginForm" autocomplete="on">' +
       '<label class="field"><span>아이디 또는 이메일</span><input id="loginEmail" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="아이디 또는 name@company.co.kr" value="' + esc(state.loginEmail || '') + '"></label>' +
@@ -10916,7 +10919,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     root.innerHTML = '<div class="scrim exit-scrim" data-act="exit-cancel"></div>' +
       '<div class="exit-modal" role="alertdialog" aria-modal="true" aria-labelledby="exitAskTitle" aria-describedby="exitAskDesc">' +
       brandLogoHtml() +
-      '<h2 class="exit-title" id="exitAskTitle">측정종합관리 앱을 종료할까요?</h2>' +
+      '<h2 class="exit-title" id="exitAskTitle">K-LOG 앱을 종료할까요?</h2>' +
       '<p class="exit-desc" id="exitAskDesc">«계속 쓰기»를 누르면 지금 보던 화면 그대로 이어서 사용할 수 있어요.</p>' +
       '<div class="exit-btns">' +
       '<button type="button" class="btn btn-lg btn-primary" data-act="exit-cancel" id="btnExitStay">계속 쓰기</button>' +

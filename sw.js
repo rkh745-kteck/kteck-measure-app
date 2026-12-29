@@ -1,8 +1,8 @@
-/* K-TECK 측정종합관리 서비스워커
+/* K-LOG (K-TECK) 서비스워커
    - 기본: 네트워크 우선(항상 최신 index.html 시도) + 성공 응답을 캐시에 갱신
    - 오프라인: 캐시에 저장된 정적 자산으로 폴백
    - 업데이트: 아래 VERSION을 올려 배포하면 이전 캐시가 자동 삭제됩니다. */
-const VERSION = 'v23';
+const VERSION = 'v24';
 const CACHE = 'kteck-measure-' + VERSION;
 const CORE = [
   './',
