@@ -1437,6 +1437,84 @@
   .cnotice-body{font-size:13px;font-weight:600;line-height:1.55;color:var(--hero-ink);opacity:.92;word-break:break-word}
   .cnotice-date{font-size:11px;font-weight:700;color:var(--hero-sub)}
 
+
+  /* =====================================================================
+     v23 — 관리자 고객 화면 읽기 전용 보기 (복귀 배너 · 전환 버튼) + 소모품 일괄 등록
+     ===================================================================== */
+  .ro-banner{
+    position:sticky;top:0;z-index:45;
+    background:linear-gradient(180deg,#FFD500 0%,#FFDD2E 100%);
+    color:#111;border-bottom:1.5px solid rgba(17,17,17,.30);
+    box-shadow:0 8px 20px -12px rgba(0,0,0,.45);
+    padding:calc(8px + env(safe-area-inset-top)) 14px 7px;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .ro-banner[hidden]{display:none}
+  .ro-b-top{display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}
+  .ro-b-lbl{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .ro-b-lbl svg{width:16px;height:16px;stroke:#111;stroke-width:2.1;fill:none;flex:none;stroke-linecap:round;stroke-linejoin:round}
+  .ro-b-lbl b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .ro-b-back{flex:none;height:34px;padding:0 13px;border:0;border-radius:999px;background:#111;color:#FFD500;font-size:12.5px;font-weight:800;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .ro-b-back:active{filter:brightness(1.25)}
+  .ro-b-sub{display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}
+  .ro-b-sel{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto}
+  .ro-b-sel > span{font-size:11px;font-weight:800;color:rgba(17,17,17,.72);flex:none}
+  .ro-b-sel select{
+    min-width:0;flex:1 1 auto;max-width:230px;height:32px;border:0;border-radius:10px;padding:0 28px 0 10px;
+    background-color:#111;color:#FFD500;font-size:12.5px;font-weight:800;text-overflow:ellipsis;
+    appearance:none;-webkit-appearance:none;
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23FFD500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>');
+    background-repeat:no-repeat;background-position:right 8px center;background-size:15px;
+  }
+  .ro-b-sel select[hidden]{display:none}
+  .ro-b-note{font-size:10.5px;font-weight:700;color:rgba(17,17,17,.7);white-space:nowrap;flex:none}
+  @media (max-width:520px){ .ro-b-note{display:none} }
+
+  .admin-view-btn{
+    flex:none;height:36px;padding:0 12px;border:0;border-radius:999px;background:var(--card);color:var(--text);
+    box-shadow:inset 0 0 0 1.5px var(--text);
+    font-size:12.5px;font-weight:800;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .admin-view-btn[hidden]{display:none}
+  .admin-view-btn svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .admin-view-btn:active{background:var(--card-2)}
+
+  .adet-top{justify-content:space-between;gap:8px}
+
+  /* 읽기 전용 보기 중 — 쓰기·변경·삭제 버튼은 흐리게 (누르면 안내 토스트) */
+  body.ro-mode .stock-input{opacity:.42;pointer-events:none}
+  body.ro-mode [data-act="quick"][data-q="add"],
+  body.ro-mode [data-act="quick"][data-q="conadd"],
+  body.ro-mode [data-act="quick"][data-q="repairadd"],
+  body.ro-mode [data-act="bulk-open"],
+  body.ro-mode [data-act="cbulk-open"],
+  body.ro-mode [data-act="open-con-add"],
+  body.ro-mode [data-act="open-repair-add"],
+  body.ro-mode [data-act="repair-add-from-list"],
+  body.ro-mode [data-act="eq-edit-open"],
+  body.ro-mode [data-act="eq-edit-save"],
+  body.ro-mode [data-act="add-eq-submit"],
+  body.ro-mode [data-act="repair-submit"],
+  body.ro-mode [data-act="con-add-submit"],
+  body.ro-mode [data-act="submit-quote"],
+  body.ro-mode [data-act="con-done"],
+  body.ro-mode [data-act="cal-renew"],
+  body.ro-mode [data-act="con-qty-dec"],
+  body.ro-mode [data-act="con-qty-inc"],
+  body.ro-mode [data-act="cert-add-open"],
+  body.ro-mode [data-act="cert-add-submit"],
+  body.ro-mode [data-act="cert-delete-ask"],
+  body.ro-mode [data-act="cert-delete-confirm"],
+  body.ro-mode [data-act="eq-delreq"],
+  body.ro-mode [data-act="repair-delreq"],
+  body.ro-mode [data-act="con-delreq"],
+  body.ro-mode [data-act="reset-do"]{opacity:.42}
+  body.ro-mode .bulk-chk,body.ro-mode .cbulk-chk{opacity:.42}
+  body.ro-mode .admin-view-btn{display:none}
+
+  /* v23 — 소모품 일괄 등록 체크박스 (기존 bulk-chk 스타일과 동일) */
+  .cbulk-chk{width:22px;height:22px;margin:8px auto;display:block;accent-color:var(--text);cursor:pointer}
+  .cbulk-chk:disabled{cursor:not-allowed;opacity:.4}
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -1464,6 +1542,16 @@
 <div id="loginRoot" class="login-root" hidden></div>
 
 <div class="wrap">
+  <div class="ro-banner" id="roBanner" hidden role="region" aria-label="고객 화면 읽기 전용 보기">
+    <div class="ro-b-top">
+      <span class="ro-b-lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>고객 화면 보기 중 (읽기 전용) · <b id="roBannerCo">업체</b></span></span>
+      <button type="button" class="ro-b-back" data-act="admin-view-exit" id="btnAdminViewExit">관리자로 복귀</button>
+    </div>
+    <div class="ro-b-sub">
+      <label class="ro-b-sel"><span>업체</span><select id="roCompanySel" aria-label="볼 업체 선택"></select></label>
+      <span class="ro-b-note">조회 · 검색 · 내보내기만 가능</span>
+    </div>
+  </div>
   <header class="topbar">
     <div class="top-row">
       <h1 class="brand">측정종합관리</h1>
@@ -1484,6 +1572,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
       </button>
       <span class="cust-chip" id="custChip" hidden></span>
+      <button type="button" class="admin-view-btn" id="btnAdminViewCustomer" data-act="admin-view-open" aria-label="고객 화면 보기 (읽기 전용)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>고객 화면</button>
       <span class="crit-note" id="critNote">임박 = 기한 지남 + 30일 이내</span>
     </div>
     <div class="role-bar" id="roleBar" hidden></div>
@@ -1903,7 +1992,11 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     noteEdit: null,
     noteDelAsk: null,
     noticeEdit: null,
-    noticeDelAsk: null
+    noticeDelAsk: null,
+    /* v23 — 관리자 고객 화면 읽기 전용 보기 */
+    adminViewCustomer: false,
+    adminViewCo: '',
+    adminViewPrev: null
   };
   var ADMIN_TABS = ['aradar', 'acomp', 'aquote', 'aaccounts', 'amore'];
   var CUST_TABS = ['home', 'equip', 'con', 'cal', 'quote'];
@@ -2766,6 +2859,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function changeConQty(uid, delta){
+    if(roBlocked()) return;
     var c = getOne('con', uid);
     if(!c) return;
     var qi = conQtyInfo(c);
@@ -2776,6 +2870,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function setConQty(uid, val){
+    if(roBlocked()) return;
     var c = getOne('con', uid);
     if(!c) return;
     var v = Math.floor(Number(val));
@@ -2886,6 +2981,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       '<div class="ph-top"><h2 class="page-title">소모품 <span class="ttl-cnt" id="conCount">' + esc(conCountText(all.length, shown.length, q)) + '</span></h2>' +
       '<button type="button" class="btn btn-sm btn-primary" data-act="open-con-add" data-noeq="1" id="btnConAddTop">+ 소모품 추가</button></div>' +
       '<p class="page-desc"><b>임박 = 기한 지남 + 30일 이내</b> · 교체 주기와 지난 교체일로 다음 교체 시점을 계산합니다.</p></div>';
+    h += '<div class="head-actions single" style="margin-bottom:8px"><button type="button" class="btn btn-md btn-ghost" data-act="cbulk-open" id="btnCBulkOpen">' + IC.xls + ' 엑셀 일괄 등록</button></div>';
     h += searchBarHtml('con', q);
     h += '<div class="chips" role="group" aria-label="소모품 필터">' +
       chip('filter-con', 'all', '전체 ' + counts.all, f === 'all') +
@@ -3248,6 +3344,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     h += '</nav><div class="drawer-sep"></div><div class="drawer-cap">바로가기</div><div class="drawer-list">';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="add" id="menuAddEq">' + IC.qAdd + '<span>' + (isCustomer() ? '내 장비 등록' : '장비등록') + '</span></button>';
     h += '<button type="button" class="drawer-item" data-act="bulk-open" id="menuBulk">' + IC.xls + '<span>엑셀 일괄 등록</span></button>';
+    h += '<button type="button" class="drawer-item" data-act="cbulk-open" id="menuCBulk">' + IC.xls + '<span>소모품 엑셀 일괄 등록</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="conadd" id="menuConAdd">' + IC.qConAdd + '<span>소모품 추가</span></button>';
     h += '<button type="button" class="drawer-item" data-act="quick" data-q="repairadd" id="menuRepairAdd">' + IC.qRepair + '<span>수리 추가</span></button>';
     h += '<button type="button" class="drawer-item" data-act="repairs-open" id="menuRepairList">' + IC.clip + '<span>수리이력</span>' + (getRepairs().filter(inCo).length ? '<span class="dcount">' + getRepairs().filter(inCo).length + '건</span>' : '') + '</button>';
@@ -3733,6 +3830,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function submitCertUpload(){
+    if(roBlocked()) return;
     var eqSel = $('certEq');
     var eqUid = eqSel ? (eqSel.value || '') : '';
     if(!eqUid){ showToast('대상 장비를 선택해 주세요'); if(eqSel) try{ eqSel.focus(); }catch(e){} return; }
@@ -3928,6 +4026,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     }
   }
   async function certDelete(uid){
+    if(roBlocked()) return;
     var c = getCertFileByUid(uid); if(!c) return;
     if(DB.active){
       try{
@@ -4660,6 +4759,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(sh.kind === 'export') html = sheetExport();
     else if(sh.kind === 'signups') html = sheetSignups();
     else if(sh.kind === 'bulk') html = sheetBulk();
+    else if(sh.kind === 'cbulk') html = sheetCbulk();
     else if(sh.kind === 'resetGuide') html = sheetPwResetGuide(sh.arg);
     root.innerHTML = html;
     var sb = root.querySelector('.sheet-body');
@@ -5415,6 +5515,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var btn = $('btnBulkSubmit'); if(btn) btn.textContent = '등록 중 ' + p.done + ' / ' + p.total;
   }
   async function submitBulk(){
+    if(roBlocked()) return;
     if(BULK.busy) return;
     if(!BULK.company || !COMPANIES[BULK.company]){ showToast('등록할 고객사를 먼저 골라 주세요'); return; }
     var targets = [];
@@ -5946,7 +6047,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var nextC = nextContactOf(co);
     var tabKey = state.acompTab || 'eq';
     var editNote = state.noteEdit ? notes.filter(function(n){ return n.id === state.noteEdit; })[0] : null;
-    var h = '<div class="adet-top"><button type="button" class="btn btn-sm btn-soft" data-act="acomp-back" id="aCompBack">' + IC.back + ' 업체 목록</button></div>';
+    var h = '<div class="adet-top"><button type="button" class="btn btn-sm btn-soft" data-act="acomp-back" id="aCompBack">' + IC.back + ' 업체 목록</button>' +
+      '<button type="button" class="btn btn-sm btn-primary" data-act="admin-view-company" data-id="' + esc(co) + '" id="btnAdminViewCo">' + IC.eye + ' 이 업체 화면으로 보기</button></div>';
     h += '<div class="page-head adet-page"><div><h2 class="page-title" id="aCompTitle">' + esc(nm) + '</h2>' +
       '<p class="page-desc">' + esc([m.contactName, m.contactPhone, m.contactEmail].filter(Boolean).join(' · ') || '담당자·연락처 미등록') + '</p></div>' +
       '<div class="adet-chips">' + companyApprovalChip(co) + (k.over ? '<span class="badge bad">지남 ' + k.over + '</span>' : '') + (k.soon ? '<span class="badge warn">D-30 ' + k.soon + '</span>' : '') + (!k.urgent ? '<span class="badge ok">임박 없음</span>' : '') + '</div></div>';
@@ -6028,6 +6130,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       '<button type="button" class="btn btn-md btn-soft" data-act="quick" data-q="conadd" id="aProxyConAdd">' + IC.qConAdd + '소모품 추가</button>' +
       '<button type="button" class="btn btn-md btn-soft" data-act="quick" data-q="repairadd" id="aProxyRepairAdd">' + IC.qRepair + '수리 입력</button>' +
       '<button type="button" class="btn btn-md btn-soft" data-act="bulk-open" id="aProxyBulk">' + IC.xls + '엑셀 일괄 등록</button>' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="cbulk-open" id="aProxyCBulk">' + IC.xls + '소모품 엑셀 일괄</button>' +
       '<button type="button" class="btn btn-md btn-soft" data-act="cert-add-open" id="aProxyCert">' + IC.qCert + '성적서 업로드</button>' +
       '</div></div></details></section>';
     return h;
@@ -6375,6 +6478,784 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
 
+
+  /* =====================================================================
+     v23 — ① 관리자 고객 화면 읽기 전용 보기  ·  ② 소모품 엑셀 일괄 등록
+     · 관리자(isAdmin)가 [고객 화면] 또는 업체 상세 [이 업체 화면으로 보기]를 누르면
+       실제 고객 화면과 같은 5탭(홈·장비·소모품·정도검사·견적 요청)으로 전환된다.
+       단, 읽기 전용(보기) 모드 — 저장·등록·수정·삭제 등 모든 쓰기는 이중 차단한다.
+     · 실제 고객 계정(!isAdmin)에는 전환 버튼·복귀 배너·관리자 탭이 절대 표시되지 않는다.
+     ===================================================================== */
+  IC.eye = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
+  var RO_MSG = '읽기 전용 보기 중입니다. 수정·등록은 [관리자로 복귀] 후 업체 상세의 「대행 입력」에서 해 주세요.';
+  var RO_BLOCK_ACTS = {
+    'eq-edit-open':1, 'eq-edit-save':1,
+    'con-done':1, 'con-qty-dec':1, 'con-qty-inc':1, 'cal-renew':1,
+    'open-con-add':1, 'open-repair-add':1, 'repair-add-from-list':1,
+    'add-eq-submit':1, 'repair-submit':1, 'con-add-submit':1, 'submit-quote':1,
+    'eq-delreq':1, 'repair-delreq':1, 'con-delreq':1,
+    'eq-verify':1, 'eq-reject':1, 'eq-delete':1, 'eq-merge-open':1, 'eq-merge-pick':1,
+    'repair-approve':1, 'repair-reject':1, 'repair-confirm-cost':1, 'repair-confirm-done':1, 'repair-delete':1,
+    'con-verify':1, 'con-reject':1, 'con-delete':1,
+    'cert-add-open':1, 'cert-add-submit':1, 'cert-delete-ask':1, 'cert-delete-confirm':1,
+    'bulk-open':1, 'bulk-tab':1, 'bulk-parse':1, 'bulk-all':1, 'bulk-none':1, 'bulk-submit':1, 'bulk-again':1, 'bulk-template':1, 'bulk-copy-header':1,
+    'cbulk-open':1, 'cbulk-tab':1, 'cbulk-parse':1, 'cbulk-all':1, 'cbulk-none':1, 'cbulk-submit':1, 'cbulk-again':1, 'cbulk-template':1, 'cbulk-copy-header':1,
+    'undo':1, 'reset-ask':1, 'reset-do':1,
+    'signup-approve':1, 'signup-reject':1, 'quote-status':1,
+    'note-save':1, 'note-edit':1, 'note-delete':1, 'note-schedule':1, 'quote-memo-save':1,
+    'notice-save':1, 'notice-edit':1, 'notice-toggle':1, 'notice-delete':1
+  };
+  function isAdminViewingCustomer(){ return state.adminViewCustomer === true; }
+  function isAdminViewingCustomerReadonly(){ return state.adminViewCustomer === true; }
+  /* 관리자 계정(읽기 전용 보기 중 포함) — 로그인 계정의 권한을 기준으로 관리자 데이터를 불러올 때 쓴다 */
+  function isAdminAccount(){ return state.role === 'admin' || state.adminViewCustomer === true; }
+  function showReadonlyToast(){ showToast(RO_MSG); }
+  function roActBlocked(act, el){
+    if(act === 'quick'){
+      var q = el && el.getAttribute ? (el.getAttribute('data-q') || '') : '';
+      return q === 'add' || q === 'conadd' || q === 'repairadd';
+    }
+    return !!RO_BLOCK_ACTS[act];
+  }
+  /* 핸들러 레벨 이중 가드 — 읽기 전용 보기 중이면 DB 쓰기 없이 안내 토스트만 */
+  function roBlocked(){
+    if(isAdminViewingCustomerReadonly()){ showReadonlyToast(); return true; }
+    return false;
+  }
+
+  function adminViewDefaultCompany(){
+    if(state.acomp && COMPANIES[state.acomp]) return state.acomp;
+    if(state.adminViewCo && COMPANIES[state.adminViewCo]) return state.adminViewCo;
+    var accs = approvedAccounts();
+    for(var i = 0; i < accs.length; i++){
+      if(accs[i].company_id && COMPANIES[accs[i].company_id]) return accs[i].company_id;
+    }
+    var ids = allCompanyIds();
+    return ids.length ? ids[0] : '';
+  }
+  function viewAdminViewNoCompany(){
+    var h = '<div class="page-head"><div><h2 class="page-title">고객 화면 보기 <span class="ttl-cnt">읽기 전용</span></h2>' +
+      '<p class="page-desc">볼 수 있는 <b>고객사(업체)</b>가 아직 없어요. 가입 신청을 승인해 업체가 만들어지면 여기에서 바로 볼 수 있습니다.</p></div></div>';
+    h += emptyBox('고객사가 없어 고객 화면을 표시할 수 없어요', '승인·계정에서 가입 신청을 승인한 뒤 다시 열어 주세요.');
+    h += '<div style="margin-top:12px"><button type="button" class="btn btn-lg btn-primary" data-act="admin-view-exit" id="btnAdminViewExit2">관리자로 복귀</button></div>';
+    return h;
+  }
+  function enterAdminCustomerView(coId){
+    if(!isAdminAccount()) return;
+    var co = (coId && COMPANIES[coId]) ? coId : adminViewDefaultCompany();
+    if(!state.adminViewCustomer){
+      state.adminViewPrev = {
+        tab: state.tab, company: state.company, acomp: state.acomp, acompTab: state.acompTab,
+        noteEdit: state.noteEdit, noteDelAsk: state.noteDelAsk, noticeEdit: state.noticeEdit, noticeDelAsk: state.noticeDelAsk
+      };
+    }
+    state.adminViewCustomer = true;
+    state.adminViewCo = co || '';
+    if(co) ssSet('kmf_av_lastco', co);
+    state.role = 'customer';
+    state.company = co || 'all';
+    state.tab = 'home';
+    state.sheet = null; state.eqEdit = false; state.resetAsk = false; state.eqTab = 'info';
+    state.filterCon = 'all'; state.filterCal = 'all';
+    state.eqQuery = ''; state.conQuery = ''; state.calQuery = ''; state.quoteQuery = ''; state.repQuery = ''; state.logQuery = ''; state.certQuery = '';
+    render();
+    window.scrollTo(0, 0);
+    showToast(co ? ('«' + (COMPANIES[co] || '업체') + '» 고객 화면을 읽기 전용으로 보고 있어요') : '고객 화면 보기 — 볼 수 있는 업체가 없어요');
+  }
+  function adminViewChangeCompany(coId){
+    if(!isAdminViewingCustomerReadonly() || !COMPANIES[coId]) return;
+    state.adminViewCo = coId; state.company = coId;
+    ssSet('kmf_av_lastco', coId);
+    state.sheet = null; state.eqEdit = false; state.eqTab = 'info';
+    state.eqQuery = ''; state.conQuery = ''; state.calQuery = ''; state.quoteQuery = ''; state.repQuery = ''; state.logQuery = ''; state.certQuery = '';
+    render();
+    window.scrollTo(0, 0);
+    showToast('«' + (COMPANIES[coId] || '업체') + '» 고객 화면으로 바꿨어요 (읽기 전용)');
+  }
+  function exitAdminCustomerView(){
+    if(!state.adminViewCustomer) return;
+    var prev = state.adminViewPrev || {};
+    state.adminViewCustomer = false;
+    state.adminViewPrev = null;
+    state.role = 'admin';
+    state.tab = (prev.tab && ADMIN_TABS.indexOf(prev.tab) >= 0) ? prev.tab : 'aradar';
+    state.acomp = (state.tab === 'acomp' && prev.acomp && COMPANIES[prev.acomp]) ? prev.acomp : null;
+    state.acompTab = prev.acompTab || 'eq';
+    state.company = state.acomp ? state.acomp : 'all';
+    state.noteEdit = prev.noteEdit || null; state.noteDelAsk = prev.noteDelAsk || null;
+    state.noticeEdit = prev.noticeEdit || null; state.noticeDelAsk = prev.noticeDelAsk || null;
+    ssSet('kmf_tab', state.tab);
+    ssSet('kmf_company', state.company);
+    state.sheet = null; state.eqEdit = false; state.resetAsk = false;
+    render();
+    window.scrollTo(0, 0);
+    showToast('관리자 관제탑으로 복귀했어요');
+  }
+  /* 상단 배너·헤더 버튼을 현재 상태에 맞춘다 (renderChrome 끝에서 호출) */
+  function roChromeSync(){
+    var on = isAdminViewingCustomer();
+    try{ document.body.classList.toggle('ro-mode', on); }catch(e){}
+    var ro = $('roBanner');
+    if(ro){
+      ro.hidden = !on;
+      if(on){
+        var co = state.adminViewCo || '';
+        var coNm = co ? (COMPANIES[co] || (typeof companyMeta === 'function' ? companyMeta(co).name : '') || '업체') : '업체 없음';
+        var bco = $('roBannerCo'); if(bco) bco.textContent = coNm;
+        var sel = $('roCompanySel');
+        if(sel){
+          var ids = allCompanyIds();
+          sel.hidden = !ids.length;
+          var opts = ids.map(function(id){ return '<option value="' + esc(id) + '">' + esc(COMPANIES[id] || companyMeta(id).name || '업체') + '</option>'; }).join('');
+          if(sel.getAttribute('data-opts') !== opts){ sel.innerHTML = opts; sel.setAttribute('data-opts', opts); }
+          if(co) sel.value = co;
+        }
+      }
+    }
+    var inAdminHub = isAdmin() && ADMIN_TABS.indexOf(state.tab) >= 0 && !on;
+    var avb = $('btnAdminViewCustomer');
+    if(avb) avb.hidden = !inAdminHub;
+    var cn = $('critNote');
+    if(cn) cn.hidden = inAdminHub;
+  }
+
+  /* =====================================================================
+     v23 — ② 소모품 엑셀 일괄 등록 (표준 양식 8열 · 대상 장비 자동 매칭 · 다음 교체일 자동 계산)
+     ===================================================================== */
+  var CBULK_FIELDS = [
+    { key:'name',     label:'소모품명 *', short:'소모품명',  aliases:['소모품명','품목명','소모품','품명','제품명','항목명','명칭','이름','소모품이름','소모품항목','itemname','consumable','consumablename','item','name','partname'] },
+    { key:'eq',       label:'대상 장비',  short:'대상 장비', aliases:['대상장비','장비','장비명','모델명','기기명','해당장비','대상기기','장비모델','모델','시리얼','시리얼번호','장비시리얼','equipment','device','model','machine','serial','target','targetequipment'] },
+    { key:'cycle',    label:'교체주기',   short:'교체주기',  aliases:['교체주기','주기','교체주기일또는개월','교체주기일','교체주기개월','교체기간','교체주기일수','교체주기개월수','주기일','주기개월','cycle','cycledays','cyclemonths','period','interval','replacecycle'] },
+    { key:'lastDate', label:'최근 교체일', short:'최근 교체일', aliases:['최근교체일','교체일','지난교체일','최근교체','교체일자','최근교체일자','마지막교체일','lastreplaced','lastreplacedat','lastdate','replacedat','replaceddate','lastreplace','lastchangedate'] },
+    { key:'nextDate', label:'다음 교체일', short:'다음 교체일', aliases:['다음교체일','다음교체일자','차기교체일','차기교체일자','교체예정일','다음교체예정일','차기교체예정일','다음교체','교체만료일','만료일','nextdue','nextdueat','nextreplace','nextreplacedate','duedate','nextdate','expiry'] },
+    { key:'qty',      label:'초기 수량',   short:'초기 수량', aliases:['초기수량','수량','현재수량','남은수량','재고','재고수량','잔량','초기잔량','initialqty','initialquantity','quantity','qty','stock','currentqty'] },
+    { key:'unit',     label:'단위',       short:'단위',     aliases:['단위','unit','uom'] },
+    { key:'note',     label:'비고',       short:'비고',     aliases:['비고','메모','참고','참고사항','비고란','특이사항','기타','note','memo','remark','remarks','comment'] }
+  ];
+  var CBULK_TEMPLATE_COLS = ['소모품명','대상 장비','교체주기','최근 교체일','다음 교체일','초기 수량','단위','비고'];
+  var CBULK_TEMPLATE_EXAMPLE = ['예시) AEROCET 831 여과지','AEROCET 831','6개월','2026-12-01','','10','매','예시 행 — 삭제 후 사용하세요'];
+  var CBULK = {};
+  var CBULK_SEQ = 0;
+  function cbulkDefaultCompany(){
+    if(isCustomer()) return state.company;
+    if(state.company !== 'all' && COMPANIES[state.company]) return state.company;
+    var opts = bulkCompanyOptions();
+    return opts.length ? opts[0] : '';
+  }
+  function resetCBulk(){
+    CBULK = {
+      tab:'file', company:cbulkDefaultCompany(), pasteText:'', fileName:'', fileSize:0, fileErr:'', loading:false,
+      sheets:[], sheetIdx:0, raw:null, sourceKind:'', headerCands:[], headerIdx:-1, headerFallback:false,
+      colCount:0, map:null, items:[], checked:{}, busy:false, progress:null, result:null
+    };
+  }
+  function cbulkMatchHeader(hRaw){
+    var h = bulkNormHeader(hRaw);
+    if(!h) return null;
+    var bestKey = null, bestScore = 0;
+    for(var i = 0; i < CBULK_FIELDS.length; i++){
+      var f = CBULK_FIELDS[i];
+      if(!f._a) f._a = f.aliases.map(bulkNormHeader);
+      var sc = 0;
+      for(var j = 0; j < f._a.length; j++){
+        var s = bulkScoreAlias(h, f._a[j]);
+        if(s > sc) sc = s;
+      }
+      if(sc && sc < 1000){
+        if(/(다음|차기|예정|만료|next|due|expir)/i.test(h)){
+          if(f.key === 'nextDate') sc += 300;
+          else if(f.key === 'lastDate' || f.key === 'cycle') sc = Math.max(0, sc - 200);
+        }
+        if(/(최근|지난|마지막|last|latest)/i.test(h) && f.key === 'lastDate') sc += 150;
+        if(/(초기|현재|남은|재고|잔량|수량|initial|current|stock|qty)/i.test(h) && f.key === 'qty') sc += 120;
+        if(/(주기|cycle|period|interval)/i.test(h) && f.key === 'cycle') sc += 150;
+        if(/(대상|장비|모델|시리얼|기기|equipment|device|model|serial)/i.test(h) && f.key === 'eq' && !/(소모품|품목|품명)/.test(h)) sc += 120;
+      }
+      if(sc > bestScore){ bestScore = sc; bestKey = f.key; }
+    }
+    return bestScore >= 60 ? { key:bestKey, score:bestScore } : null;
+  }
+  function cbulkDetectHeader(rows, cands){
+    var bestIdx = -1, bestScore = 0;
+    cands.forEach(function(idx){
+      var row = rows[idx] || [];
+      var used = {}, score = 0;
+      for(var c = 0; c < Math.min(row.length, 60); c++){
+        var m = cbulkMatchHeader(row[c]);
+        if(m && !used[m.key]){ used[m.key] = true; score += Math.min(m.score, 120); }
+      }
+      if(score > bestScore){ bestScore = score; bestIdx = idx; }
+    });
+    return { idx: bestScore >= 120 ? bestIdx : -1, score: bestScore };
+  }
+  function cbulkHeaderText(idx){
+    var row = CBULK.raw[idx] || [];
+    var parts = [];
+    for(var c = 0; c < Math.min(row.length, 8); c++){ var t = bulkCellText(row[c]); if(t) parts.push(t); }
+    return parts.join(' · ').slice(0, 80);
+  }
+  function cbulkColLabel(c){
+    var h = (CBULK.raw[CBULK.headerIdx] || [])[c];
+    var t = bulkCellText(h);
+    return xlsxColName(c) + '열 · ' + (t || '(제목 없음)');
+  }
+  function cbulkAutoMap(){
+    var map = {};
+    CBULK_FIELDS.forEach(function(f){ map[f.key] = -1; });
+    var header = CBULK.raw[CBULK.headerIdx] || [];
+    var cands = [];
+    for(var c = 0; c < CBULK.colCount; c++){
+      var m = cbulkMatchHeader(header[c]);
+      if(m) cands.push({ c:c, key:m.key, score:m.score });
+    }
+    cands.sort(function(a, b){ return (b.score - a.score) || (a.c - b.c); });
+    var usedF = {}, usedC = {};
+    cands.forEach(function(x){
+      if(usedF[x.key] || usedC[x.c]) return;
+      map[x.key] = x.c; usedF[x.key] = true; usedC[x.c] = true;
+    });
+    CBULK.map = map;
+  }
+  function cbulkApplyTable(rows, sourceKind){
+    CBULK.raw = rows || []; CBULK.sourceKind = sourceKind || ''; CBULK.result = null; CBULK.progress = null;
+    CBULK.colCount = 0;
+    CBULK.raw.forEach(function(r){ if(r && r.length > CBULK.colCount) CBULK.colCount = Math.min(r.length, 60); });
+    CBULK.headerCands = [];
+    for(var i = 0; i < CBULK.raw.length && CBULK.headerCands.length < 5; i++){
+      if(bulkRowHasContent(CBULK.raw[i])) CBULK.headerCands.push(i);
+    }
+    var det = cbulkDetectHeader(CBULK.raw, CBULK.headerCands);
+    if(det.idx >= 0){ CBULK.headerIdx = det.idx; CBULK.headerFallback = false; }
+    else if(CBULK.headerCands.length){ CBULK.headerIdx = CBULK.headerCands[0]; CBULK.headerFallback = true; }
+    else { CBULK.headerIdx = -1; CBULK.headerFallback = false; }
+    if(CBULK.headerIdx >= 0) cbulkAutoMap();
+    cbulkRebuild();
+  }
+  function cbulkNormKey(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+  function cbulkNormModel(m){ var s = String(m == null ? '' : m).trim().toLowerCase(); return (s === '-' || s === '미지정') ? '' : s; }
+  function cbulkEqMatchAll(eqRaw, eqList){
+    var k = cbulkNormKey(eqRaw);
+    if(!k) return [];
+    var kd = k.replace(/[-_/]/g, '');
+    function hit(e, field){
+      var v = cbulkNormKey(e[field]);
+      if(!v || v === '-' || v === '미지정') return false;
+      return v === k || v.replace(/[-_/]/g, '') === kd;
+    }
+    var i, e, out = [];
+    for(i = 0; i < eqList.length; i++){ e = eqList[i]; if(hit(e, 'serial')) out.push(e); }
+    if(out.length) return out;
+    for(i = 0; i < eqList.length; i++){ e = eqList[i]; if(hit(e, 'model')) out.push(e); }
+    if(out.length) return out;
+    for(i = 0; i < eqList.length; i++){ e = eqList[i]; if(hit(e, 'name')) out.push(e); }
+    return out;
+  }
+  function cbulkEqMatch(eqRaw, eqList){ var mm = cbulkEqMatchAll(eqRaw, eqList); return mm.length ? mm[0] : null; }
+  function cbulkConKeys(eqId, eqModel){
+    var keys = {};
+    if(eqId) keys['id:' + eqId] = 1;
+    var mm = cbulkNormModel(eqModel);
+    if(mm) keys['m:' + mm] = 1;
+    return keys;
+  }
+  function cbulkRebuild(){
+    CBULK.items = []; CBULK.checked = {};
+    if(!CBULK.raw || CBULK.headerIdx < 0 || !CBULK.map) return;
+    var map = CBULK.map, maxC = CBULK.colCount;
+    var eqList = (DB.active ? DB.eqs : getEqs()).filter(function(e){ return e.company === CBULK.company; });
+    var conList = (DB.active ? DB.cons : getCons()).filter(function(c){ return c.company === CBULK.company; });
+    var existing = conList.map(function(c){
+      return { name: String(c.name || '').trim().toLowerCase(), keys: cbulkConKeys(c.eqId || null, c.eqModel || '') };
+    });
+    function overlap(a, b){ for(var k in a){ if(a[k] && b[k]) return true; } return false; }
+    var seen = {}, items = [], checked = {};
+    for(var r = CBULK.headerIdx + 1; r < CBULK.raw.length; r++){
+      var row = CBULK.raw[r];
+      if(!bulkRowHasContent(row)) continue;
+      var getc = function(key){
+        var c = map[key];
+        if(c === undefined || c === null || c < 0 || c >= maxC) return '';
+        return bulkCellText(row[c]);
+      };
+      var name = getc('name'), eqRaw = getc('eq'), cycleRaw = getc('cycle'), lastRaw = getc('lastDate'), nextRaw = getc('nextDate');
+      var qtyRaw = getc('qty'), unit = getc('unit'), note = getc('note');
+      var lastP = bulkParseDate(lastRaw), nextP = bulkParseDate(nextRaw), cycP = bulkParseCycle(cycleRaw);
+      var lastDate = lastP.iso, nextDue = nextP.iso, autoNext = false;
+      if(!nextDue && lastDate && cycP.ok){
+        nextDue = cycP.months ? addMonths(lastDate, cycP.months) : (cycP.days ? addDays(lastDate, cycP.days) : '');
+        autoNext = !!nextDue;
+      }
+      var cycleDays = 0;
+      if(cycP.ok){
+        if(lastDate && nextDue) cycleDays = Math.max(0, Math.round((new Date(nextDue + 'T00:00:00') - new Date(lastDate + 'T00:00:00')) / 86400000));
+        else if(cycP.months) cycleDays = Math.round(cycP.months * 30.4375);
+        else cycleDays = Math.round(cycP.days);
+      }
+      var eqMatches = eqRaw ? cbulkEqMatchAll(eqRaw, eqList) : [];
+      var eq = eqMatches.length ? eqMatches[0] : null;
+      var eqId = eq ? eq.uid : null;
+      var eqModel = eq ? (eq.model || '-') : '-';
+      var eqLabel = eq ? ((eq.model || '-') + (eq.name ? ' · ' + eq.name : '') + (eq.serial && eq.serial !== '-' ? ' · ' + eq.serial : '')) : '';
+      var qty = null, qtyBad = false;
+      if(qtyRaw !== ''){
+        var qs = qtyRaw.replace(/,/g, '').replace(/\s+/g, '');
+        if(/^\d+(\.0+)?$/.test(qs)) qty = parseInt(qs, 10);
+        else qtyBad = true;
+      }
+      var isExample = /^예시/.test(name) || /예시\s*행/.test(note);
+      var warnings = [], fatal = false;
+      if(!name){ fatal = true; warnings.push({ kind:'bad', text:'소모품명 없음 — 등록 불가' }); }
+      if(isExample) warnings.push({ kind:'mut', text:'양식 예시 행' });
+      if(lastP.err) warnings.push({ kind:'warn', text:'최근 교체일 해석 불가 «' + lastP.raw + '» — 빈 값으로 저장' });
+      if(nextP.err) warnings.push({ kind:'warn', text:'다음 교체일 해석 불가 «' + nextP.raw + '» — 빈 값으로 저장' });
+      if(cycleRaw && !cycP.ok) warnings.push({ kind:'warn', text:'교체주기 해석 불가 «' + cycleRaw + '»' });
+      if(qtyBad) warnings.push({ kind:'warn', text:'초기 수량 해석 불가 «' + qtyRaw + '» — 빈 값으로 저장' });
+      if(lastDate && nextDue && nextDue < lastDate) warnings.push({ kind:'warn', text:'다음 교체일이 최근 교체일보다 빠름' });
+      if(cycP.ok && !lastDate && !nextDue) warnings.push({ kind:'mut', text:'교체주기만 입력 — 최근 교체일이 없어 다음 교체일 자동 계산 안 함' });
+      if(eqRaw && !eq) warnings.push({ kind:'warn', text:'대상 장비 «' + eqRaw + '» — 일치하는 장비 없음 · 장비 미지정으로 등록' });
+      else if(eqMatches.length > 1) warnings.push({ kind:'warn', text:'대상 장비 «' + eqRaw + '» — 일치하는 장비 ' + eqMatches.length + '대 중 «' + (eq.model || '-') + (eq.serial && eq.serial !== '-' ? ' · ' + eq.serial : '') + '»와 매칭' });
+      var rowKeys = cbulkConKeys(eqId, eqModel);
+      var nmLow = String(name || '').trim().toLowerCase();
+      var dupEx = null, dupFile = null;
+      if(nmLow){
+        for(var i = 0; i < existing.length; i++){
+          if(existing[i].name === nmLow && overlap(existing[i].keys, rowKeys)){ dupEx = true; break; }
+        }
+      }
+      var fkey = nmLow + '|' + (eqId ? ('id:' + eqId) : ('m:' + cbulkNormModel(eqModel)));
+      if(nmLow && seen[fkey]) dupFile = seen[fkey];
+      if(nmLow && !seen[fkey]) seen[fkey] = { rowNo:r + 1, name:name };
+      if(dupEx) warnings.push({ kind:'warn', text:'이미 있는 소모품 — 같은 이름·같은 장비' });
+      if(dupFile) warnings.push({ kind:'warn', text:'중복 — ' + dupFile.rowNo + '행 «' + dupFile.name + '»와 같음' });
+      var hasWarn = warnings.some(function(w){ return w.kind === 'warn'; });
+      var it = {
+        rowIndex:r, rowNo:r + 1, name:name, eqRaw:eqRaw, eqId:eqId, eqModel:eqModel, eqLabel:eqLabel, eqMatched:!!eq,
+        cycleRaw:cycleRaw, cycleText:cycP.ok ? cycP.text : '', cycleDays:cycleDays,
+        lastRaw:lastRaw, lastDate:lastDate, nextRaw:nextRaw, nextDue:nextDue, autoNext:autoNext,
+        qtyRaw:qtyRaw, qty:qty, unit:unit, note:note,
+        warnings:warnings, fatal:fatal, isExample:isExample, hasWarn:hasWarn, selectable:!fatal
+      };
+      items.push(it);
+      if(!fatal && !isExample && !dupEx && !dupFile) checked[String(r)] = true;
+    }
+    CBULK.items = items;
+    CBULK.checked = checked;
+  }
+  function cbulkSummary(){
+    var total = CBULK.items.length, sel = 0, warn = 0, bad = 0, ex = 0;
+    CBULK.items.forEach(function(it){
+      var on = !!CBULK.checked[String(it.rowIndex)];
+      if(it.fatal) bad++; else if(it.isExample) ex++;
+      if(it.hasWarn) warn++;
+      if(on) sel++;
+    });
+    return { total:total, sel:sel, warn:warn, bad:bad, ex:ex, off:total - sel };
+  }
+  function cbulkSummaryHtml(sm){
+    return '인식 <b>' + sm.total + '행</b> · 선택 <b>' + sm.sel + '개</b>' +
+      (sm.warn ? ' · <span class="txt-warn">주의 ' + sm.warn + '</span>' : '') +
+      (sm.off ? ' · <span class="txt-mut">제외 ' + sm.off + '</span>' : '');
+  }
+  function cbulkToggleAll(on){
+    if(CBULK.busy) return;
+    CBULK.items.forEach(function(it){ if(it.selectable) CBULK.checked[String(it.rowIndex)] = !!on; });
+    renderSheet();
+  }
+  function cbulkStatusHtml(it){
+    if(!it.warnings.length) return '<span class="bulk-badge ok">정상</span>';
+    var h = '';
+    it.warnings.forEach(function(w){
+      var lb = w.kind === 'bad' ? '등록 불가' : w.kind === 'warn' ? '주의' : w.kind === 'mut' ? '예시' : '안내';
+      h += '<span class="bulk-wline"><span class="bulk-badge ' + w.kind + '">' + lb + '</span><span class="bulk-wtxt">' + esc(w.text) + '</span></span>';
+    });
+    return h;
+  }
+  function cbulkSourceHtml(){
+    var h = '';
+    if(CBULK.tab === 'file'){
+      h += '<div class="bulk-drop">' +
+        '<div class="bulk-drop-ic">' + IC.xls + '</div>' +
+        '<div class="bulk-drop-tx"><b>' + (CBULK.fileName ? esc(CBULK.fileName) : '엑셀이나 CSV 파일을 올려 주세요') + '</b>' +
+        '<small>' + (CBULK.fileName ? (bulkFileSizeText(CBULK.fileSize) + ' · ' + (CBULK.loading ? '읽는 중…' : '읽음')) : '.xlsx · .xls · .csv — 헤더가 1~5행 중 어디에 있어도 찾아요') + '</small></div>' +
+        '<label class="btn btn-md btn-soft bulk-pick-btn" for="cbulkFile" id="btnCBulkPick">' + (CBULK.fileName ? '다른 파일' : '파일 선택') + '</label>' +
+        '<input id="cbulkFile" class="bulk-file-input" type="file" accept=".xlsx,.xls,.csv,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" aria-label="엑셀 또는 CSV 파일 선택">' +
+        '</div>';
+    } else {
+      h += '<textarea id="cbulkPaste" class="bulk-paste" rows="7" spellcheck="false" aria-label="엑셀에서 복사한 표 붙여넣기" placeholder="엑셀에서 표(헤더 포함)를 복사(Ctrl+C)해 여기에 그대로 붙여넣으세요 (Ctrl+V).&#10;&#10;소모품명&#9;대상 장비&#9;교체주기&#9;최근 교체일&#9;다음 교체일&#9;초기 수량&#9;단위&#9;비고&#10;AEROCET 831 여과지&#9;AEROCET 831&#9;6개월&#9;2026-12-01&#9;&#9;10&#9;매&#9;다음 교체일 자동 계산">' + esc(CBULK.pasteText) + '</textarea>' +
+        '<div class="bulk-paste-foot"><span class="bulk-hint">붙여넣으면 바로 읽어요. (탭·쉼표 구분 모두 인식)</span>' +
+        '<button type="button" class="btn btn-sm btn-soft" data-act="cbulk-parse" id="btnCBulkParse">표 읽기</button></div>';
+    }
+    if(CBULK.fileErr) h += '<p class="bulk-err" id="cbulkErr" role="alert">' + esc(CBULK.fileErr) + '</p>';
+    if(CBULK.sheets.length > 1){
+      h += '<label class="field bulk-sheet-sel"><span>시트</span><select id="cbulkSheetSel">' +
+        CBULK.sheets.map(function(s, i){ return '<option value="' + i + '"' + (i === CBULK.sheetIdx ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.rows.length + '행)</option>'; }).join('') +
+        '</select></label>';
+    }
+    return h;
+  }
+  function cbulkMappingHtml(){
+    var h = '<div class="bulk-sec">';
+    h += '<div class="bulk-sec-cap">1 · 헤더 행 <small>제목 줄이 위에 있어도 자동으로 찾아요</small></div>';
+    if(CBULK.headerFallback) h += '<div class="bulk-note warn">헤더 행을 자동으로 찾지 못했어요 — 헤더 행과 컬럼 매칭을 직접 맞춰 주세요.</div>';
+    h += '<div class="bulk-head-row">' +
+      '<select id="cbulkHeaderSel" class="bulk-sel" aria-label="헤더 행 선택">' +
+      CBULK.headerCands.map(function(idx){
+        return '<option value="' + idx + '"' + (idx === CBULK.headerIdx ? ' selected' : '') + '>' + (idx + 1) + '행 — ' + esc(cbulkHeaderText(idx) || '(빈 행)') + '</option>';
+      }).join('') +
+      '</select></div>';
+    h += '<div class="bulk-sec-cap">2 · 컬럼 자동 매칭 <small>틀리면 바꿀 수 있어요</small></div>';
+    h += '<div class="bulk-map">';
+    CBULK_FIELDS.forEach(function(f){
+      var cur = CBULK.map[f.key];
+      var opts = '<option value="-1"' + (cur < 0 ? ' selected' : '') + '>— 연결 안 함 —</option>';
+      for(var c = 0; c < CBULK.colCount; c++){
+        opts += '<option value="' + c + '"' + (cur === c ? ' selected' : '') + '>' + esc(cbulkColLabel(c)) + '</option>';
+      }
+      h += '<label class="field bulk-map-item' + (cur < 0 && f.key === 'name' ? ' miss' : '') + '"><span>' + esc(f.label) + '</span>' +
+        '<select data-cbulk-map="' + f.key + '" id="cbulkMap_' + f.key + '" aria-label="' + esc(f.short) + ' 컬럼 선택">' + opts + '</select></label>';
+    });
+    h += '</div>';
+    if(CBULK.map.name < 0) h += '<div class="bulk-note bad">«소모품명» 컬럼을 꼭 골라 주세요. (소모품명이 있어야 등록돼요)</div>';
+    h += '</div>';
+    return h;
+  }
+  function cbulkPreviewHtml(){
+    var sm = cbulkSummary();
+    var h = '<div class="bulk-sec">';
+    h += '<div class="bulk-sec-cap">3 · 미리보기 <small>체크한 행만 등록돼요</small></div>';
+    h += '<div class="bulk-sum-row"><div class="bulk-sum" id="cbulkSum">' + cbulkSummaryHtml(sm) + '</div>' +
+      '<div class="bulk-sum-btns"><button type="button" class="btn btn-xs btn-soft" data-act="cbulk-all" id="btnCBulkAll">모두 선택</button>' +
+      '<button type="button" class="btn btn-xs btn-ghost" data-act="cbulk-none" id="btnCBulkNone">모두 해제</button></div></div>';
+    if(!CBULK.items.length){
+      h += '<div class="bulk-note">헤더 아래에 데이터 행이 없어요. 내용을 확인해 주세요.</div></div>';
+      return h;
+    }
+    h += '<div class="bulk-table-wrap" id="cbulkTableWrap"><table class="bulk-table" id="cbulkTable" style="min-width:1120px"><thead><tr>' +
+      '<th class="bulk-chk-cell" scope="col"><span class="bulk-sr">선택</span></th>' +
+      '<th scope="col">행</th><th scope="col">소모품명 *</th><th scope="col">대상 장비</th><th scope="col">교체주기</th>' +
+      '<th scope="col">최근 교체일</th><th scope="col">다음 교체일</th><th scope="col">초기 수량</th><th scope="col">단위</th><th scope="col">비고</th><th scope="col">상태</th>' +
+      '</tr></thead><tbody>';
+    CBULK.items.forEach(function(it, idx){
+      var on = !!CBULK.checked[String(it.rowIndex)];
+      var cls = 'bulk-row' + (on ? '' : ' off') + (it.fatal ? ' fatal' : '');
+      var eqCell;
+      if(it.eqMatched) eqCell = '<span class="b-strong">' + esc(it.eqModel) + '</span><small class="b-auto" style="background:var(--ok-bg);color:var(--ok)">매칭</small>';
+      else if(it.eqRaw) eqCell = '<span class="txt-warn" title="' + esc(it.eqRaw) + '">' + esc(it.eqRaw) + '</span>';
+      else eqCell = '<span class="txt-mut">미지정</span>';
+      h += '<tr class="' + cls + '" data-row="' + it.rowIndex + '">' +
+        '<td class="bulk-chk-cell"><input type="checkbox" class="cbulk-chk" id="cbulkChk_' + idx + '" data-i="' + idx + '" aria-label="' + it.rowNo + '행 ' + esc(it.name || '소모품명 없음') + ' 선택"' + (on ? ' checked' : '') + (it.selectable ? '' : ' disabled') + '></td>' +
+        '<td class="b-num">' + it.rowNo + '</td>' +
+        '<td class="b-strong">' + (it.name ? esc(it.name) : '<span class="txt-bad">(없음)</span>') + '</td>' +
+        '<td class="b-long" title="' + esc(it.eqLabel || it.eqRaw) + '">' + eqCell + '</td>' +
+        '<td>' + (it.cycleText ? esc(it.cycleText) : (it.cycleRaw ? '<span class="txt-warn">' + esc(it.cycleRaw) + '</span>' : '-')) + '</td>' +
+        '<td>' + (it.lastDate ? esc(it.lastDate) : (it.lastRaw ? '<span class="txt-warn">' + esc(it.lastRaw) + '</span>' : '-')) + '</td>' +
+        '<td>' + (it.nextDue ? esc(it.nextDue) + (it.autoNext ? '<small class="b-auto">자동계산</small>' : '') : (it.nextRaw ? '<span class="txt-warn">' + esc(it.nextRaw) + '</span>' : '-')) + '</td>' +
+        '<td>' + (it.qty !== null ? esc(String(it.qty)) : (it.qtyRaw ? '<span class="txt-warn">' + esc(it.qtyRaw) + '</span>' : '-')) + '</td>' +
+        '<td>' + esc(it.unit || '-') + '</td>' +
+        '<td class="b-long" title="' + esc(it.note) + '">' + esc(it.note || '-') + '</td>' +
+        '<td class="b-status">' + cbulkStatusHtml(it) + '</td>' +
+      '</tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<p class="bulk-legend">«이미 있는 소모품»·«양식 예시» 행은 기본으로 체크를 풀어 두었어요. 그래도 등록하려면 체크해 주세요.</p>' +
+      '<p class="bulk-legend">«대상 장비»는 이 업체의 장비명·모델명·시리얼로 자동 매칭해요. 매칭되지 않아도 <b>장비 미지정</b>으로 등록됩니다. «다음 교체일»이 비어 있으면 <b>최근 교체일 + 교체주기</b>로 자동 계산합니다.</p>';
+    h += '</div>';
+    return h;
+  }
+  function cbulkFootNoteText(sm){
+    var co = COMPANIES[CBULK.company] || '';
+    return '«' + co + '»에 ' + sm.sel + '개 등록' + (isDemo() ? ' · 시연' : '');
+  }
+  function cbulkResultHtml(){
+    var r = CBULK.result;
+    var okN = r.ok.length, failN = r.fail.length;
+    var cls = failN ? (okN ? 'part' : 'fail') : 'ok';
+    var h = '<div class="bulk-result ' + cls + '" id="cbulkResult">' +
+      '<div class="bulk-res-ic">' + (failN ? IC.alert : IC.emptyOk) + '</div>' +
+      '<b>' + (failN ? (okN ? (okN + '건 등록 완료 · ' + failN + '건 실패') : ('등록하지 못했어요 · ' + failN + '건 실패')) : (okN + '건을 한 번에 등록했어요')) + '</b>' +
+      '<small>' + esc(COMPANIES[CBULK.company] || '') + (CBULK.company ? ' · ' : '') + (isDemo() ? '시연 화면(이 브라우저에만 저장)' : '실데이터 저장') + (r.at ? ' · ' + esc(r.at) : '') + '</small>' +
+      '</div>';
+    if(failN){
+      h += '<div class="bulk-fail-list"><div class="bulk-sec-cap">실패한 행</div>';
+      r.fail.forEach(function(f){
+        h += '<div class="bulk-fail-row"><b>' + f.rowNo + '행</b><span>' + esc(f.name || '(소모품명 없음)') + '</span><small>' + esc(f.err || '알 수 없는 오류') + '</small></div>';
+      });
+      h += '</div>';
+    }
+    if(okN){
+      h += '<div class="bulk-ok-list"><div class="bulk-sec-cap">등록된 소모품 ' + okN + '개</div>';
+      r.ok.forEach(function(o){ h += '<div class="bulk-ok-row"><span>' + o.rowNo + '행</span><b>' + esc(o.name) + '</b></div>'; });
+      h += '</div>';
+    }
+    h += '<div class="bulk-res-btns">' +
+      '<button type="button" class="btn btn-lg btn-primary" data-act="cbulk-go-con" id="btnCBulkGoCon">소모품 목록 보기</button>' +
+      '<button type="button" class="btn btn-md btn-soft" data-act="cbulk-again" id="btnCBulkAgain">다른 소모품 또 등록하기</button>' +
+      '</div>';
+    return h;
+  }
+  function sheetCbulk(){
+    var cos = isCustomer() ? [] : bulkCompanyOptions();
+    if(isCustomer()) CBULK.company = state.company;
+    else if(!CBULK.company || !COMPANIES[CBULK.company]) CBULK.company = cbulkDefaultCompany();
+    var h = '<div class="full-head"><button type="button" class="xbtn" data-act="close-sheet" aria-label="뒤로 가기">' + IC.back + '</button>' +
+      '<h2>소모품 엑셀 일괄 등록</h2><span class="full-count" id="cbulkCount">' + (CBULK.result ? '완료' : (CBULK.items.length ? CBULK.items.length + '행' : '')) + '</span></div>';
+    var body = '';
+    if(CBULK.result){
+      body += cbulkResultHtml();
+      return sheetShell(h + '<div class="sheet-body" id="cbulkBody">' + body + '</div>', 'full', '소모품 엑셀 일괄 등록');
+    }
+    body += '<p class="sheet-desc">쓰던 <b>소모품 관리대장(.xlsx · .xls · .csv)</b>을 그대로 올려도 헤더 행과 컬럼을 자동으로 찾아 맞춰 줍니다. <b>대상 장비</b>는 장비명·모델명·시리얼로 자동 매칭하고, <b>다음 교체일</b>이 비면 최근 교체일 + 교체주기로 계산해요.</p>';
+    body += '<div class="bulk-set">';
+    if(isCustomer()){
+      body += '<div class="bulk-set-row"><span>고객사</span><b>' + esc(COMPANIES[CBULK.company] || '내 고객사') + '</b></div>';
+    } else if(!cos.length){
+      body += '<div class="bulk-note bad">등록할 고객사가 없어요. 고객사가 만들어진 뒤 이용할 수 있어요.</div>';
+    } else {
+      body += '<label class="bulk-set-field" style="grid-column:1/-1"><span>등록할 고객사</span><select id="cbulkCompany">' +
+        cos.map(function(c){ return '<option value="' + esc(c) + '"' + (c === CBULK.company ? ' selected' : '') + '>' + esc(COMPANIES[c]) + '</option>'; }).join('') +
+        '</select></label>';
+    }
+    body += '</div>';
+    body += '<div class="bulk-tabs" role="tablist">' +
+      '<button type="button" class="bulk-tab' + (CBULK.tab === 'file' ? ' on' : '') + '" role="tab" aria-selected="' + (CBULK.tab === 'file') + '" data-act="cbulk-tab" data-tab="file" id="cbulkTabFile">' + IC.file + ' 파일 업로드</button>' +
+      '<button type="button" class="bulk-tab' + (CBULK.tab === 'paste' ? ' on' : '') + '" role="tab" aria-selected="' + (CBULK.tab === 'paste') + '" data-act="cbulk-tab" data-tab="paste" id="cbulkTabPaste">' + IC.doc + ' 엑셀 붙여넣기</button>' +
+      '</div>';
+    body += '<div class="bulk-tools">' +
+      '<button type="button" class="btn btn-sm btn-soft" data-act="cbulk-template" id="btnCBulkTemplate">' + IC.xls + ' 표준 양식 받기 (.xlsx)</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-act="cbulk-copy-header" id="btnCBulkCopyHeader">' + IC.copy + ' 양식 헤더 복사</button>' +
+      '</div>';
+    body += cbulkSourceHtml();
+    if(CBULK.loading) body += '<div class="bulk-loading">파일을 읽는 중이에요…</div>';
+    if(CBULK.raw && CBULK.headerIdx >= 0){
+      body += cbulkMappingHtml();
+      body += cbulkPreviewHtml();
+    } else if(CBULK.raw && CBULK.headerIdx < 0){
+      body += '<div class="bulk-note">읽을 수 있는 행이 없어요. 내용을 확인해 주세요.</div>';
+    }
+    var sm = cbulkSummary();
+    var foot = '';
+    if(CBULK.raw && CBULK.headerIdx >= 0){
+      foot = '<div class="bulk-foot">' +
+        (CBULK.busy
+          ? '<div class="bulk-prog" id="cbulkProg"><div class="prog-top"><span id="cbulkProgText">등록 중…</span><span id="cbulkProgPct"></span></div><div class="prog-bar"><span class="prog-fill ok" id="cbulkProgFill" style="width:0%"></span></div></div>'
+          : '<div class="bulk-foot-note" id="cbulkFootNote">' + esc(cbulkFootNoteText(sm)) + '</div>') +
+        '<button type="button" class="btn btn-lg btn-primary" id="btnCBulkSubmit" data-act="cbulk-submit"' +
+          ((CBULK.busy || !sm.sel || !CBULK.company) ? ' disabled' : '') + '>' +
+          (CBULK.busy ? ('등록 중 ' + (CBULK.progress ? CBULK.progress.done : 0) + ' / ' + (CBULK.progress ? CBULK.progress.total : 0)) : ('선택한 ' + sm.sel + '개 한 번에 등록')) + '</button>' +
+        '</div>';
+    }
+    return sheetShell(h + '<div class="sheet-body" id="cbulkBody">' + body + '</div>' + foot, 'full', '소모품 엑셀 일괄 등록');
+  }
+  function cbulkUpdateSummaryDom(){
+    var sm = cbulkSummary();
+    var sum = $('cbulkSum'); if(sum) sum.innerHTML = cbulkSummaryHtml(sm);
+    var btn = $('btnCBulkSubmit'); if(btn && !CBULK.busy){ btn.disabled = !sm.sel || !CBULK.company; btn.textContent = '선택한 ' + sm.sel + '개 한 번에 등록'; }
+    var cnt = $('cbulkCount'); if(cnt) cnt.textContent = CBULK.items.length ? CBULK.items.length + '행' : '';
+    var note = $('cbulkFootNote'); if(note && !CBULK.busy) note.textContent = cbulkFootNoteText(sm);
+    var cbs = document.querySelectorAll('.cbulk-chk');
+    for(var i = 0; i < cbs.length; i++){
+      var cb = cbs[i];
+      var idx = parseInt(cb.getAttribute('data-i'), 10);
+      var it = CBULK.items[idx];
+      if(it && it.selectable) CBULK.checked[String(it.rowIndex)] = !!cb.checked;
+      var tr = cb.closest ? cb.closest('tr') : null;
+      if(tr) tr.classList.toggle('off', !cb.checked);
+    }
+  }
+  function onCBulkFilePicked(file){
+    if(!file || CBULK.busy) return;
+    if(roBlocked()) return;
+    CBULK.fileErr = '';
+    CBULK.fileName = file.name || '선택한 파일';
+    CBULK.fileSize = file.size || 0;
+    CBULK.loading = true; CBULK.raw = null; CBULK.sheets = []; CBULK.items = []; CBULK.checked = {}; CBULK.result = null; CBULK.progress = null;
+    renderSheet();
+    (async function(){
+      try{
+        var ext = (CBULK.fileName.split('.').pop() || '').toLowerCase();
+        if(ext === 'csv' || ext === 'tsv' || ext === 'txt'){
+          var buf = await file.arrayBuffer();
+          var text = bulkDecodeText(buf);
+          var rows = bulkParseDelimited(text);
+          CBULK.loading = false;
+          if(!rows.length){ CBULK.fileErr = '파일에서 읽을 수 있는 내용을 찾지 못했어요.'; CBULK.raw = null; }
+          else { CBULK.sheets = [{ name: CBULK.fileName, rows: rows }]; CBULK.sheetIdx = 0; cbulkApplyTable(rows, 'file'); }
+        } else {
+          var lib = await bulkLoadXlsx();
+          var buf2 = await file.arrayBuffer();
+          var wb = lib.read(new Uint8Array(buf2), { type:'array', cellDates:false, raw:true });
+          var sheets = bulkReadWorkbook(wb);
+          CBULK.loading = false;
+          if(!sheets.length){ CBULK.fileErr = '엑셀 파일에 읽을 수 있는 시트가 없어요.'; CBULK.raw = null; }
+          else { CBULK.sheets = sheets; CBULK.sheetIdx = 0; cbulkApplyTable(sheets[0].rows, 'file'); }
+        }
+      }catch(err){
+        CBULK.loading = false;
+        CBULK.raw = null; CBULK.sheets = []; CBULK.items = []; CBULK.checked = {};
+        var msg = (err && err.message) ? String(err.message) : String(err || '');
+        if(/엑셀|CSV|인터넷/.test(msg)) CBULK.fileErr = msg;
+        else CBULK.fileErr = '파일을 읽지 못했어요 — 엑셀(.xlsx/.xls) 또는 CSV 파일인지 확인해 주세요.' + (msg ? ' (' + msg + ')' : '');
+      }
+      renderSheet();
+    })();
+  }
+  function cbulkParsePaste(){
+    if(CBULK.busy) return;
+    if(roBlocked()) return;
+    var el = $('cbulkPaste');
+    if(el) CBULK.pasteText = el.value;
+    var text = CBULK.pasteText || '';
+    CBULK.fileErr = ''; CBULK.result = null; CBULK.progress = null;
+    if(!text.trim()){
+      CBULK.fileErr = '붙여넣은 내용이 없어요. 엑셀에서 표를 복사해 붙여넣어 주세요.';
+      CBULK.raw = null; CBULK.sheets = []; CBULK.items = []; CBULK.checked = {};
+      renderSheet(); return;
+    }
+    var rows = bulkParseDelimited(text);
+    if(!rows.length){
+      CBULK.fileErr = '붙여넣은 내용에서 표를 읽지 못했어요.';
+      CBULK.raw = null; CBULK.sheets = []; CBULK.items = []; CBULK.checked = {};
+      renderSheet(); return;
+    }
+    CBULK.sheets = [{ name:'붙여넣은 표', rows:rows }];
+    CBULK.sheetIdx = 0;
+    cbulkApplyTable(rows, 'paste');
+    renderSheet();
+  }
+  function downloadCBulkTemplate(){
+    try{
+      var sheets = [
+        { name:'소모품목록', cols:CBULK_TEMPLATE_COLS, rows:[CBULK_TEMPLATE_EXAMPLE] },
+        { name:'작성안내', cols:['항목','안내'], rows:[
+          ['헤더 행','1행(헤더)은 그대로 두고 2행부터 소모품을 한 줄씩 적어 주세요. 제목이 위에 있어도 헤더 행은 자동으로 찾습니다.'],
+          ['필수 항목','«소모품명»만 있으면 등록됩니다. 나머지는 비워도 돼요.'],
+          ['대상 장비','그 업체의 장비명·모델명·시리얼 중 하나를 적으면 기존 장비와 자동으로 매칭합니다. 비우거나 매칭되지 않아도 장비 미지정으로 등록돼요.'],
+          ['교체주기','예: 12개월 · 1년 · 180일 · 90. 단위가 없으면 100 이상은 «일», 100 미만은 «개월»로 읽어요.'],
+          ['날짜','2026-03-15 · 2026.03.15 · 2026/03/15 · 26/03/15 · 2026년 3월 15일 모두 인식합니다. 엑셀 날짜 셀도 그대로 읽어요.'],
+          ['다음 교체일','비어 있으면 «최근 교체일 + 교체주기»로 자동 계산해 미리보기에 «자동계산» 배지가 붙습니다.'],
+          ['초기 수량 · 단위','예: 10 · 매. 남은 잔량의 처음 수량으로 저장해요.'],
+          ['이미 있는 소모품','같은 이름·같은 장비의 소모품이 이미 있으면 미리보기에서 경고하고 기본 체크를 풀어 둡니다.'],
+          ['예시 행','2행의 예시는 양식 예시로 표시되어 기본으로 체크가 풀려 있어요. 실제 데이터로 바꾸거나 지우고 쓰세요.']
+        ] }
+      ];
+      var blob = buildXlsxBlob(sheets);
+      saveBlobAs(blob, 'K-TECK_소모품일괄등록_표준양식.xlsx');
+      showToast('표준 양식(.xlsx)을 내려받았어요 — 2행 예시를 지우고 소모품을 적어 주세요');
+    }catch(e){
+      showToast('표준 양식을 만들지 못했어요' + (e && e.message ? ' (' + e.message + ')' : ''));
+    }
+  }
+  function cbulkCopyHeader(){
+    var text = CBULK_TEMPLATE_COLS.join('\t');
+    function done(){ showToast('양식 헤더를 복사했어요 — 엑셀 1행에 붙여넣어 보세요'); }
+    function legacy(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      try{ document.body.removeChild(ta); }catch(e){}
+      if(ok) done(); else showToast('복사가 안 되면 «표준 양식 받기»로 파일을 받아 주세요');
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, legacy);
+        return;
+      }
+    }catch(e){}
+    legacy();
+  }
+  function cbulkErrMsg(err){
+    var m = (err && err.message) ? String(err.message) : (typeof err === 'string' ? err : '');
+    var c = (err && err.code) ? String(err.code) : '';
+    var s = (m + ' ' + c).trim();
+    if(/item_name_required/i.test(s)) return '소모품명이 비어 있어요';
+    if(/equipment.*foreign|23503/i.test(s)) return '대상 장비 연결을 확인해 주세요';
+    if(/customer_must_be_pending|42501|row-level security|permission denied|admin_only/i.test(s)) return '권한이 없어 등록할 수 없어요 (고객사 연결을 확인해 주세요)';
+    if(/failed to fetch|network|load failed/i.test(s)) return '인터넷 연결을 확인해 주세요';
+    if(/duplicate key|23505/i.test(s)) return '이미 등록된 항목이에요';
+    return m || '저장하지 못했어요';
+  }
+  function cbulkBuildRowItem(it){
+    return {
+      company: CBULK.company, eqId: it.eqId || null, eqModel: it.eqModel || '-', name: it.name,
+      cycleDays: it.cycleDays || 0, lastDate: it.lastDate || null, nextDue: it.nextDue || null,
+      qty: (it.qty === undefined ? null : it.qty), unit: it.unit || null, note: it.note || null
+    };
+  }
+  function cbulkSaveDemoItem(it){
+    var t = Date.now();
+    CBULK_SEQ++;
+    var item = {
+      uid:'con_' + t + '_' + CBULK_SEQ, _o:t + CBULK_SEQ, company:it.company, eqId:it.eqId || null, eqModel:it.eqModel || '-',
+      name:it.name, partNo:'-', lastDate:it.lastDate || '', cycleDays:it.cycleDays || 0,
+      qty:(it.qty === null || it.qty === undefined) ? '' : it.qty, initialQty:(it.qty === undefined ? null : it.qty),
+      unit:it.unit || '', vendor:'', unitPrice:null, note:it.note || '',
+      verification:isAdmin() ? 'verified' : 'pending', deleteRequestedAt:null, srcLog:null
+    };
+    saveItem('con', item);
+    return item;
+  }
+  function cbulkUpdateProgressDom(){
+    var p = CBULK.progress; if(!p) return;
+    var pct = p.total ? Math.round(p.done / p.total * 100) : 0;
+    var txt = $('cbulkProgText'); if(txt) txt.textContent = '등록 중 ' + p.done + ' / ' + p.total + '개';
+    var pc = $('cbulkProgPct'); if(pc) pc.textContent = pct + '%';
+    var fill = $('cbulkProgFill'); if(fill) fill.style.width = pct + '%';
+    var btn = $('btnCBulkSubmit'); if(btn) btn.textContent = '등록 중 ' + p.done + ' / ' + p.total;
+  }
+  async function submitCBulk(){
+    if(CBULK.busy) return;
+    if(roBlocked()) return;
+    if(!CBULK.company || !COMPANIES[CBULK.company]){ showToast('등록할 고객사를 먼저 골라 주세요'); return; }
+    var targets = [];
+    CBULK.items.forEach(function(it){ if(CBULK.checked[String(it.rowIndex)] && it.selectable) targets.push(it); });
+    if(!targets.length){ showToast('등록할 소모품을 1개 이상 체크해 주세요'); return; }
+    CBULK.busy = true; CBULK.result = null;
+    CBULK.progress = { done:0, total:targets.length };
+    renderSheet();
+    var ok = [], fail = [];
+    for(var k = 0; k < targets.length; k++){
+      var it = targets[k];
+      var row = cbulkBuildRowItem(it);
+      try{
+        if(DB.active) await Cloud.addConsumable(row);
+        else cbulkSaveDemoItem(row);
+        ok.push({ rowNo:it.rowNo, name:it.name });
+      }catch(err){
+        fail.push({ rowNo:it.rowNo, name:it.name, err:cbulkErrMsg(err) });
+      }
+      CBULK.progress.done = k + 1;
+      cbulkUpdateProgressDom();
+      await new Promise(function(res){ setTimeout(res, 0); });
+    }
+    CBULK.busy = false;
+    CBULK.result = { total:targets.length, ok:ok, fail:fail, at:nowTime() };
+    if(DB.active){
+      try{ await cloudReload(); }catch(e){}
+      renderSheet();
+    } else {
+      render();
+    }
+    showToast(ok.length + '건 등록 완료' + (fail.length ? ' · 실패 ' + fail.length + '건' : ''));
+  }
+  try{
+    window.__kteckCBulk = {
+      matchHeader:cbulkMatchHeader, state:function(){ return CBULK; }, eqMatch:cbulkEqMatch, eqMatchAll:cbulkEqMatchAll
+    };
+  }catch(e){}
+  /* v23 — 소모품 붙여넣기: 붙여넣자마자 표 자동 읽기 */
+  document.addEventListener('paste', function(e){
+    var tgt = e.target;
+    if(!tgt || tgt.id !== 'cbulkPaste') return;
+    setTimeout(function(){
+      var el = $('cbulkPaste');
+      if(!el || !el.value.trim()) return;
+      CBULK.pasteText = el.value;
+      cbulkParsePaste();
+    }, 40);
+  });
+
   /* =====================================================================
      13. 메인 렌더 · 테마
      ===================================================================== */
@@ -6406,7 +7287,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     applyTheme();
     renderChrome();
     var v = $('view');
-    if(isAdmin()) v.innerHTML = viewAdminHub();
+    if(isAdminViewingCustomer() && !state.adminViewCo) v.innerHTML = viewAdminViewNoCompany();
+    else if(isAdmin()) v.innerHTML = viewAdminHub();
     else if(state.tab === 'home') v.innerHTML = viewHome();
     else if(state.tab === 'equip') v.innerHTML = viewEquip();
     else if(state.tab === 'con') v.innerHTML = viewCon();
@@ -6459,6 +7341,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     }, 220);
   }
   function doUndo(){
+    if(roBlocked()) return;
     if(!pendingUndo) return;
     var fn = pendingUndo;
     pendingUndo = null;
@@ -6532,6 +7415,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function doConDone(uid){
+    if(roBlocked()) return;
     var c = getOne('con', uid);
     if(!c) return;
     if(DB.active){ cloudConDone(c); return; }
@@ -6561,6 +7445,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function doCalRenew(uid){
+    if(roBlocked()) return;
     var c = getOne('cal', uid);
     if(!c) return;
     if(DB.active){ cloudCalRenew(c); return; }
@@ -7448,6 +8333,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   /* v7 — 장비 등록(고객 직접 등록 포함). 필수: 모델명 · 구분 */
   function submitAddEq(){
+    if(roBlocked()) return;
     var model = (val('fModel') || '').trim();
     if(!model){ showToast('모델명을 꼭 입력해 주세요'); var el = $('fModel'); if(el) el.focus(); return; }
     var originType = val('fOrigin');
@@ -7494,6 +8380,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
 
   /* v7 — 수리이력 추가 */
   function submitRepair(eqUid){
+    if(roBlocked()) return;
     var fromEq = eqUid || '';
     var pick = $('rEq');
     if(pick) eqUid = pick.value || '';
@@ -7545,6 +8432,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   /* v7 — 소모품 추가(교체일·주기 → 다음 교체 예정일 자동 계산)
      v12 — 소모품 탭에서 연 경우(noEq): 대상 장비 없이 고객사 기준으로 저장 */
   function submitConLog(eqUid){
+    if(roBlocked()) return;
     var sh = (state.sheet && state.sheet.kind === 'conAdd') ? state.sheet : {};
     var noEq = !!sh.noEq && !eqUid;
     var pick = $('cEq');
@@ -7698,7 +8586,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       /* 고객 모드: 고객사 전환(전체 통합) 완전 숨김 + 내 회사 고정 칩 */
       if(pill){ pill.hidden = true; pill.setAttribute('aria-hidden', 'true'); }
       if(lbl) lbl.textContent = '';
-      if(chip){ chip.hidden = false; chip.textContent = COMPANIES[co] || '내 고객사'; }
+      if(chip){ chip.hidden = !!state.adminViewCustomer; chip.textContent = state.adminViewCustomer ? '' : (COMPANIES[co] || '내 고객사'); }
     } else if(isAdmin() && ADMIN_TABS.indexOf(state.tab) >= 0){
       /* v22 — 관리자 관제탑: 고객사 전환 pill 대신 현재 위치 칩 */
       if(pill){ pill.hidden = true; pill.setAttribute('aria-hidden', 'true'); }
@@ -7710,6 +8598,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(lbl) lbl.textContent = coPillText(co);
     }
     if(rb){
+      if(isAdminViewingCustomer()){
+        rb.hidden = true; rb.innerHTML = '';
+      } else {
       rb.hidden = false;
       if(isDemo()){
         rb.innerHTML = '<span class="role-cap">화면 미리보기</span>' +
@@ -7726,12 +8617,14 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
           '<button type="button" class="role-btn role-logout" data-act="logout">로그아웃</button>' +
           '</span>';
       }
+      }
     }
     if(fb){
       fb.innerHTML = isDemo()
-        ? '<span><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></span><span>' + (isCustomer() ? '고객 전용 화면 · 이 브라우저에만 저장(시연)' : '시연 데이터 · 이 브라우저에만 저장(시연)') + '</span>'
-        : '<span><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></span><span>' + (isCustomer() ? '고객 전용 · Supabase 실데이터' : '관리자 · Supabase 실데이터') + '</span>';
+        ? '<span><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></span><span>' + (isAdminViewingCustomer() ? '관리자 읽기 전용 보기 · 이 브라우저에만 저장(시연)' : (isCustomer() ? '고객 전용 화면 · 이 브라우저에만 저장(시연)' : '시연 데이터 · 이 브라우저에만 저장(시연)')) + '</span>'
+        : '<span><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></span><span>' + (isAdminViewingCustomer() ? '관리자 읽기 전용 보기 · Supabase 실데이터' : (isCustomer() ? '고객 전용 · Supabase 실데이터' : '관리자 · Supabase 실데이터')) + '</span>';
     }
+    roChromeSync();
   }
 
   /* ---------- 고객 견적 요청 ---------- */
@@ -7756,6 +8649,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function submitQuoteRequest(){
+    if(roBlocked()) return;
     if(!isCustomer()) return;
     var payload = buildQuotePayload();
     if(!payload.items_json.length && !payload.purpose && !payload.site && !payload.budget_text){
@@ -8165,6 +9059,21 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       if(r.error) throw r.error;
       return r.data;
     },
+    /* v23 — 소모품 엑셀 일괄 등록: consumables 직접 INSERT (장비 일괄 등록의 addEquipment 와 같은 방식)
+       · 관리자(대행 입력)는 verified, 실제 고객은 pending (RLS consumables_customer_insert_own 과 일치) */
+    addConsumable: async function(it){
+      var qty = (it.qty === undefined ? null : it.qty);
+      var row = {
+        company_id: it.company, equipment_id: it.eqId || null, item_name: it.name,
+        cycle_days: it.cycleDays || 0, last_replaced_at: it.lastDate || null, next_due_at: it.nextDue || null,
+        note: it.note || null, quantity: qty, initial_qty: qty, unit: it.unit || null,
+        verification_status: isAdmin() ? 'verified' : 'pending',
+        created_by: SB.user ? SB.user.id : null
+      };
+      var r = await SB.client.from('consumables').insert(row).select().single();
+      if(r.error) throw r.error;
+      return r.data;
+    },
     /* v22 — 관리자 전용 CRM 테이블 (RLS: is_admin() 전용) */
     loadApprovedAccounts: async function(){
       var r = await SB.client.from('profiles')
@@ -8204,7 +9113,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     },
     loadNotices: async function(){
       var q = SB.client.from('admin_notices').select('*').order('created_at', { ascending: false });
-      if(!isAdmin()) q = q.eq('is_active', true);
+      if(!isAdminAccount()) q = q.eq('is_active', true);
       var r = await q;
       if(r.error) throw r.error;
       DB.notices = r.data || [];
@@ -8265,13 +9174,19 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   async function reloadCloudData(){
     await Cloud.loadAll();
     DB.active = true;
-    if(isAdmin()){ try{ await Cloud.loadSignups(); }catch(e){} } else { DB.signups = []; }
+    /* v23 — 읽기 전용 보기(role='customer') 중에도 관리자 계정 데이터는 그대로 불러 둔다 */
+    if(isAdminAccount()){ try{ await Cloud.loadSignups(); }catch(e){} } else { DB.signups = []; }
     /* v22 — 관리자 관제탑 데이터 (실패해도 기존 화면 데이터는 그대로) */
-    if(isAdmin()){ try{ await Cloud.loadApprovedAccounts(); }catch(e){ DB.accounts = []; } } else { DB.accounts = []; }
-    if(isAdmin()){ try{ await Cloud.loadAdminNotes(); }catch(e){ DB.adminNotes = []; } } else { DB.adminNotes = []; }
+    if(isAdminAccount()){ try{ await Cloud.loadApprovedAccounts(); }catch(e){ DB.accounts = []; } } else { DB.accounts = []; }
+    if(isAdminAccount()){ try{ await Cloud.loadAdminNotes(); }catch(e){ DB.adminNotes = []; } } else { DB.adminNotes = []; }
     try{ await Cloud.loadNotices(); }catch(e){ DB.notices = []; }
-    if(isCustomer()){
+    if(isCustomer() && !isAdminViewingCustomer()){
       if(!COMPANIES[state.company]) throw new Error('연결된 고객사 정보를 찾을 수 없습니다. 케이텍 관리자에게 문의해 주세요.');
+    } else if(isAdminViewingCustomer()){
+      if(state.adminViewCo && !COMPANIES[state.adminViewCo]){
+        state.adminViewCo = adminViewDefaultCompany();
+        state.company = state.adminViewCo || 'all';
+      }
     } else if(state.company !== 'all' && !COMPANIES[state.company]){
       state.company = 'all';
     }
@@ -8343,6 +9258,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function demoNowIso(){ return T0 + 'T' + nowTime() + ':00'; }
 
   async function doEqVerify(uid, status){
+    if(roBlocked()) return;
     if(!isAdmin()) return;
     var e = getOne('eq', uid); if(!e) return;
     var label = status === 'verified' ? '확인·승인' : '반려';
@@ -8362,6 +9278,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doEqDelete(uid){
+    if(roBlocked()) return;
     if(!isAdmin()) return;
     var e = getOne('eq', uid); if(!e) return;
     if(DB.active){
@@ -8379,6 +9296,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doEqDelReq(uid){
+    if(roBlocked()) return;
     if(isAdmin()) return;
     var e = getOne('eq', uid); if(!e) return;
     if(DB.active){
@@ -8457,6 +9375,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function doEqEditStart(uid){
+    if(roBlocked()) return;
     var e = getOne('eq', uid);
     if(!e) return;
     state.sheet = { kind:'eq', arg: uid };
@@ -8493,6 +9412,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   function doEqEditSave(uid){
+    if(roBlocked()) return;
     if(!state.eqEdit) return;
     var e = getOne('eq', uid);
     if(!e) return;
@@ -8574,6 +9494,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doEqMerge(src, dst){
+    if(roBlocked()) return;
     if(!isAdmin()) return;
     var sIt = getOne('eq', src), dIt = getOne('eq', dst);
     if(!sIt || !dIt) return;
@@ -8596,6 +9517,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doRepairApprove(uid, status){
+    if(roBlocked()) return;
     if(!isAdmin()) return;
     var r = getOne('rep', uid); if(!r) return;
     var label = status === 'verified' ? '확인·승인' : '반려';
@@ -8615,6 +9537,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doRepairConfirm(uid, field){
+    if(roBlocked()) return;
     if(!isAdmin()) return;
     var r = getOne('rep', uid); if(!r) return;
     if(DB.active){
@@ -8634,6 +9557,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doRepairDelete(uid){
+    if(roBlocked()) return;
     if(!isAdmin()) return;
     var r = getOne('rep', uid); if(!r) return;
     if(DB.active){
@@ -8646,6 +9570,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doRepairDelReq(uid){
+    if(roBlocked()) return;
     if(isAdmin()) return;
     var r = getOne('rep', uid); if(!r) return;
     if(DB.active){
@@ -8663,6 +9588,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doConVerify(uid, status){
+    if(roBlocked()) return;
     if(!isAdmin()) return;
     var c = getOne('con', uid); if(!c) return;
     var label = status === 'verified' ? '확인·승인' : '반려';
@@ -8679,6 +9605,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doConDelete(uid){
+    if(roBlocked()) return;
     if(!isAdmin()) return;
     var c = getOne('con', uid); if(!c) return;
     if(DB.active){
@@ -8691,6 +9618,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doConDelReq(uid){
+    if(roBlocked()) return;
     if(isAdmin()) return;
     var c = getOne('con', uid); if(!c) return;
     if(DB.active){
@@ -8709,6 +9637,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   async function doQuoteStatus(uid, status){
+    if(roBlocked()) return;
     if(!isAdmin()) return;
     if(QSTATUS[status] === undefined) return;
     if(DB.active){
@@ -9255,6 +10184,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     SB.user = null; SB.profile = null;
     DB.active = false; DB.eqs = []; DB.cons = []; DB.cals = []; DB.logs = []; DB.repairs = []; DB.conLogs = []; DB.calRecords = []; DB.quoteRequests = []; DB.certFiles = []; DB.signups = []; DB.photoUrls = {}; DB.accounts = []; DB.adminNotes = []; DB.notices = []; DB.companiesMeta = {};
     state.role = 'guest'; state.sheet = null; state.eqEdit = false; state.resetAsk = false; state.demoPreview = false; state.signupRejectAsk = null; state.signupBusy = false;
+    state.adminViewCustomer = false; state.adminViewPrev = null; state.adminViewCo = '';
+    try{ document.body.classList.remove('ro-mode'); }catch(e){}
     resetRefreshState();
     authView = 'login';
     clearSignupUrl();
@@ -9269,6 +10200,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     authView = 'login';
     state.demoPreview = true;
     state.sheet = null; state.eqEdit = false; state.resetAsk = false;
+    state.adminViewCustomer = false; state.adminViewPrev = null; state.adminViewCo = '';
     state.acomp = null; state.noteEdit = null; state.noteDelAsk = null; state.noticeEdit = null; state.noticeDelAsk = null;
     resetRefreshState();
     /* 시연 데이터는 두 회사 코드로 저장되어 있고, 화면에는 시연용 상호(업체상호명 A·B)를 쓴다. */
@@ -9291,6 +10223,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   function backToLogin(){
     state.demoPreview = false;
     state.role = 'guest';
+    state.adminViewCustomer = false; state.adminViewPrev = null; state.adminViewCo = '';
+    try{ document.body.classList.remove('ro-mode'); }catch(e){}
     state.sheet = null; state.eqEdit = false; state.resetAsk = false;
     resetRefreshState();
     authView = 'login';
@@ -9320,6 +10254,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     }
     SB.profile = p;
     DB.active = true;
+    state.adminViewCustomer = false; state.adminViewPrev = null; state.adminViewCo = '';
+    try{ document.body.classList.remove('ro-mode'); }catch(e){}
     if(p.role === 'admin'){
       state.role = 'admin';
       state.company = 'all';
@@ -9525,6 +10461,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     var t = e.target.closest ? e.target.closest('[data-act]') : null;
     if(!t) return;
     var act = t.getAttribute('data-act');
+
+    /* v23 — 관리자 고객 화면 읽기 전용 보기: 쓰기·변경·삭제 액션은 핸들러 진입 전에 차단 (DB 요청 0건) */
+    if(isAdminViewingCustomerReadonly() && roActBlocked(act, t)){ showReadonlyToast(); return; }
 
     if(act === 'tab'){ switchTab(t.getAttribute('data-tab')); }
     else if(act === 'refresh'){ doRefreshManual(); }
@@ -9754,6 +10693,26 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     else if(act === 'notice-toggle'){ toggleNotice(t.getAttribute('data-id')); }
     else if(act === 'notice-delete'){ deleteNotice(t.getAttribute('data-id')); }
     else if(act === 'admin-export-all'){ doAdminExportAll(); }
+    /* ===== v23 — 관리자 고객 화면 읽기 전용 보기 · 소모품 엑셀 일괄 등록 ===== */
+    else if(act === 'admin-view-open'){ enterAdminCustomerView(''); }
+    else if(act === 'admin-view-company'){ enterAdminCustomerView(t.getAttribute('data-id')); }
+    else if(act === 'admin-view-exit'){ exitAdminCustomerView(); }
+    else if(act === 'cbulk-open'){ resetCBulk(); openSheet('cbulk'); }
+    else if(act === 'cbulk-tab'){ if(CBULK.busy) return; CBULK.tab = t.getAttribute('data-tab') === 'paste' ? 'paste' : 'file'; renderSheet(); }
+    else if(act === 'cbulk-template'){ downloadCBulkTemplate(); }
+    else if(act === 'cbulk-copy-header'){ cbulkCopyHeader(); }
+    else if(act === 'cbulk-parse'){ cbulkParsePaste(); }
+    else if(act === 'cbulk-all'){ cbulkToggleAll(true); }
+    else if(act === 'cbulk-none'){ cbulkToggleAll(false); }
+    else if(act === 'cbulk-submit'){ submitCBulk(); }
+    else if(act === 'cbulk-again'){ var ckCo = CBULK.company, ckTab = CBULK.tab; resetCBulk(); CBULK.company = ckCo; CBULK.tab = ckTab; renderSheet(); }
+    else if(act === 'cbulk-go-con'){
+      state.sheet = null;
+      if(isAdmin()){
+        if(state.acomp){ state.tab = 'acomp'; ssSet('kmf_tab', 'acomp'); state.acompTab = 'con'; render(); window.scrollTo(0, 0); }
+        else switchTab('aradar');
+      } else switchTab('con');
+    }
   }
 
   function updateConNextPreview(){
@@ -9797,10 +10756,49 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       }
     }
     if(t && t.id === 'bulkPaste'){ BULK.pasteText = t.value; return; }
+    if(t && t.id === 'cbulkPaste'){ CBULK.pasteText = t.value; return; }
   }
 
   function onChange(e){
     var t = e.target;
+    /* v23 — 읽기 전용 보기 배너 업체 선택 · 소모품 엑셀 일괄 등록 컨트롤 */
+    if(t && t.id === 'roCompanySel'){ adminViewChangeCompany(t.value); return; }
+    if(t && t.id === 'cbulkFile'){
+      var cbf = (t.files && t.files.length) ? t.files[0] : null;
+      try{ t.value = ''; }catch(ex){}
+      if(cbf) onCBulkFilePicked(cbf);
+      return;
+    }
+    if(t && t.id === 'cbulkSheetSel'){
+      var csi = parseInt(t.value, 10) || 0;
+      if(CBULK.sheets[csi]){ CBULK.sheetIdx = csi; cbulkApplyTable(CBULK.sheets[csi].rows, CBULK.sourceKind); renderSheet(); }
+      return;
+    }
+    if(t && t.id === 'cbulkHeaderSel'){
+      var chi = parseInt(t.value, 10);
+      if(chi >= 0 && CBULK.raw && chi < CBULK.raw.length){ CBULK.headerIdx = chi; CBULK.headerFallback = false; cbulkAutoMap(); cbulkRebuild(); renderSheet(); }
+      return;
+    }
+    if(t && t.id === 'cbulkCompany'){
+      if(COMPANIES[t.value]){ CBULK.company = t.value; cbulkRebuild(); renderSheet(); }
+      return;
+    }
+    if(t && t.getAttribute && t.getAttribute('data-cbulk-map')){
+      var cbkKey = t.getAttribute('data-cbulk-map');
+      var cbkCol = parseInt(t.value, 10);
+      if(CBULK.map && Object.prototype.hasOwnProperty.call(CBULK.map, cbkKey)){
+        CBULK.map[cbkKey] = isNaN(cbkCol) ? -1 : cbkCol;
+        cbulkRebuild(); renderSheet();
+      }
+      return;
+    }
+    if(t && t.classList && t.classList.contains('cbulk-chk')){
+      var cbci = parseInt(t.getAttribute('data-i'), 10);
+      var cbciIt = CBULK.items[cbci];
+      if(cbciIt && cbciIt.selectable) CBULK.checked[String(cbciIt.rowIndex)] = !!t.checked;
+      cbulkUpdateSummaryDom();
+      return;
+    }
     /* v20 — 엑셀 일괄 등록 컨트롤 */
     if(t && t.id === 'bulkFile'){
       var bf = (t.files && t.files.length) ? t.files[0] : null;
@@ -9849,6 +10847,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       return;
     }
     if(t && t.classList && t.classList.contains('stock-input')){
+      if(isAdminViewingCustomerReadonly()){ showReadonlyToast(); render(); return; }
       if(t.value === ''){ render(); return; }
       var sv = parseInt(t.value, 10);
       if(isNaN(sv) || sv < 0) sv = 0;
