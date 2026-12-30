@@ -2,7 +2,7 @@
    - 기본: 네트워크 우선(항상 최신 index.html 시도) + 성공 응답을 캐시에 갱신
    - 오프라인: 캐시에 저장된 정적 자산으로 폴백
    - 업데이트: 아래 VERSION을 올려 배포하면 이전 캐시가 자동 삭제됩니다. */
-const VERSION = 'v25';
+const VERSION = 'v26';
 const CACHE = 'kteck-measure-' + VERSION;
 const CORE = [
   './',
@@ -15,7 +15,8 @@ const CORE = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
-  './icons/favicon-64.png'
+  './icons/favicon-64.png',
+  './badge-96.png'
 ];
 
 self.addEventListener('install', function(event){
@@ -78,7 +79,7 @@ self.addEventListener('fetch', function(event){
   );
 });
 
-/* v25 — 웹 푸시알림: 알림 표시 */
+/* v26 — 웹 푸시알림: 알림 표시 */
 self.addEventListener('push', function(event){
   var data = {};
   try{
@@ -88,10 +89,13 @@ self.addEventListener('push', function(event){
   }catch(e){}
   if(!data || typeof data !== 'object') data = {};
   var title = data.title || 'K-LOG 알림';
+  /* v26 — 상태바 작은 아이콘: 투명 배경 흰색 K 배지(알파 마스크). scope 기준 절대 URL로 안전하게 해석 */
+  var badgeUrl = './badge-96.png';
+  try{ badgeUrl = new URL('./badge-96.png', self.registration.scope).href; }catch(e){}
   var opts = {
     body: data.body || '',
     icon: './icons/icon-192.png',
-    badge: './icons/favicon-64.png',
+    badge: badgeUrl,
     tag: data.tag || ('klog-' + (data.type || 'notice')),
     renotify: false,
     data: { url: data.url || './', type: data.type || '', id: data.id || '' }
