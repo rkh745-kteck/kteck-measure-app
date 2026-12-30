@@ -1516,6 +1516,15 @@
   /* v23 — 소모품 일괄 등록 체크박스 (기존 bulk-chk 스타일과 동일) */
   .cbulk-chk{width:22px;height:22px;margin:8px auto;display:block;accent-color:var(--text);cursor:pointer}
   .cbulk-chk:disabled{cursor:not-allowed;opacity:.4}
+  /* ---------- v25: 🔔 웹 푸시알림 설정 ---------- */
+  .push-card{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .push-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .push-desc{margin:0;font-size:12.5px;color:var(--text-2);font-weight:500;line-height:1.5;word-break:keep-all}
+  .push-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .push-btns .btn{flex:1 1 auto;min-width:130px}
+  .push-msg{margin:0;font-size:12px;font-weight:700;color:var(--text-2);line-height:1.45;word-break:keep-all}
+  .anotice-push span{font-weight:700}
+  body.ro-mode .push-btns .btn{opacity:.42}
   /* ---------- PWA: 홈 화면에 추가 1줄 팁 (슬림형) ---------- */
   .pwa-tip{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -3356,6 +3365,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     h += '<button type="button" class="drawer-item" data-act="export-open" id="menuExport">' + IC.csv + '<span>장비관리대장 내보내기</span></button>';
     if(supabaseEnabled() && state.demoPreview) h += '<button type="button" class="drawer-item" data-act="back-login">' + IC.x + '<span>로그인 화면으로</span></button>';
     h += '</div>';
+    /* v25 — 🔔 알림 설정 (고객 더보기 = 전체 메뉴 서랍) */
+    h += '<div class="drawer-sep"></div><div class="drawer-cap">🔔 알림 설정</div>' +
+      '<div class="push-card" id="cPushCard"><div data-push-slot="drawer">' + pushSectionBodyHtml() + '</div></div>';
     /* v6.2 — 카카오톡 문의 (고객·관리자·시연 미리보기 모두 접근 가능) */
     h += '<div class="drawer-sep"></div><div class="drawer-cap">문의</div><div class="drawer-list">' +
       '<a class="drawer-item" id="drawerKakao" href="' + esc(KTECK_KAKAO_URL) + '" target="_blank" rel="noopener">' + IC.chat + '<span>카카오톡 문의</span></a>' +
@@ -5761,12 +5773,26 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     if(!content){ showToast('공지 내용을 입력해 주세요'); if(contentEl) try{ contentEl.focus({ preventScroll:true }); }catch(e){} return; }
     var editing = state.noticeEdit;
     if(DB.active){
+      var pushEl = $('noticePush');
+      var wantPush = !editing && !!(pushEl && pushEl.checked);
+      var savedId = null;
       showToast(editing ? '공지를 수정하는 중…' : '공지를 등록하는 중…');
       var p = editing
         ? Cloud.updateNotice(editing, { title:title, content:content, is_active:isActive })
-        : Cloud.addNotice({ title:title, content:content, is_active:isActive });
+        : Cloud.addNotice({ title:title, content:content, is_active:isActive }).then(function(row){ savedId = (row && row.id) ? row.id : null; return row; });
       p.then(function(){ return Cloud.loadNotices(); }).then(function(){
         state.noticeEdit = null; state.noticeDelAsk = null; render();
+        if(wantPush && savedId){
+          showToast('공지를 등록했어요 — 고객 푸시알림을 보내는 중…');
+          Cloud.pushNotice(savedId).then(function(res){
+            var sentN = (res && res.sent) ? res.sent : 0;
+            render();
+            showToast(sentN > 0 ? ('공지를 등록·노출했어요 — 고객 푸시알림도 ' + sentN + '대에 보냈습니다') : '공지를 등록했어요 — 알림 받도록 등록된 고객 기기가 없어 푸시는 보내지 않았어요');
+          }, function(err){
+            showToast('공지는 등록했어요. 다만 푸시알림은 보내지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요'));
+          });
+          return;
+        }
         showToast(editing ? '공지를 수정했어요' : (isActive ? '공지를 등록·노출했어요 — 고객 홈 상단 배너에 표시됩니다' : '공지를 등록했어요 (숨김 상태)'));
       }, function(err){ showToast('공지를 저장하지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요')); });
       return;
@@ -6398,6 +6424,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       '<label class="afield"><span>제목 *</span><input id="noticeTitle" class="a-input" type="text" placeholder="예: 연말 정도검사 일정 안내" value="' + esc(editN ? editN.title : '') + '"></label>' +
       '<label class="afield"><span>내용 *</span><textarea id="noticeContent" class="a-input a-textarea" rows="3" placeholder="예: 12월 30일~1월 2일 접수가 잠시 지연됩니다.">' + esc(editN ? editN.content : '') + '</textarea></label>' +
       '<label class="anotice-check"><input id="noticeActive" type="checkbox"' + ((!editN || editN.is_active !== false) ? ' checked' : '') + '><span>고객 화면 상단 배너에 노출</span></label>' +
+      (!editN ? '<label class="anotice-check anotice-push"><input id="noticePush" type="checkbox"><span>🔔 전체 고객에게 푸시알림도 보내기</span></label>' : '') +
       '<div class="anote-btns"><button type="button" class="btn btn-md btn-primary" data-act="notice-save" id="btnNoticeSave">' + (editN ? '공지 수정 저장' : '공지 등록') + '</button>' +
       (editN ? '<button type="button" class="btn btn-md btn-soft" data-act="notice-cancel-edit" id="btnNoticeCancel">취소</button>' : '') + '</div></div>';
     if(!notices.length){
@@ -6421,6 +6448,9 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     }
     h += '</section>';
 
+    h += '<section class="section" id="aPushSec"><div class="sec-head"><h2 class="sec-title">🔔 알림 설정 <span class="ttl-cnt">관리자</span></h2></div>' +
+      '<div class="push-card" id="aPushCard"><div data-push-slot="admin">' + pushSectionBodyHtml() + '</div></div></section>';
+
     h += '<section class="section" id="aMoreSys"><div class="sec-head"><h2 class="sec-title">앱 관리</h2></div>' +
       '<div class="amore-sys">' +
       '<button type="button" class="btn btn-md btn-soft" data-act="refresh" id="aMoreRefresh">' + IC.qLog + ' 새로고침</button>' +
@@ -6429,7 +6459,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         ? '<button type="button" class="btn btn-md btn-soft" data-act="back-login" id="aMoreBackLogin">' + IC.x + ' 로그인 화면으로</button>'
         : '<button type="button" class="btn btn-md btn-primary" data-act="logout" id="aMoreLogout">' + IC.x + ' 로그아웃(내 기기만)</button>') +
       '</div>' +
-      '<div class="drawer-info" style="margin-top:10px"><b>K-TECK K-LOG v24</b> · 관리자 관제탑<br>' +
+      '<div class="drawer-info" style="margin-top:10px"><b>K-TECK K-LOG v25</b> · 관리자 관제탑<br>' +
       (DB.active ? ('Supabase 실데이터 · ' + esc((SB.user && SB.user.email) || '')) : '시연 미리보기 — 이 브라우저에만 저장(시연)') +
       '<br><b>www.k-teck.kr</b> · <b>k-teck.co.kr</b></div></section>';
     return h;
@@ -6504,7 +6534,8 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     'undo':1, 'reset-ask':1, 'reset-do':1,
     'signup-approve':1, 'signup-reject':1, 'quote-status':1,
     'note-save':1, 'note-edit':1, 'note-delete':1, 'note-schedule':1, 'quote-memo-save':1,
-    'notice-save':1, 'notice-edit':1, 'notice-toggle':1, 'notice-delete':1
+    'notice-save':1, 'notice-edit':1, 'notice-toggle':1, 'notice-delete':1,
+    'push-on':1, 'push-off':1, 'push-test':1
   };
   function isAdminViewingCustomer(){ return state.adminViewCustomer === true; }
   function isAdminViewingCustomerReadonly(){ return state.adminViewCustomer === true; }
@@ -7304,6 +7335,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
       v.classList.add('view-in');
     }
     lastRenderedTab = state.tab;
+    pushAfterRender();
   }
 
   /* =====================================================================
@@ -8684,6 +8716,239 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   }
 
   /* =====================================================================
+     v25 — 🔔 웹 푸시알림 (0원 무료 · Supabase Edge Functions push-send / push-daily)
+     · 표준 Web Push(VAPID) 구독 → push_subscriptions 에 저장(본인 행만 RLS)
+     · 받는 알림: 정도검사·교정 만료 D-30 / D-7 · 소모품 교체 D-7 / 도래(D-0 이하)
+                 · 전체 공지 · (관리자) 새 가입 승인 요청 · 새 견적 요청
+     · 발송은 Edge Function(push-send / push-daily)이 VAPID + aes128gcm 으로 전송
+     ===================================================================== */
+  var PUSH_VAPID_PUBLIC_KEY = 'BGUYFF4-89LrXGZW--AEIhNX-lkZbapJBXUC-nYbdmMWe4ZyLSsUgn4Oqa-IeRKzWD3JSssdr5CZPbk6ajiwhnI';
+  var pushState = { status: null, busy: false, msg: '' };
+  var pushRefreshTimer = null;
+
+  function pushIsIOS(){
+    var ua = String(navigator.userAgent || '');
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function pushIsStandalone(){
+    try{ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }catch(e){ return false; }
+  }
+  function pushSupported(){
+    return !!(window.isSecureContext && ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window));
+  }
+  function pushUrlB64ToU8(b64){
+    var s = String(b64 || '').replace(/-/g, '+').replace(/_/g, '/');
+    while(s.length % 4) s += '=';
+    var raw = atob(s), out = new Uint8Array(raw.length);
+    for(var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  async function pushGetReg(){
+    if(!('serviceWorker' in navigator)) return null;
+    try{ var r = await navigator.serviceWorker.getRegistration(); if(r) return r; }catch(e){}
+    try{ return await navigator.serviceWorker.ready; }catch(e){ return null; }
+  }
+  function pushStatusBadgeHtml(){
+    var s = pushState.status;
+    if(s === 'on') return '<span class="badge ok" id="pushBadge">알림 받는 중</span>';
+    if(s === 'off') return '<span class="badge warn" id="pushBadge">미설정</span>';
+    if(s === 'denied') return '<span class="badge bad" id="pushBadge">브라우저에서 차단됨</span>';
+    if(s === 'ios') return '<span class="badge warn" id="pushBadge">iOS 홈 화면에 추가 필요</span>';
+    if(s === 'demo') return '<span class="badge mut" id="pushBadge">시연 미리보기</span>';
+    if(s === 'unsupported') return '<span class="badge mut" id="pushBadge">지원되지 않는 환경</span>';
+    return '<span class="badge mut" id="pushBadge">확인 중…</span>';
+  }
+  function pushSectionBodyHtml(){
+    var s = pushState.status;
+    var h = '<div class="push-row">' + pushStatusBadgeHtml() + '</div>';
+    if(s === 'on'){
+      h += '<p class="push-desc">이 기기로 K-LOG 알림을 받고 있어요 — 정도검사·교정 만료(D-30·D-7), 소모품 교체(D-7·도래), 공지 알림.</p>' +
+        '<div class="push-btns">' +
+        '<button type="button" class="btn btn-md btn-primary" data-act="push-test" id="btnPushTest">🔔 테스트 알림 보내기</button>' +
+        '<button type="button" class="btn btn-md btn-ghost" data-act="push-off" id="btnPushOff">알림 끄기</button></div>';
+    } else if(s === 'off'){
+      h += '<p class="push-desc">알림을 켜면 정도검사·교정 만료(D-30·D-7), 소모품 교체(D-7·도래), 공지·견적 알림을 이 기기로 보내드려요.</p>' +
+        '<div class="push-btns"><button type="button" class="btn btn-md btn-primary" data-act="push-on" id="btnPushOn">🔔 알림 받기</button></div>';
+    } else if(s === 'denied'){
+      h += '<p class="push-desc">브라우저에서 이 사이트의 알림이 차단되어 있어요. 주소창 옆 사이트 설정에서 <b>알림 → 허용</b>으로 바꾼 뒤 다시 열어 주세요.</p>';
+    } else if(s === 'ios'){
+      h += '<p class="push-desc">iPhone은 <b>홈 화면에 추가</b>한 K-LOG 앱에서 열어야 알림을 받을 수 있어요. (Safari 공유 → <b>홈 화면에 추가</b>)</p>';
+    } else if(s === 'demo'){
+      h += '<p class="push-desc">시연 미리보기에서는 알림을 등록하지 않아요. 실제 계정으로 로그인하면 이 기기로 알림을 받을 수 있어요.</p>';
+    } else if(s === 'unsupported'){
+      h += '<p class="push-desc">이 화면에서는 푸시알림을 지원하지 않아요. 안드로이드 크롬·PC 크롬 또는 <b>홈 화면에 추가</b>한 K-LOG 앱에서 열어 주세요.</p>';
+    } else {
+      h += '<p class="push-desc">알림 상태를 확인하는 중이에요…</p>';
+    }
+    if(pushState.msg) h += '<p class="push-msg" id="pushMsg">' + esc(pushState.msg) + '</p>';
+    return h;
+  }
+  function pushUpdateDom(){
+    var slots = document.querySelectorAll('[data-push-slot]');
+    for(var i = 0; i < slots.length; i++) slots[i].innerHTML = pushSectionBodyHtml();
+  }
+  async function pushRefreshStatus(){
+    var st = 'off';
+    try{
+      if(isDemo()) st = 'demo';
+      else if(!pushSupported()) st = (pushIsIOS() && !pushIsStandalone()) ? 'ios' : 'unsupported';
+      else if(Notification.permission === 'denied') st = 'denied';
+      else {
+        var reg = await pushGetReg();
+        var sub = reg ? await reg.pushManager.getSubscription() : null;
+        st = sub ? 'on' : 'off';
+      }
+    }catch(e){ st = 'unsupported'; }
+    pushState.status = st;
+    pushUpdateDom();
+    return st;
+  }
+  function pushAfterRender(){
+    if(!document.querySelector('[data-push-slot]')) return;
+    clearTimeout(pushRefreshTimer);
+    pushRefreshTimer = setTimeout(function(){ pushRefreshStatus(); }, 30);
+  }
+  async function pushSendRequest(payload){
+    if(!SB.client) throw new Error('연결을 확인해 주세요');
+    var ses = await SB.client.auth.getSession();
+    var token = ses && ses.data && ses.data.session && ses.data.session.access_token;
+    if(!token) throw new Error('로그인 세션이 없어요');
+    var res = await fetch(String(SB_CFG.url).replace(/\/+$/, '') + '/functions/v1/push-send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, 'apikey': String(SB_CFG.anonKey) },
+      body: JSON.stringify(payload || {})
+    });
+    var data = null;
+    try{ data = await res.json(); }catch(e){ data = null; }
+    if(!res.ok) throw new Error((data && (data.message || data.detail || data.error)) ? (data.message || data.detail || data.error) : ('HTTP ' + res.status));
+    return data || {};
+  }
+  async function doPushOn(){
+    if(pushState.busy) return;
+    if(roBlocked()) return;
+    if(isDemo()){ showToast('시연 미리보기에서는 알림을 등록할 수 없어요'); return; }
+    if(!SB.client || !SB.user){ showToast('로그인 후 알림을 받을 수 있어요'); return; }
+    if(!pushSupported()){ pushRefreshStatus(); return; }
+    pushState.busy = true; pushState.msg = '알림을 준비하는 중…'; pushUpdateDom();
+    try{
+      var perm = (Notification.permission === 'granted') ? 'granted' : await Notification.requestPermission();
+      if(perm !== 'granted'){
+        pushState.busy = false;
+        pushState.msg = perm === 'denied'
+          ? '브라우저에서 알림이 차단되어 있어요. 사이트 설정에서 알림을 허용으로 바꿔 주세요.'
+          : '알림 권한을 허용해야 알림을 받을 수 있어요.';
+        await pushRefreshStatus();
+        return;
+      }
+      var reg = await pushGetReg();
+      if(!reg){ pushState.busy = false; pushState.msg = '서비스워커 준비가 아직 안 됐어요. 잠시 후 다시 눌러 주세요.'; pushUpdateDom(); return; }
+      var sub = await reg.pushManager.getSubscription();
+      if(!sub){
+        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushUrlB64ToU8(PUSH_VAPID_PUBLIC_KEY) });
+      }
+      var j = sub.toJSON();
+      var keys = j.keys || {};
+      var isAdminRole = !!(SB.profile && SB.profile.role === 'admin');
+      var row = {
+        user_id: SB.user.id,
+        company_id: isAdminRole ? null : ((SB.profile && SB.profile.company_id) || null),
+        endpoint: sub.endpoint, p256dh: keys.p256dh, auth: keys.auth,
+        user_agent: String(navigator.userAgent || '').slice(0, 300), enabled: true
+      };
+      var exist = await SB.client.from('push_subscriptions').select('id').eq('endpoint', sub.endpoint).maybeSingle();
+      if(exist.error) throw exist.error;
+      if(exist.data){
+        var upd = await SB.client.from('push_subscriptions').update(row).eq('id', exist.data.id);
+        if(upd.error) throw upd.error;
+      } else {
+        var ins = await SB.client.from('push_subscriptions').insert(row);
+        if(ins.error) throw ins.error;
+      }
+      pushState.busy = false;
+      pushState.msg = '알림을 받기 시작했어요 — 「테스트 알림 보내기」로 도착 여부를 확인해 보세요.';
+      await pushRefreshStatus();
+      showToast('🔔 이 기기로 알림을 받기 시작했어요');
+    }catch(err){
+      pushState.busy = false;
+      var code = err && err.code ? String(err.code) : '';
+      var em = (err && (err.message || err.name)) ? String(err.message || err.name) : '';
+      if(code === '23505' || /duplicate key|already exists/i.test(em)){
+        pushState.msg = '이 기기에는 다른 계정의 알림이 이미 등록되어 있어요. 그 계정으로 로그인해 「알림 끄기」를 누른 뒤 다시 시도해 주세요.';
+      } else if(/permission/i.test(em)){
+        pushState.msg = '알림 권한이 거부되었어요. 브라우저 사이트 설정에서 알림을 허용으로 바꿔 주세요.';
+      } else if(/push service|AbortError|Registration failed|not supported/i.test(em)){
+        pushState.msg = '이 브라우저의 푸시 서비스에 연결하지 못했어요. 안드로이드 크롬·PC 크롬 또는 홈 화면에 추가한 앱에서 다시 시도해 주세요.';
+      } else {
+        pushState.msg = '알림을 등록하지 못했어요: ' + (em || '연결을 확인해 주세요');
+      }
+      pushUpdateDom();
+    }
+  }
+  async function doPushOff(){
+    if(pushState.busy) return;
+    if(roBlocked()) return;
+    if(isDemo()){ showToast('시연 미리보기에서는 알림을 바꿀 수 없어요'); return; }
+    pushState.busy = true; pushState.msg = '알림을 끄는 중…'; pushUpdateDom();
+    try{
+      var reg = await pushGetReg();
+      var sub = reg ? await reg.pushManager.getSubscription() : null;
+      if(sub){
+        var ep = sub.endpoint;
+        try{ await sub.unsubscribe(); }catch(e){}
+        if(SB.client){
+          var del = await SB.client.from('push_subscriptions').delete().eq('endpoint', ep);
+          if(del.error) throw del.error;
+        }
+      }
+      pushState.busy = false;
+      pushState.msg = '이 기기에서 알림을 껐어요.';
+      await pushRefreshStatus();
+      showToast('🔕 이 기기 알림을 껐어요');
+    }catch(err){
+      pushState.busy = false;
+      pushState.msg = '알림을 끄지 못했어요: ' + (err && err.message ? err.message : '연결을 확인해 주세요');
+      pushUpdateDom();
+    }
+  }
+  async function doPushTest(){
+    if(pushState.busy) return;
+    if(roBlocked()) return;
+    if(isDemo()){ showToast('시연 미리보기에서는 테스트 알림을 보낼 수 없어요'); return; }
+    pushState.busy = true; pushState.msg = '테스트 알림을 보내는 중…'; pushUpdateDom();
+    try{
+      var data = await pushSendRequest({ action: 'test' });
+      pushState.busy = false;
+      if(data && data.ok){
+        pushState.msg = '테스트 알림을 보냈어요 (' + (data.sent || 0) + '대) — 잠시 뒤 알림이 도착하는지 확인해 보세요.';
+        showToast('🔔 테스트 알림을 보냈어요');
+      } else {
+        pushState.msg = '테스트 알림을 보내지 못했어요' + ((data && data.detail) ? ' (' + data.detail + ')' : '');
+      }
+      pushUpdateDom();
+    }catch(err){
+      pushState.busy = false;
+      var m = (err && err.message) ? String(err.message) : '';
+      if(/no_subscription/i.test(m)) pushState.msg = '등록된 알림 구독이 없어요 — 먼저 「알림 받기」를 눌러 주세요.';
+      else pushState.msg = '테스트 알림을 보내지 못했어요: ' + (m || '연결을 확인해 주세요');
+      pushUpdateDom();
+    }
+  }
+  /* 알림 클릭으로 열린 경우(?tab=...) 그 탭으로 이동 */
+  function pushApplyTabFromUrl(){
+    try{
+      var q = new URLSearchParams(location.search || '');
+      var t = q.get('tab');
+      if(!t) return;
+      q.delete('tab');
+      var qs = q.toString();
+      try{ history.replaceState(null, '', location.pathname + (qs ? ('?' + qs) : '') + (location.hash || '')); }catch(e){}
+      if((isAdmin() && ADMIN_TABS.indexOf(t) >= 0) || (!isAdmin() && CUST_TABS.indexOf(t) >= 0)){
+        state.tab = t; ssSet('kmf_tab', t); state.sheet = null;
+      }
+    }catch(e){}
+  }
+
+  /* =====================================================================
      Supabase 어댑터 (supabase-js v2 · 설정이 채워졌을 때만 CDN 에서 로드)
      ===================================================================== */
   var Cloud = {
@@ -9137,6 +9402,13 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     deleteNotice: async function(id){
       var r = await SB.client.from('admin_notices').delete().eq('id', id);
       if(r.error) throw r.error;
+    },
+    /* v25 — 웹 푸시: 공지 등록 시 전체 승인 고객에게 푸시 발송 (Edge Function push-send / action=notice) */
+    pushSend: async function(payload){
+      return pushSendRequest(payload || {});
+    },
+    pushNotice: async function(noticeId){
+      return Cloud.pushSend({ action: 'notice', notice_id: noticeId });
     },
     /* v15 — 성적서함: 비공개 버킷 certificates 의 «{company_id}/» 폴더에 업로드 → certificate_files 행 저장 */
     certUpload: async function(meta, file){
@@ -10271,6 +10543,7 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
     document.body.classList.remove('sb-login');
     if($('loginRoot')) $('loginRoot').hidden = true;
     clearSignupUrl();
+    pushApplyTabFromUrl();
     render();
   }
 
@@ -10716,6 +10989,10 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
         else switchTab('aradar');
       } else switchTab('con');
     }
+    /* ===== v25 — 🔔 웹 푸시알림 ===== */
+    else if(act === 'push-on'){ doPushOn(); }
+    else if(act === 'push-off'){ doPushOff(); }
+    else if(act === 'push-test'){ doPushTest(); }
   }
 
   function updateConNextPreview(){
@@ -10994,6 +11271,21 @@ window.KTECK_KAKAO_URL = 'https://pf.kakao.com/_IHleT/chat';
   if(window.PointerEvent) document.addEventListener('pointerdown', armExitGuardOnGesture, true);
   document.addEventListener('touchstart', armExitGuardOnGesture, { passive: true, capture: true });
   document.addEventListener('keydown', armExitGuardOnGesture, true);
+
+  /* v25 — 알림 클릭으로 열린 경우: 서비스워커 메시지로 해당 탭으로 이동 */
+  try{
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.addEventListener('message', function(ev){
+        var d = ev.data || {};
+        if(d && d.type === 'klog-push-open'){
+          var t = d.tab || '';
+          if(t && state.role !== 'guest' && ((isAdmin() && ADMIN_TABS.indexOf(t) >= 0) || (!isAdmin() && CUST_TABS.indexOf(t) >= 0))){
+            switchTab(t);
+          }
+        }
+      });
+    }
+  }catch(e){}
 
   /* =====================================================================
      17. 시작

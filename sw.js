@@ -2,7 +2,7 @@
    - 기본: 네트워크 우선(항상 최신 index.html 시도) + 성공 응답을 캐시에 갱신
    - 오프라인: 캐시에 저장된 정적 자산으로 폴백
    - 업데이트: 아래 VERSION을 올려 배포하면 이전 캐시가 자동 삭제됩니다. */
-const VERSION = 'v24';
+const VERSION = 'v25';
 const CACHE = 'kteck-measure-' + VERSION;
 const CORE = [
   './',
@@ -76,4 +76,48 @@ self.addEventListener('fetch', function(event){
       });
     })
   );
+});
+
+/* v25 — 웹 푸시알림: 알림 표시 */
+self.addEventListener('push', function(event){
+  var data = {};
+  try{
+    if(event.data){
+      try{ data = event.data.json(); }catch(e){ data = { title: 'K-LOG 알림', body: event.data.text() }; }
+    }
+  }catch(e){}
+  if(!data || typeof data !== 'object') data = {};
+  var title = data.title || 'K-LOG 알림';
+  var opts = {
+    body: data.body || '',
+    icon: './icons/icon-192.png',
+    badge: './icons/favicon-64.png',
+    tag: data.tag || ('klog-' + (data.type || 'notice')),
+    renotify: false,
+    data: { url: data.url || './', type: data.type || '', id: data.id || '' }
+  };
+  event.waitUntil(self.registration.showNotification(title, opts));
+});
+
+/* v25 — 웹 푸시알림: 클릭하면 앱을 열고 해당 탭으로 이동 */
+self.addEventListener('notificationclick', function(event){
+  event.notification.close();
+  var nd = (event.notification && event.notification.data) || {};
+  var target = nd.url || './';
+  event.waitUntil((async function(){
+    var list = [];
+    try{ list = await clients.matchAll({ type: 'window', includeUncontrolled: true }); }catch(e){}
+    for(var i = 0; i < list.length; i++){
+      var c = list[i];
+      try{
+        if('focus' in c){
+          var tab = '';
+          try{ tab = new URL(target, self.location.origin).searchParams.get('tab') || ''; }catch(e){}
+          try{ c.postMessage({ type: 'klog-push-open', tab: tab }); }catch(e){}
+          return c.focus();
+        }
+      }catch(e){}
+    }
+    if(clients.openWindow) return clients.openWindow(target);
+  })());
 });
