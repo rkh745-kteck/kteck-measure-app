@@ -1,8 +1,9 @@
-/* K-LOG (K-TECK) 서비스워커
+/* K-LOG (K-TECK) 서비스워커 · © 2026 K-TECK. All rights reserved.
+   본 서비스의 화면·코드·데이터 구조의 무단 복제, 재배포, 역설계를 금지합니다.
    - 기본: 네트워크 우선(항상 최신 index.html 시도) + 성공 응답을 캐시에 갱신
    - 오프라인: 캐시에 저장된 정적 자산으로 폴백
    - 업데이트: 아래 VERSION을 올려 배포하면 이전 캐시가 자동 삭제됩니다. */
-const VERSION = 'v26';
+const VERSION = 'v27';
 const CACHE = 'kteck-measure-' + VERSION;
 const CORE = [
   './',
